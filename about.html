@@ -415,7 +415,7 @@
         <h2 class="section-h2">運営者について</h2>
         <div class="prose">
           <p>Somirai Lab は、個人が運営するサイトです。野球の成績管理やスタメン作成、習慣化、家計管理、メモ・思考整理など、日常の小さな不便を解決するツールを、登録不要・無料で公開しています。</p>
-          <p>技術スタックはフロントエンドを中心に、Next.js・React・TypeScript・Tailwind CSS を使っています。バックエンドなし・localStorage のみの構成にしているのは、プライバシーへの配慮と「登録不要でいますぐ使える」体験を最優先にしているためです。すべてのツールが PWA 対応でホーム画面への追加も可能です。</p>
+          <p>ツールは、Next.js・React・TypeScript で作ったものと、HTML・JavaScript だけで作ったものがあります。どれもサーバー側にデータベースを持たない構成で、入力した記録はお使いの端末のブラウザ（localStorage）に保存します。プライバシーへの配慮と、「登録不要でいますぐ使える」ことを優先しているためです。TEMPER・KURA・MARGINALIA・LUMBER などは、ホーム画面に追加してアプリのように開けます（PWA）。</p>
           <p>ブログ記事は、ルールや数字などの事実を、公式の資料や出典で確認できる範囲で書くことを方針としています。確認できなかった内容は、書かないか、「大会による」などと明記します。</p>
         </div>
       </div>
@@ -423,40 +423,118 @@
       <div class="section-block" id="tools">
         <div class="section-num">02 — Tools</div>
         <h2 class="section-h2">各ツールへの想い</h2>
+        <p style="margin-bottom:16px;color:var(--textSec)">いま公開しているツールです。どれも登録不要・無料で使えます。</p>
+        <h3 style="font-size:1rem;margin:24px 0 8px">野球の記録と作戦</h3>
         <div class="tool-list">
           <div class="tool-item">
             <div class="tool-item-num">01</div>
             <div>
-              <div class="tool-item-name">LUMBER</div>
-              <p>野球の打撃成績を手軽に記録・管理できるツールです。打率や出塁率、長打率、OPS などを自動計算し、スプレーチャートで打球方向の傾向も可視化できます。紙のスコアブックより手軽に、専用アプリよりシンプルに使える「ちょうどいい」野球成績管理ツールを目指しました。</p>
+              <div class="tool-item-name"><a href="/order-maker/" style="color:inherit">TACTICIAN(スタメンメーカー)</a></div>
+              <p>選手と守れる位置を登録して、打順・守備・投手の登板順を決め、守備配置図つきのスタメン表を印刷・共有できます。名簿の貼り付けでまとめて登録でき、打順入りのURLで「届いたオーダー」として送れます。試合前のオーダー作りを、手書きやExcelより短い時間で終えられるように作りました。</p>
             </div>
           </div>
           <div class="tool-item">
             <div class="tool-item-num">02</div>
             <div>
-              <div class="tool-item-name">TEMPER</div>
-              <p>毎日の習慣を記録・可視化するツールです。続けることそのものが楽しくなる仕組みを取り入れました。レベルアップ・バッジ獲得・連続記録（ストリーク）など、ゲームのような達成感が習慣化をサポートします。</p>
+              <div class="tool-item-name"><a href="/batting-stats/" style="color:inherit">LUMBER(打撃成績トラッカー)</a></div>
+              <p>打席の結果を選ぶだけで、打率・出塁率・長打率・OPSを自動で計算し、打球方向も図で見られます。紙のスコアブックより手軽に、専用アプリよりシンプルに使えることを目指しています。</p>
             </div>
           </div>
           <div class="tool-item">
             <div class="tool-item-num">03</div>
             <div>
-              <div class="tool-item-name">MARGINALIA</div>
-              <p>書くことを習慣にするためのタイムライン型メモツールです。書くたびにレベルアップしていくゲーム感覚の仕掛けが、書く習慣を楽しく続けさせてくれます。色分けやタグ付けで整理しやすく、シンプルなUIで思考の邪魔をしません。</p>
+              <div class="tool-item-name"><a href="/pitch-counter/" style="color:inherit">投球数カウンター</a></div>
+              <p>1球ごとにコースと球種を記録し、球数・対戦打者・スコアまで管理します。自チームの攻撃を記録すると、自分の打席だけをLUMBERに追加できます。</p>
             </div>
           </div>
           <div class="tool-item">
             <div class="tool-item-num">04</div>
             <div>
-              <div class="tool-item-name">KURA</div>
-              <p>支出を5秒で記録してRPG風に見える化できる家計簿アプリです。「今月の節約レベル」がゲームのステータスのように上がっていく体験を作ることで、お金の管理を億劫に感じさせない設計にしました。</p>
+              <div class="tool-item-name"><a href="/era-calculator/" style="color:inherit">野球計算機シリーズ</a></div>
+              <p>防御率・WHIP・得点圏打率・マジックナンバーを計算します。防御率とWHIPは、複数試合の通算も出せます。</p>
             </div>
           </div>
           <div class="tool-item">
             <div class="tool-item-num">05</div>
             <div>
-              <div class="tool-item-name">スタメンメーカー</div>
-              <p>監督目線でスタメンを組めるツールです。打順・守備位置・投手陣を自由に設定し、球場図でビジュアル確認できます。作成したスタメンはLINEやXにシェアすることも可能。野球ファンが「あったらいいな」と思うツールをシンプルに実現しました。</p>
+              <div class="tool-item-name"><a href="/sunset/" style="color:inherit">日没タイムリミット</a></div>
+              <p>試合日・場所・開始時刻を入れると、日の入りまでに何イニングできるかを計算します。冬の練習や練習試合の時間決めに使えます。</p>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-num">06</div>
+            <div>
+              <div class="tool-item-name"><a href="/weather/" style="color:inherit">FORECAST</a></div>
+              <p>試合日の降水確率と気温を、都道府県や市区町村名で3日先まで確認できます。</p>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-num">07</div>
+            <div>
+              <div class="tool-item-name"><a href="/draft/" style="color:inherit">ドラフト会議</a></div>
+              <p>チーム分け・当番決め・打順のくじを、ドラフト形式の発表で行います。スタメンメーカーの名簿を読み込めば、守備位置が偏らないようにチームを分けます。</p>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-num">08</div>
+            <div>
+              <div class="tool-item-name"><a href="/training-timer/" style="color:inherit">9回制トレタイマー</a>・<a href="/split/" style="color:inherit">試合費用の割り勘</a></div>
+              <p>1セットを1イニングに見立てて表と裏で種目を切り替える、道具なしのトレーニングタイマーと、グラウンド代・審判代などの試合費用を一般・学生・助っ人の区分ごとに割り勘する計算機です。</p>
+            </div>
+          </div>
+        </div>
+        <h3 style="font-size:1rem;margin:24px 0 8px">野球の遊び</h3>
+        <div class="tool-list">
+          <div class="tool-item">
+            <div class="tool-item-num">09</div>
+            <div>
+              <div class="tool-item-name"><a href="/skipper/" style="color:inherit">SKIPPER(監督采配シミュレーター)</a></div>
+              <p>7回裏1点ビハインドから、送りバント・スクイズ・盗塁・継投などを選んで試合を動かします。同じ条件の試合をURLで送って、友だちと結果を比べられます。</p>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-num">10</div>
+            <div>
+              <div class="tool-item-name"><a href="/signs/" style="color:inherit">SIGNS(サイン解読)</a></div>
+              <p>三塁コーチのブロックサインを見て、キーの直後の本物のサインを読み取る10球のゲームです。</p>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-num">11</div>
+            <div>
+              <div class="tool-item-name"><a href="/swing/" style="color:inherit">SWING!</a></div>
+              <p>球種を見極めてタイミングよく打ち返す打撃ゲームです。LUMBERの記録が、ジャストミートの判定にわずかに反映されます。</p>
+            </div>
+          </div>
+        </div>
+        <h3 style="font-size:1rem;margin:24px 0 8px">毎日の記録</h3>
+        <div class="tool-list">
+          <div class="tool-item">
+            <div class="tool-item-num">12</div>
+            <div>
+              <div class="tool-item-name"><a href="/habit/" style="color:inherit">TEMPER(習慣トラッカー)</a></div>
+              <p>毎日の習慣を記録し、連続日数やバッジで続けることを後押しします。最初の1つは、小さく始められる例から選べます。</p>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-num">13</div>
+            <div>
+              <div class="tool-item-name"><a href="/savings/" style="color:inherit">KURA(家計簿)</a></div>
+              <p>支出を数秒で記録し、今月の合計や残りの予算を見える化します。</p>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-num">14</div>
+            <div>
+              <div class="tool-item-name"><a href="/write/" style="color:inherit">MARGINALIA(メモ)</a></div>
+              <p>書くたびに記録が積み上がるタイムライン型のメモです。</p>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-num">15</div>
+            <div>
+              <div class="tool-item-name"><a href="/price-sim/" style="color:inherit">VALE</a></div>
+              <p>物価が上がったとき、貯金の価値が実質どれだけ変わるかを試算します。</p>
             </div>
           </div>
         </div>
@@ -475,15 +553,15 @@
           </div>
           <div class="phil-card">
             <div class="phil-card-title"><span class="phil-card-dot"></span>プライバシー重視</div>
-            <p>各ツールのデータはすべてブラウザ（localStorage）に保存。外部サーバーには一切送信されません。</p>
+            <p>選手名や記録など、入力したデータはお使いの端末のブラウザ（localStorage）に保存し、運営者のサーバーには送りません。天気や日没を調べる機能では、調べたい地名や位置を、天気・地図データの提供元（気象庁・Open-Meteo・OpenStreetMap）に送ります。利用状況の計測（Googleアナリティクス）については<a href="/privacy.html" style="color:var(--accent)">プライバシーポリシー</a>に書いています。</p>
           </div>
           <div class="phil-card">
             <div class="phil-card-title"><span class="phil-card-dot"></span>PWA対応</div>
-            <p>主要ツールはホーム画面に追加可能。ネイティブアプリのような感覚でオフラインでも利用できます。</p>
+            <p>TEMPER・KURA・MARGINALIA・LUMBER などはホーム画面に追加でき、アプリのように開けます。</p>
           </div>
           <div class="phil-card">
             <div class="phil-card-title"><span class="phil-card-dot"></span>完全無料</div>
-            <p>すべてのツールが無料で使えます。課金プランや広告による体験の妨害はありません。</p>
+            <p>すべてのツールが無料で使えます。課金プランはありません。</p>
           </div>
         </div>
       </div>
@@ -492,8 +570,8 @@
         <div class="section-num">04 — Roadmap</div>
         <h2 class="section-h2">今後の展望</h2>
         <div class="prose">
-          <p>現在は野球まわりのツールを中心に、実際に使って気づいた不便を一つずつ解消する形で開発を進めています。直近では、防御率・WHIP・得点圏打率・マジックナンバーの計算機シリーズを追加しました。今後も、スタメン作成や成績管理の現場で「あると助かる」小さな計算・記録ツールを増やしていく予定です。</p>
-          <p>既存ツールの機能改善も並行して進めています。LUMBERへのチーム管理機能追加、TEMPERへのグラフ分析機能強化、MARGINALIA の検索・フィルター機能改善など、実際に使ってみてのフィードバックをもとにアップデートを重ねています。</p>
+          <p>現在は野球まわりのツールを中心に、使われ方のデータ（どの画面で迷っているか、どこで操作をやめているか）を見ながら、つまずきやすいところを一つずつ直しています。2026年11月には、各ツールの最初の画面から使い方のポップアップをなくし、最初の1件をすぐ入力できる形にしました。</p>
+          <p>これからも、試合前の準備や成績の記録の場面で「あると助かる」小さな記録・計算のツールを増やし、ツールどうしで記録を受け渡せる形（投球数カウンターからLUMBERへの書き出しなど）を広げていく予定です。</p>
           <p>「こんな機能があったらいいな」「こんなツールが欲しい」というご意見・ご要望があれば、ぜひ<a href="/contact.html" style="color:var(--accent)">お気軽にご連絡ください</a>。</p>
         </div>
       </div>
@@ -502,16 +580,16 @@
         <div class="section-num">05 — Updates</div>
         <h2 class="section-h2">公開ツールと更新履歴</h2>
         <div class="prose">
-          <p>各ツールのカードで紹介したもののほかに、次のツールも公開しています。いずれも登録不要・無料で、データはブラウザ内に保存されます。</p>
-          <p>
-            <a href="/swing/" style="color:var(--accent)">SWING!</a>（打撃ゲーム。LUMBERの成績をジャストミート判定にわずかに反映）／
-            <a href="/player/" style="color:var(--accent)">MY PLAYER</a>（複数ツールの記録からレーダーチャートで自分の傾向を可視化）／
-            <a href="/weather/" style="color:var(--accent)">FORECAST</a>（試合日の天気チェッカー）／
-            <a href="/price-sim/" style="color:var(--accent)">VALE</a>（物価上昇による貯蓄の実質価値シミュレーター）／
-            野球計算機シリーズ（<a href="/era-calculator/" style="color:var(--accent)">防御率</a>・<a href="/whip-calculator/" style="color:var(--accent)">WHIP</a>・<a href="/risp-calculator/" style="color:var(--accent)">得点圏打率</a>・<a href="/magic-number-calculator/" style="color:var(--accent)">マジックナンバー</a>）
-          </p>
+          <p>公開しているツールは、上の「各ツールへの想い」にまとめています。複数のツールの記録をまとめて見られる<a href="/player/" style="color:var(--accent)">MY PLAYER</a>もあります。</p>
           <p>主な更新の記録です（新しい順）。</p>
           <ul style="margin:0 0 16px 1.2em;color:var(--textSec);">
+            <li><strong>2026年11月28日</strong> — 冬の野球練習の終わり時刻を、国立天文台の日の入り時刻で解説する記事を公開。</li>
+            <li><strong>2026年11月21日</strong> — TACTICIAN・LUMBER・SWING・TEMPER・KURA・MARGINALIAの最初の画面を、ポップアップなしですぐ入力できる形に改善。TACTICIANに名簿の貼り付けによるまとめて登録と、打順入りの共有URLを追加。SKIPPER・SIGNSに、同じ条件で友だちと勝負できる共有を追加。スクイズ・ダブルスチールの記録のつけ方の記事を公開。</li>
+            <li><strong>2026年11月15日</strong> — SKIPPERの走者の進み方を打球方向に合わせてリアルにし、ツーランスクイズや1・3塁の盗塁の選び方を追加。</li>
+            <li><strong>2026年11月14日</strong> — SKIPPER（監督采配シミュレーター）とSIGNS（サイン解読）を公開。TACTICIANの実画面つき使い方、防御率・WHIPの計算方法の記事を公開。</li>
+            <li><strong>2026年11月3日</strong> — TACTICIANに同じ選手が2つの打順に入ったときの警告を追加。投球数の数え方の記事を公開し、既存の記事の事実を出典で確認して修正。</li>
+            <li><strong>2026年11月1日</strong> — サイト全体を野球の色（芝・ライン・ボール）のデザインに刷新。</li>
+            <li><strong>2026年10月31日</strong> — 投球数カウンター・ドラフト会議・試合費用の割り勘・9回制トレタイマー・日没タイムリミットを公開。</li>
             <li><strong>2026年10月10日</strong> — マジックナンバー計算機を公開。スタメンメーカーの表と画像書き出しを、スコアブック風のデザインに刷新。</li>
             <li><strong>2026年10月4日</strong> — TEMPERに連続記録が途切れそうなときの警告を、KURAに前月比の表示を追加。</li>
             <li><strong>2026年9月26日</strong> — FORECASTの市区町村検索が反映されない不具合を修正。</li>
