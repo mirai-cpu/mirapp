@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja" data-tint="teal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>与四球率・奪三振率の計算方法【×9÷投球回】K/BB・与四死球率・1/3回の扱いと例題 | Somirai Lab</title>
+  <meta name="description" content="野球の与四球率(BB/9)・奪三振率(K/9)・K/BB・与四死球率の計算式を出典つきで解説。なぜ×9か、5回2/3は「×27÷アウト数」で計算する方法、例題、通算の出し方、K%・BB%との違いまで。計算式つき。">
+  <meta name="keywords" content="与四球率 計算,奪三振率 計算,与四死球率 計算,BB/9,K/9,K/BB,投手 成績 指標">
+  <link rel="canonical" href="https://somirai.jp/blog/baseball-bb9-k9-calculation.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://somirai.jp/blog/baseball-bb9-k9-calculation.html">
+  <meta property="og:title" content="与四球率・奪三振率の計算方法【×9÷投球回】K/BB・与四死球率・1/3回の扱いと例題">
+  <meta property="og:description" content="野球の与四球率(BB/9)・奪三振率(K/9)・K/BB・与四死球率の計算式を出典つきで解説。なぜ×9か、5回2/3は「×27÷アウト数」で計算する方法、例題、通算の出し方、K%・BB%との違いまで。計算式つき。">
+  <meta property="og:image" content="https://somirai.jp/icons/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Article", "headline": "与四球率・奪三振率の計算方法【×9÷投球回】K/BB・与四死球率・1/3回の扱いと例題", "description": "野球の与四球率(BB/9)・奪三振率(K/9)・K/BB・与四死球率の計算式を出典つきで解説。なぜ×9か、5回2/3は「×27÷アウト数」で計算する方法、例題、通算の出し方、K%・BB%との違いまで。計算式つき。", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Organization", "name": "Somirai Lab", "url": "https://somirai.jp/"}, "publisher": {"@type": "Organization", "name": "Somirai Lab", "url": "https://somirai.jp/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://somirai.jp/blog/baseball-bb9-k9-calculation.html"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "与四球率の計算式は？", "acceptedAnswer": {"@type": "Answer", "text": "与四球率（BB/9） ＝ 与四球 × 9 ÷ 投球回 です。6回で与四球3なら 3 × 9 ÷ 6 ＝ 4.50 です。投球回に1/3・2/3があるときは 与四球 × 27 ÷ アウト数 で計算すると誤差が出ません。"}}, {"@type": "Question", "name": "奪三振率の計算式は？", "acceptedAnswer": {"@type": "Answer", "text": "奪三振率（K/9） ＝ 奪三振 × 9 ÷ 投球回 です。9イニング投げたら三振をいくつ取るかを表します。6回で奪三振7なら 7 × 9 ÷ 6 ＝ 10.50 です。"}}, {"@type": "Question", "name": "投球回「5回2/3」はどう計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "5回2/3は 5 × 3 ＋ 2 ＝ 17アウトです。与四球4なら 4 × 27 ÷ 17 ≒ 6.35。「5.2」をそのまま割ると 6.92 になり誤りです。"}}, {"@type": "Question", "name": "与四球率に死球は入りますか？", "acceptedAnswer": {"@type": "Answer", "text": "与四球率には入れません。死球も含めたいときは与四死球率（(与四球＋与死球) × 9 ÷ 投球回）を使います。与四死球率は定義が人によって違うので、使うときは死球を含めたことを書き添えると誤解がありません。"}}, {"@type": "Question", "name": "K/BBはどう計算しますか？与四球0のときは？", "acceptedAnswer": {"@type": "Answer", "text": "K/BB ＝ 奪三振 ÷ 与四球 です。奪三振7・与四球3なら 2.33。K/9 ÷ BB/9 でも同じ値になります。与四球が0のときは0で割ることになるので計算できません。"}}, {"@type": "Question", "name": "通算の与四球率は試合ごとの値を平均すればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。与四球とアウト数をそれぞれ合計してから 与四球合計 × 27 ÷ アウト数合計 で計算します。平均すると短い登板の数字が大きく効いてしまいます。"}}, {"@type": "Question", "name": "奪三振率とK%はどちらを見ればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "FanGraphsの解説では、投手どうしを直接比べるなら対戦打者数で割るK%・BB%のほうが役に立つとされています。走者を多く出す投手ほど1イニングの打者数が増え、K/9が実力より良く見えることがあるためです。記録が投球回しかないときは奪三振率で十分です。"}}]}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-902VNDKEE9"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-902VNDKEE9');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0b; --surface: #111114; --surface2: #18181c;
+      --border: #222228; --text: #e2e8f0; --text-sec: #94a3b8;
+      --text-mut: #475569; --accent: #ff6428; --accent-soft: rgba(255,100,40,0.12);
+      --radius: 16px;
+    }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', sans-serif; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; align-items: center; gap: 12px; }
+    .site-logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .site-logo span { color: var(--accent); }
+    .header-nav { margin-left: auto; display: flex; gap: 16px; }
+    .header-nav a { color: var(--text-sec); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .header-nav a:hover { color: var(--text); }
+
+    .breadcrumb { max-width: 860px; margin: 0 auto; padding: 12px 24px; font-size: 0.8rem; color: var(--text-mut); }
+    .breadcrumb a { color: var(--text-mut); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { margin: 0 6px; }
+
+    .page-wrapper { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+
+    .article-header { padding: 32px 0 40px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+    .article-category { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; margin-bottom: 16px; }
+    .article-title { font-family: 'Noto Sans JP', sans-serif; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; margin-bottom: 20px; }
+    .article-meta { display: flex; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--text-mut); flex-wrap: wrap; }
+
+    .toc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; }
+    .toc-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
+    .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc-counter; }
+    .toc ol li { counter-increment: toc-counter; padding: 4px 0 4px 24px; position: relative; font-size: 0.88rem; }
+    .toc ol li::before { content: counter(toc-counter); position: absolute; left: 0; top: 4px; font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .toc a { color: var(--text-sec); text-decoration: none; }
+    .toc a:hover { color: var(--text); }
+
+    .article-body { font-size: 1rem; line-height: 1.9; }
+    .article-body h2 { font-size: 1.4rem; font-weight: 700; color: var(--text); margin: 56px 0 20px; padding-left: 16px; border-left: 3px solid var(--accent); line-height: 1.4; }
+    .article-body h2:first-of-type { margin-top: 0; }
+    .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 36px 0 12px; }
+    .article-body p { color: var(--text-sec); margin-bottom: 20px; }
+    .article-body p strong { color: var(--text); font-weight: 700; }
+    .article-body ul, .article-body ol { margin: 0 0 20px 0; padding-left: 0; list-style: none; }
+    .article-body ul li, .article-body ol li { color: var(--text-sec); padding: 6px 0 6px 24px; position: relative; }
+    .article-body ul li::before { content: ''; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .article-body ol { counter-reset: ol-counter; }
+    .article-body ol li { counter-increment: ol-counter; }
+    .article-body ol li::before { content: counter(ol-counter); position: absolute; left: 0; top: 6px; font-size: 0.75rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+    .point-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 28px 0; }
+    .point-box .box-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; }
+    .point-box p { margin-bottom: 0; }
+    .point-box ul { margin-bottom: 0; }
+
+    .highlight-box { background: var(--accent-soft); border: 1px solid rgba(255,100,40,0.25); border-radius: var(--radius); padding: 20px 24px; margin: 28px 0; }
+    .highlight-box p { margin-bottom: 0; color: var(--text); }
+
+    .tool-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin: 36px 0; }
+    .tool-card-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+    .tool-icon { width: 48px; height: 48px; background: var(--accent-soft); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .tool-name { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .tool-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 700; color: #4ade80; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2); padding: 3px 8px; border-radius: 6px; }
+    .tool-desc { color: var(--text-sec); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+    .tool-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .tool-feature { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.85rem; color: var(--text-sec); }
+    .tool-feature strong { display: block; color: var(--text); font-size: 0.8rem; margin-bottom: 3px; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.95rem; padding: 12px 28px; border-radius: 999px; text-decoration: none; transition: opacity 0.2s; }
+    .cta-btn:hover { opacity: 0.85; }
+
+    .failure-list { counter-reset: failure-counter; list-style: none; padding: 0; margin: 0 0 28px; }
+    .failure-item { counter-increment: failure-counter; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 20px 20px 56px; position: relative; margin-bottom: 12px; }
+    .failure-item::before { content: counter(failure-counter); position: absolute; left: 16px; top: 18px; width: 28px; height: 28px; background: #ef4444; color: #fff; font-weight: 700; font-size: 0.82rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .failure-item .failure-title { font-weight: 700; color: var(--text); margin-bottom: 6px; font-size: 0.95rem; }
+    .failure-item p { font-size: 0.88rem; color: var(--text-sec); margin-bottom: 0; line-height: 1.7; }
+    .failure-item .fix { margin-top: 10px; padding: 8px 12px; background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2); border-radius: 8px; font-size: 0.82rem; color: #4ade80; }
+    .failure-item .fix strong { color: #4ade80; }
+
+    .step-list { counter-reset: step-counter; list-style: none; padding: 0; margin: 0 0 28px; }
+    .step-list li { counter-increment: step-counter; position: relative; padding: 0 0 28px 52px; color: var(--text-sec); }
+    .step-list li::before { content: counter(step-counter); position: absolute; left: 0; top: 0; width: 32px; height: 32px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-list li::after { content: ''; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--border); }
+    .step-list li:last-child::after { display: none; }
+    .step-list li strong { display: block; color: var(--text); font-weight: 700; margin-bottom: 6px; }
+
+    .table-scroll { overflow-x: auto; margin: 24px 0; }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.9rem; }
+    .table-scroll .compare-table { margin: 0; min-width: 560px; }
+    .compare-table th, .compare-table td { padding: 12px 16px; border: 1px solid var(--border); text-align: left; }
+    .compare-table th { background: var(--surface2); color: var(--text); font-weight: 700; font-size: 0.82rem; }
+    .compare-table td { color: var(--text-sec); background: var(--surface); }
+    .compare-table td.good { color: #4ade80; font-weight: 600; }
+    .compare-table td.bad { color: #f87171; }
+    .compare-table tr:first-child th:first-child { border-radius: 10px 0 0 0; }
+    .compare-table tr:first-child th:last-child { border-radius: 0 10px 0 0; }
+
+    .faq-section { margin: 12px 0; }
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+    .faq-q { background: var(--surface); padding: 16px 20px; font-weight: 700; color: var(--text); font-size: 0.95rem; display: flex; align-items: flex-start; gap: 12px; }
+    .faq-q::before { content: 'Q'; color: var(--accent); font-weight: 700; font-size: 0.9rem; background: var(--accent-soft); width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .faq-a { background: var(--surface2); padding: 16px 20px 16px 54px; color: var(--text-sec); font-size: 0.92rem; line-height: 1.8; }
+
+    .related-article { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; display: flex; align-items: center; gap: 16px; text-decoration: none; transition: border-color 0.2s; }
+    .related-article:hover { border-color: var(--accent); }
+    .related-article-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .related-article-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+    .related-article-title { font-size: 0.95rem; font-weight: 700; color: var(--text); line-height: 1.5; }
+
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-size: 0.85rem; color: var(--text-mut); margin-top: 80px; }
+    .site-footer a { color: var(--text-mut); text-decoration: none; margin: 0 10px; }
+    .site-footer a:hover { color: var(--text); }
+    .site-footer .footer-links { margin-bottom: 16px; }
+
+    @media (max-width: 600px) {
+      .page-wrapper { padding: 0 16px 60px; }
+      .article-header { padding: 24px 0 32px; }
+      .tool-features { grid-template-columns: 1fr 1fr; }
+      .compare-table { font-size: 0.8rem; }
+      .compare-table th, .compare-table td { padding: 10px 10px; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/article.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="https://somirai.jp/" class="site-logo">Somirai<span>.</span>jp</a>
+  <nav class="header-nav">
+    <a href="https://somirai.jp/">ホーム</a>
+    <a href="https://somirai.jp/whip-calculator/">WHIP計算機</a>
+    <a href="https://somirai.jp/blog/">ブログ</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="明るい面と暗い面を切り替える">暗い面</button>
+</header>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <a href="https://somirai.jp/">ホーム</a><span>›</span><a href="https://somirai.jp/blog/">ブログ</a><span>›</span>与四球率・奪三振率の計算方法
+</nav>
+<main class="page-wrapper">
+  <article>
+    <header class="article-header">
+      <div class="article-category">野球・スポーツ</div>
+      <h1 class="article-title">与四球率・奪三振率の計算方法【×9÷投球回】K/BB・与四死球率・1/3回の扱いと例題</h1>
+      <div class="article-meta">
+        <time datetime="2026-11-28">2026年11月28日</time>
+        <span>約5,000字 · 読了約9分</span>
+      </div>
+    </header>
+    <nav class="toc" aria-label="目次">
+      <div class="toc-title">目次</div>
+      <ol>
+        <li><a href="#formula">4つの計算式（一覧）</a></li>
+        <li><a href="#why9">なぜ「×9」なのか</a></li>
+        <li><a href="#third">投球回の「1/3」「2/3」は「×27÷アウト数」で</a></li>
+        <li><a href="#examples">例題で覚える</a></li>
+        <li><a href="#hbp">与四球率と与四死球率の違い</a></li>
+        <li><a href="#kbb">K/BB（三振と四球の比）</a></li>
+        <li><a href="#total">通算は「合計してから」</a></li>
+        <li><a href="#pct">K%・BB%（打者あたり）との違い</a></li>
+        <li><a href="#use">チームでの使い方</a></li>
+        <li><a href="#faq">よくある質問（FAQ）</a></li>
+        <li><a href="#source">参考・出典</a></li>
+      </ol>
+    </nav>
+    <div class="article-body">
+      <p>投手の成績を見ると、防御率やWHIPのほかに<strong>与四球率</strong>（BB/9）や<strong>奪三振率</strong>（K/9）という数字が出てきます。「四球が多い」「三振が取れる」を感覚ではなく数字で比べられる便利な指標ですが、自分のチームの投手で計算しようとすると「何を何で割るの？」「5回2/3はどうするの？」「死球は入れる？」と手が止まりがちです。</p>
+      <p>この記事では、それぞれの式を出典つきで確認したうえで、投球回の端数の扱い、通算の出し方、打者あたりの指標（K%・BB%）との違いを、計算式つきの例題で整理します。</p>
+      <div class="highlight-box">
+        <p><strong>この記事で分かること：</strong>与四球率・奪三振率・K/BB・与四死球率の式 / 「×9」の理由 / 5回1/3・5回2/3の計算 / 例題6つ / 通算の出し方 / K%・BB%との違い</p>
+      </div>
+
+      <h2 id="formula">4つの計算式（一覧）</h2>
+      <div class="table-scroll">
+        <table class="compare-table fit">
+          <thead><tr><th>指標</th><th>計算式</th><th>意味</th></tr></thead>
+          <tbody>
+            <tr><td>与四球率（BB/9）</td><td>与四球 × 9 ÷ 投球回</td><td>9イニングあたりの四球の数</td></tr>
+            <tr><td>奪三振率（K/9）</td><td>奪三振 × 9 ÷ 投球回</td><td>9イニングあたりの三振の数</td></tr>
+            <tr><td>K/BB</td><td>奪三振 ÷ 与四球</td><td>四球1つにつき三振をいくつ取ったか</td></tr>
+            <tr><td>与四死球率</td><td>(与四球 ＋ 与死球) × 9 ÷ 投球回</td><td>9イニングあたりの四球と死球の数</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>K/9とBB/9の式は、セイバーメトリクスの解説で知られる<a href="https://library.fangraphs.com/pitching/rate-stats/" target="_blank" rel="noopener">FanGraphsの用語解説（Strikeout and Walk Rates）</a>に載っているものと同じです。K/BBは名前のとおり奪三振を与四球で割った比です。</p>
+      <div class="point-box">
+        <div class="box-label">注意</div>
+        <p>与四球率・奪三振率は、日本のプロ野球（NPB）公式サイトの<a href="https://npb.jp/scoring/calculation.html" target="_blank" rel="noopener">「記録の計算方法」</a>には載っていません（確認時点で載っていたのは勝率・打率・出塁率・長打率・防御率・守備率）。公式記録の項目ではなく、記録から計算して使う指標だと考えてください。<strong>与四死球率は特に定義が人によって違う</strong>ので、使うときは「死球を含める」と書き添えておくと誤解がありません。</p>
+      </div>
+
+      <h2 id="why9">なぜ「×9」なのか</h2>
+      <p>与四球率と奪三振率は、<strong>防御率と同じ「9イニング（1試合）あたり」の形</strong>です。NPBの「記録の計算方法」では、防御率は「自責点×9÷投球回数」で、その投手が9イニングを投げたら何点に抑えられるかを示す指標、と説明されています。自責点のところを四球や三振に入れ替えたものが与四球率・奪三振率です。</p>
+      <p>投球回で割るだけだと「1イニングあたり0.5個」のような小さな数になって比べにくいので、9倍して「1試合投げ切ったら4.5個」という実感のある数字にしているわけです。</p>
+      <p>7イニング制の少年野球や草野球でも、他の資料と比べたいなら9倍のままにしておくのが無難です。「うちの1試合あたり」で見たいなら ×7 にしてもかまいませんが、<strong>×9と×7の数字を混ぜて比べない</strong>ことだけは守ってください（×7の値は×9の値の7/9になります）。</p>
+
+      <h2 id="third">投球回の「1/3」「2/3」は「×27÷アウト数」で</h2>
+      <p>投球回は<strong>取ったアウトの数 ÷ 3</strong>です。成績表の「5.1」「5.2」は5回1/3・5回2/3の略記で、5.1回・5.2回ではありません。</p>
+      <p>そこで式の「÷投球回」を「÷(アウト数÷3)」に置き換えると、9 × 3 ＝ 27 なので次の形になります。分数も小数も使わずに計算できます。</p>
+      <div class="point-box">
+        <div class="box-label">アウト数で計算する形</div>
+        <p><strong>与四球率 ＝ 与四球 × 27 ÷ 投球アウト数</strong><br><strong>奪三振率 ＝ 奪三振 × 27 ÷ 投球アウト数</strong></p>
+      </div>
+      <p>NPBの「記録の計算方法」の防御率の例でも、投球回183 1/3を183.33として計算しています。1/3を小数にすると割り切れないので、アウト数で計算するほうが誤差が出ません。</p>
+      <div class="failure-list">
+        <div class="failure-item">
+          <div class="failure-title">「5.2」を5.2のまま割ってしまう</div>
+          <p>投球回「5.2」（5回2/3＝17アウト）で与四球4なら、正しくは 4 × 27 ÷ 17 ＝ 108 ÷ 17 ≒ 6.35。「5.2」のまま 4 × 9 ÷ 5.2 とすると ≒ 6.92 となり、0.57もずれます。</p>
+          <div class="fix"><strong>対策：</strong>先にアウト数（5回2/3＝5×3＋2＝17アウト）に直してから計算する。</div>
+        </div>
+      </div>
+
+      <h2 id="examples">例題で覚える（計算式つき）</h2>
+      <div class="table-scroll">
+        <table class="compare-table fit">
+          <thead><tr><th>場面</th><th>計算式</th><th>答え</th></tr></thead>
+          <tbody>
+            <tr><td>6回・与四球3 の与四球率</td><td>3 × 9 ÷ 6</td><td>4.50</td></tr>
+            <tr><td>6回・奪三振7 の奪三振率</td><td>7 × 9 ÷ 6</td><td>10.50</td></tr>
+            <tr><td>5回1/3（16アウト）・与四球2 の与四球率</td><td>2 × 27 ÷ 16</td><td>3.38</td></tr>
+            <tr><td>5回1/3（16アウト）・奪三振5 の奪三振率</td><td>5 × 27 ÷ 16</td><td>8.44</td></tr>
+            <tr><td>6回・奪三振7・与四球3 のK/BB</td><td>7 ÷ 3</td><td>2.33</td></tr>
+            <tr><td>1回・奪三振2・与四球0（リリーフ）</td><td>K/9＝2 × 9 ÷ 1、BB/9＝0 × 9 ÷ 1</td><td>K/9 18.00 / BB/9 0.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>小数は第3位を四捨五入して第2位まで表示しています。与四球率・奪三振率の丸め方に公式の決まりは確認できなかったので、NPBの防御率の扱い（小数第3位まで求めて四捨五入）に合わせました。チーム内で桁を揃えておけば十分です。</p>
+      <p>最後の例のように、1イニングだけの登板は数字が極端に振れます。三振2つでK/9が18.00になるのは計算上正しいのですが、「1試合で18個三振を取る投手」という意味ではありません。投球回が少ないうちは参考程度に見てください。</p>
+
+      <div class="tool-card">
+        <div class="tool-card-header">
+          <div class="tool-icon">&#9918;</div>
+          <div>
+            <div class="tool-name">投球数カウンター（無料）</div>
+            <div class="tool-badge">無料 · 登録不要</div>
+          </div>
+        </div>
+        <p class="tool-desc">1球ごとにボール・ストライクを押すだけで、打者ごとの結果（三振・四球・死球など）が残ります。試合中にスコアブックを付けなくても、与四球・奪三振・アウト数の元になる数字がそろいます。</p>
+        <a href="https://somirai.jp/pitch-counter/" class="cta-btn" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','blog_cta_click',{location:'bb9_pitch_counter'});">投球数カウンターを開く &#8594;</a>
+      </div>
+
+      <h2 id="hbp">与四球率と与四死球率の違い</h2>
+      <p>与四球率は<strong>四球だけ</strong>、与四死球率は<strong>四球と死球を合わせて</strong>数えます。死球も「投げミスで打者を歩かせた」点では四球に近いので、制球の乱れをまとめて見たいときは与四死球率が便利です。</p>
+      <div class="table-scroll">
+        <table class="compare-table fit">
+          <thead><tr><th>7回（21アウト）・与四球2・与死球1</th><th>計算式</th><th>答え</th></tr></thead>
+          <tbody>
+            <tr><td>与四球率</td><td>2 × 9 ÷ 7</td><td>2.57</td></tr>
+            <tr><td>与四死球率</td><td>(2 ＋ 1) × 9 ÷ 7</td><td>3.86</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>NPBの個人投手成績の表（<a href="https://npb.jp/bis/2025/stats/idp1_g.html" target="_blank" rel="noopener">例：2025年度 読売ジャイアンツ 個人投手成績</a>）では、「四球」「故意四」「死球」「三振」「投球回」が別々の列で載っています。プロの成績から自分で計算するときは、この列をそのまま式に入れれば出せます。故意四球を分けて考えたい場合もあるので、どの列を使ったかを書いておくと後で比べやすくなります。</p>
+      <p>なお、WHIPは四球と安打を数え、<strong>死球は数えません</strong>。与四死球率と混ぜないように注意してください（詳しくは<a href="https://somirai.jp/blog/baseball-whip-calculation.html">WHIPの計算方法</a>）。</p>
+
+      <h2 id="kbb">K/BB（三振と四球の比）</h2>
+      <p>K/BBは奪三振 ÷ 与四球で、<strong>四球1つあたり三振をいくつ取ったか</strong>を表します。投球回を使わないので、端数の心配がありません。奪三振率と与四球率がそろっていれば、<strong>K/9 ÷ BB/9 でも同じ値</strong>になります（どちらも ×9÷投球回 が付いているので、割ると打ち消し合うため）。</p>
+      <ul>
+        <li>例：奪三振7・与四球3 → 7 ÷ 3 ≒ 2.33（K/9 10.50 ÷ BB/9 4.50 ≒ 2.33 と一致）</li>
+        <li>与四球が0のときは0で割ることになるので<strong>計算できません</strong>。成績表では「-」などにしておきます。</li>
+      </ul>
+
+      <h2 id="total">通算は「合計してから」計算する</h2>
+      <ul>
+        <li>1試合目：6回（18アウト）・与四球3・奪三振7 → 与四球率 4.50</li>
+        <li>2試合目：1回（3アウト）・与四球2・奪三振1 → 与四球率 2 × 9 ÷ 1 ＝ 18.00</li>
+      </ul>
+      <p>2つの平均 (4.50 ＋ 18.00) ÷ 2 ＝ 11.25 は<strong>誤り</strong>です。四球とアウト数をそれぞれ合計してから計算します。</p>
+      <div class="highlight-box">
+        <p><strong>与四球率：(3 ＋ 2) × 27 ÷ (18 ＋ 3) ＝ 135 ÷ 21 ≒ 6.43</strong><br><strong>奪三振率：(7 ＋ 1) × 27 ÷ 21 ＝ 216 ÷ 21 ≒ 10.29</strong></p>
+      </div>
+      <p>試合ごとの値を平均すると、1イニングしか投げていない試合が6イニングの試合と同じ重さで扱われてしまいます。シーズンや月の数字は、必ず四球・三振・アウト数の合計から出してください。</p>
+
+      <h2 id="pct">K%・BB%（打者あたり）との違い</h2>
+      <p>同じFanGraphsの解説には、分母を投球回ではなく<strong>対戦打者数</strong>にした指標も載っています。</p>
+      <div class="point-box">
+        <div class="box-label">打者あたりの指標</div>
+        <p><strong>K% ＝ 奪三振 ÷ 対戦打者数</strong><br><strong>BB% ＝ 与四球 ÷ 対戦打者数</strong></p>
+      </div>
+      <p>FanGraphsは、投手どうしを直接比べるなら打者あたりの割合のほうが役に立つ、と説明しています。理由は、走者を多く出す投手ほど1イニングに対戦する打者が増えるからです。</p>
+      <div class="table-scroll">
+        <table class="compare-table fit">
+          <thead><tr><th>1イニングの内容</th><th>K/9</th><th>K%</th></tr></thead>
+          <tbody>
+            <tr><td>打者3人・三振2（三者凡退）</td><td>2 × 9 ÷ 1 ＝ 18.00</td><td>2 ÷ 3 ≒ 66.7%</td></tr>
+            <tr><td>打者6人・三振2（3人に出塁を許した）</td><td>2 × 9 ÷ 1 ＝ 18.00</td><td>2 ÷ 6 ≒ 33.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>どちらもK/9は同じ18.00ですが、打者から三振を取った割合は2倍違います。対戦打者数はスコアブックか投球数カウンターの打者ごとの記録から数えられるので、余裕があればK%・BB%も並べておくと、投手の実力差がより正確に見えます。</p>
+
+      <h2 id="use">チームでの使い方</h2>
+      <ol>
+        <li><strong>まず与四球・与死球・奪三振・アウト数を試合ごとに記録する。</strong>率はあとからいつでも計算できますが、元の数は試合のあとでは思い出せません。</li>
+        <li><strong>月ごと・シーズンごとに合計して計算する。</strong>1試合ごとの率は振れが大きいので、ある程度投球回がたまってから見ます。</li>
+        <li><strong>比べるのはチーム内の投手どうしか、同じ投手の前後。</strong>相手チームのレベルや審判の判定でも変わるため、別のチームや別のリーグの数字とは単純に比べられません。</li>
+        <li><strong>防御率・WHIPと並べる。</strong>与四球率が高いのに防御率が良いなら「ピンチをしのいでいる」、与四球率は低いのにWHIPが高いなら「安打を打たれている」というように、何を直せばよいかが分かれます。防御率の出し方は<a href="https://somirai.jp/blog/baseball-era-calculation.html">防御率の計算方法</a>で解説しています。</li>
+      </ol>
+      <p>FanGraphsの解説では、K%・BB%などは球場・リーグ・シーズンの違いを補正していない数字だ、とも注意されています。与四球率・奪三振率も同じで、条件が違う数字を並べるときは差を割り引いて見てください。</p>
+
+      <h2 id="faq">よくある質問（FAQ）</h2>
+      <div class="faq-section">
+      <div class="faq-item"><div class="faq-q">与四球率の計算式は？</div><div class="faq-a">与四球率（BB/9） ＝ 与四球 × 9 ÷ 投球回 です。6回で与四球3なら 3 × 9 ÷ 6 ＝ 4.50 です。投球回に1/3・2/3があるときは 与四球 × 27 ÷ アウト数 で計算すると誤差が出ません。</div></div>
+      <div class="faq-item"><div class="faq-q">奪三振率の計算式は？</div><div class="faq-a">奪三振率（K/9） ＝ 奪三振 × 9 ÷ 投球回 です。9イニング投げたら三振をいくつ取るかを表します。6回で奪三振7なら 7 × 9 ÷ 6 ＝ 10.50 です。</div></div>
+      <div class="faq-item"><div class="faq-q">投球回「5回2/3」はどう計算しますか？</div><div class="faq-a">5回2/3は 5 × 3 ＋ 2 ＝ 17アウトです。与四球4なら 4 × 27 ÷ 17 ≒ 6.35。「5.2」をそのまま割ると 6.92 になり誤りです。</div></div>
+      <div class="faq-item"><div class="faq-q">与四球率に死球は入りますか？</div><div class="faq-a">与四球率には入れません。死球も含めたいときは与四死球率（(与四球＋与死球) × 9 ÷ 投球回）を使います。与四死球率は定義が人によって違うので、使うときは死球を含めたことを書き添えると誤解がありません。</div></div>
+      <div class="faq-item"><div class="faq-q">K/BBはどう計算しますか？与四球0のときは？</div><div class="faq-a">K/BB ＝ 奪三振 ÷ 与四球 です。奪三振7・与四球3なら 2.33。K/9 ÷ BB/9 でも同じ値になります。与四球が0のときは0で割ることになるので計算できません。</div></div>
+      <div class="faq-item"><div class="faq-q">通算の与四球率は試合ごとの値を平均すればいいですか？</div><div class="faq-a">いいえ。与四球とアウト数をそれぞれ合計してから 与四球合計 × 27 ÷ アウト数合計 で計算します。平均すると短い登板の数字が大きく効いてしまいます。</div></div>
+      <div class="faq-item"><div class="faq-q">奪三振率とK%はどちらを見ればいいですか？</div><div class="faq-a">FanGraphsの解説では、投手どうしを直接比べるなら対戦打者数で割るK%・BB%のほうが役に立つとされています。走者を多く出す投手ほど1イニングの打者数が増え、K/9が実力より良く見えることがあるためです。記録が投球回しかないときは奪三振率で十分です。</div></div>
+      </div>
+
+      <h2 id="source">参考・出典</h2>
+      <ul>
+        <li><a href="https://npb.jp/scoring/calculation.html" target="_blank" rel="noopener">NPB 日本野球機構「記録の計算方法」</a>：防御率の式と「9イニングあたり」の説明、率の丸め方、投球回183 1/3を183.33とする計算例</li>
+        <li><a href="https://npb.jp/bis/2025/stats/idp1_g.html" target="_blank" rel="noopener">NPB「2025年度 読売ジャイアンツ 個人投手成績（セントラル・リーグ）」</a>：個人投手成績の列（投球回・四球・故意四・死球・三振など）</li>
+        <li><a href="https://library.fangraphs.com/pitching/rate-stats/" target="_blank" rel="noopener">FanGraphs Sabermetrics Library「Strikeout and Walk Rates」</a>：K/9・BB/9・K%・BB%の式、打者あたりの指標が比較に向く理由、補正していない数字であること</li>
+      </ul>
+      <p>本文中の例題の数値は、上記の式に基づく筆者の計算で、計算式を併記しています。「×27÷アウト数」の形とK/BB＝K/9÷BB/9は、上の式を変形したものです。</p>
+
+      <a href="https://somirai.jp/blog/baseball-whip-calculation.html" class="related-article">
+        <span class="related-article-icon">&#128200;</span>
+        <div>
+          <div class="related-article-label">関連記事</div>
+          <div class="related-article-title">WHIPの計算方法【(与四球＋被安打)÷投球回】数え方と例題・防御率との違い</div>
+        </div>
+      </a>
+      <a href="https://somirai.jp/blog/baseball-era-calculation.html" class="related-article">
+        <span class="related-article-icon">&#128200;</span>
+        <div>
+          <div class="related-article-label">関連記事</div>
+          <div class="related-article-title">防御率の計算方法【自責点×9÷投球回】1/3回の数え方と例題で覚える</div>
+        </div>
+      </a>
+    </div>
+    <!-- /article-body -->
+
+      <!-- 著者 -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:40px 0 0;display:flex;gap:16px;align-items:flex-start;">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ff6428,#e84410);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:18px;">S</div>
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mut);margin-bottom:4px;">この記事を書いた人</div>
+          <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">Somirai Lab 開発者</div>
+          <p style="font-size:13px;color:var(--text-sec);line-height:1.75;margin:0;">Somirai Lab 運営者。Next.js・React を使った無料Webツールを作成・運営しています。野球・習慣化・家計管理など、日常の小さな課題を解決するツールを中心に作成中。</p>
+        </div>
+      </div>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="https://somirai.jp/">ホーム</a>
+    <a href="https://somirai.jp/about.html">このサイトについて</a>
+    <a href="https://somirai.jp/privacy.html">プライバシーポリシー</a>
+    <a href="https://somirai.jp/contact.html">お問い合わせ</a>
+  </div>
+  <p>&#169; 2026 Somirai Lab</p>
+</footer>
+
+<script src="/shared/tool.js"></script>
+<script src="/shared/blog-ga.js"></script>
+<script>Tool.initTheme();</script>
+</body>
+</html>
