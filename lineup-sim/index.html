@@ -385,15 +385,21 @@ function readShared() {
 window.addEventListener('hashchange', () => { if (readShared()) { render(); window.scrollTo(0, 0); } });
 
 /* ---- 読み込み・リセット ---- */
-$('#loadMaker').addEventListener('click', () => {
+// スタメンメーカーの打順(9人)の名前を読み込む。silent=true はスタメンメーカーから来たとき(確認なし)
+function loadFromMaker(silent) {
   const players = Tool.load('sm_players', []), order = Tool.load('sm_order', []);
   const byId = Object.fromEntries((Array.isArray(players) ? players : []).filter(p => p && p.id).map(p => [p.id, p]));
   const names = (Array.isArray(order) ? order : []).slice(0, 9).map(s => s && (s.guestName || (byId[s.playerId] || {}).name)).filter(Boolean).map(String);
-  if (names.length !== 9) { $('#msg').textContent = 'スタメンメーカーで9人そろった打順が見つかりません。先にスタメンメーカーで打順を組んでください。'; return; }
+  if (names.length !== 9) {
+    $('#msg').textContent = silent ? 'スタメンメーカーの打順が9人そろっていないので、架空の9人のままです。9人そろえてから、もう一度送ってください。' : 'スタメンメーカーで9人そろった打順が見つかりません。先にスタメンメーカーで打順を組んでください。';
+    return false;
+  }
   L = names.map((n, i) => ({ ...L[i], name: n.slice(0, 12) })); render(); changed();
-  $('#msg').textContent = '9人の名前を読み込みました。タイプか数字を選手に合わせて変えてください。';
-  if (typeof gtag === 'function') gtag('event', 'lsim_import');
-});
+  $('#msg').textContent = silent ? 'スタメンメーカーの9人を読み込みました。打率などは仮の数字なので、選手に合わせてタイプか数字を変えてから回してください。' : '9人の名前を読み込みました。タイプか数字を選手に合わせて変えてください。';
+  if (typeof gtag === 'function') gtag('event', 'lsim_import', { from: silent ? 'tactician_link' : 'button' });
+  return true;
+}
+$('#loadMaker').addEventListener('click', () => loadFromMaker(false));
 $('#reset').addEventListener('click', () => {
   if (!confirm('入力を消して、架空の9人に戻します。よろしいですか。')) return;
   L = DEFAULT.map(p => ({ ...p })); render(); changed(); $('#msg').textContent = '架空の9人に戻しました。';
@@ -401,6 +407,11 @@ $('#reset').addEventListener('click', () => {
 
 Tool.initTheme(); Tool.initCookie();
 readShared(); render();
+// スタメンメーカーの「打線シミュレーターで143試合を回す」から来たとき
+if (new URLSearchParams(location.search).get('from') === 'tactician') {
+  history.replaceState(null, '', location.pathname);
+  if (loadFromMaker(true)) document.querySelector('#order').scrollIntoView({ block: 'start' });
+}
 </script>
 </body>
 </html>

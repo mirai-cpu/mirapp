@@ -972,6 +972,11 @@
         <button class="btn btn-ghost btn-sm" onclick="addExtraSlot()" id="add-extra-btn">＋ 指名打者を追加</button>
       </div>
     </div>
+    <div class="card no-print" id="sim-link-card">
+      <div class="card-header"><span class="card-title">この打順で何点取れる？</span></div>
+      <p style="font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 10px">打線シミュレーターに今の9人を送って、143試合を自動で回します。1試合平均の得点と、もっと点が取れる打順があるかを比べられます。</p>
+      <a class="btn btn-ghost btn-sm" href="/lineup-sim/?from=tactician" onclick="if(typeof gtag==='function')gtag('event','cross_tool_click',{from:'tactician_order',to:'lineup_sim'})" style="text-decoration:none;display:inline-flex">打線シミュレーターで143試合を回す</a>
+    </div>
     <div class="save-dock no-print" id="save-dock" hidden>
       <span class="dock-count" id="dock-count">0 / 9人</span>
       <button class="btn btn-primary" id="dock-save" type="button" onclick="saveLineup('dock')">オーダーを保存</button>
