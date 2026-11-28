@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja" data-tint="orange">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>打線シミュレーター【無料】打順を組んで143試合を自動で回す｜野球成績シミュレーター | Somirai Lab</title>
+<meta name="description" content="9人の打順と打率・出塁率・本塁打を入れると、143試合を自動で回して1試合平均の得点と選手ごとの成績(打率・本塁打・打点・得点)を出す無料の打線シミュレーター。どの打順が一番点を取れるかも、誤差つきで比べます。プロ野球ファンの打線予想にも、草野球・少年野球の打順決めにも。登録不要・スマホ対応。">
+<meta name="keywords" content="打線シミュレーター,野球成績シミュレーター,打順シミュレーター,打線 組み方,最適打順,野球 シミュレーション サイト,プロ野球 打線 予想">
+<link rel="canonical" href="https://somirai.jp/lineup-sim/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://somirai.jp/lineup-sim/">
+<meta property="og:title" content="打線シミュレーター｜打順を組んで143試合を自動で回す">
+<meta property="og:description" content="打率・出塁率・本塁打を入れた9人の打順で143試合を回し、得点と選手の成績を予想。一番点が取れる打順も誤差つきで比べます。">
+<meta property="og:site_name" content="Somirai Lab">
+<meta property="og:image" content="https://somirai.jp/icons/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2B2420">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"打線シミュレーター","url":"https://somirai.jp/lineup-sim/","description":"9人の打順と打率・出塁率・本塁打から143試合を自動で回し、得点と選手ごとの成績を予想する無料ツール。打順の比較つき。","applicationCategory":"SportsApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","author":{"@type":"Organization","name":"Somirai Lab","url":"https://somirai.jp/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"結果はどうやって決まりますか？","acceptedAnswer":{"@type":"Answer","text":"入力した打率・出塁率・本塁打から1打席ごとの結果の確率を作り、乱数で1打席ずつ抽選して試合を進めます。二塁打の割合や走者の進み方は、このツールで決めた設計値で、ページ内の表で公開しています。実在のリーグの統計ではありません。"}},
+{"@type":"Question","name":"打順を変えると何点くらい変わりますか？","acceptedAnswer":{"@type":"Answer","text":"このツールのモデルで試した範囲では、打順の違いで変わる得点は1試合あたり0.1〜0.3点ほどでした。「打順を比べる」では、候補の打順と今の打順を3万試合ずつ回し、差が誤差の範囲を超えるかどうかを表示します。"}},
+{"@type":"Question","name":"143試合というのは何の数字ですか？","acceptedAnswer":{"@type":"Answer","text":"日本のプロ野球(NPB)のセ・パ公式戦の1球団あたりの試合数です。2026年度はリーグ内の対戦125試合と交流戦18試合の計143試合です。"}},
+{"@type":"Question","name":"入力した選手名はどこに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"お使いの端末のブラウザの中だけです。サーバーには送りません。「URLで送る」を押したときだけ、入力した内容がURLの中に入ります。"}}
+]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-902VNDKEE9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-902VNDKEE9');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/tool.css">
+<style>
+  .wrap { max-width: 560px; }
+  /* 結果の電光掲示板(この画面で1か所だけ) */
+  .board { margin-top: 16px; background: #2B2420; color: #F5F7F6; border-radius: var(--r); padding: 14px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+  .board .k { font-size: .8125rem; color: #B9B1AA; }
+  .board .v { font-family: var(--board); font-size: 2.6rem; line-height: 1.1; color: #F5C400; }
+  .board .v small { font-size: 1rem; color: #F5F7F6; margin-left: 4px; }
+  .board .v2 { font-family: var(--board); font-size: 1.9rem; line-height: 1.2; }
+  .board .note { grid-column: 1 / -1; font-size: .8125rem; color: #B9B1AA; }
+  .order { list-style: none; margin-top: 12px; border-top: 2px solid var(--ink); }
+  .order li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .order .r1 { display: flex; align-items: center; gap: 6px; }
+  .order .no { flex: 0 0 1.6em; font-weight: 700; font-size: 1.15rem; text-align: center; }
+  .order .nm { flex: 1; min-width: 0; min-height: 44px; }
+  .order select.in { flex: 0 0 6.6em; min-height: 44px; padding: 4px 6px; }
+  .order .mv { flex: 0 0 38px; min-height: 44px; background: none; border: 2px solid var(--rule); border-radius: var(--r); font-weight: 700; }
+  .order .r2 { display: flex; gap: 6px; margin-top: 6px; padding-left: calc(1.6em + 6px); }
+  .order .r2 label { flex: 1; font-size: .75rem; color: var(--ink-sec); }
+  .order .r2 input { min-height: 40px; padding: 4px 8px; font-size: .9375rem; }
+  .res { margin-top: 18px; }
+  .res[hidden] { display: none; }
+  .res h2 { font-size: 1.05rem; }
+  .tbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .875rem; }
+  .tbl th, .tbl td { border-bottom: 1px solid var(--rule); padding: 6px 4px; text-align: right; white-space: nowrap; }
+  .tbl th:nth-child(2), .tbl td:nth-child(2) { text-align: left; white-space: normal; }
+  .tbl thead th { color: var(--ink-sec); font-weight: 400; font-size: .75rem; }
+  .scroll { overflow-x: auto; }
+  .line { display: grid; grid-template-columns: repeat(10, 1fr); border: 2px solid var(--ink); border-radius: var(--r); overflow: hidden; margin-top: 8px; text-align: center; font-size: .875rem; }
+  .line span { padding: 4px 0; border-left: 1px solid var(--rule); }
+  .line span:first-child { border-left: 0; }
+  .line .h { background: var(--ink); color: var(--bg); font-size: .75rem; }
+  .codes { font-size: .8125rem; color: var(--ink-sec); }
+  .opt-list { list-style: none; margin-top: 8px; }
+  .opt-list li { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--rule); }
+  .opt-list .moved { font-weight: 700; }
+  .opt-list small { color: var(--ink-sec); margin-left: auto; }
+  .verdict { margin-top: 10px; padding: 10px 12px; border-left: 5px solid var(--liner); background: color-mix(in srgb, var(--liner) 12%, transparent); font-size: .9375rem; }
+  .bar { height: 8px; border: 2px solid var(--ink); border-radius: 6px; margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--btn-bg); }
+  .article { margin-top: 36px; border-top: 2px solid var(--ink); padding-top: 8px; }
+  .article h2 { font-size: 1.15rem; margin-top: 24px; line-height: 1.45; }
+  .article h3 { font-size: 1rem; margin-top: 18px; }
+  .article p, .article li { font-size: .9375rem; color: var(--ink-sec); margin-top: 8px; }
+  .article ul, .article ol { padding-left: 1.3em; }
+  .article table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .875rem; }
+  .article th, .article td { border-bottom: 1px solid var(--rule); padding: 7px 6px; text-align: left; vertical-align: top; }
+  .article th { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="/" class="nav-logo" aria-label="Somirai Lab トップへ">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="n1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#111114"/><stop offset="100%" stop-color="#0a0a0b"/></linearGradient><linearGradient id="n2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6428"/><stop offset="100%" stop-color="#e84410"/></linearGradient></defs><rect width="120" height="120" rx="24" fill="url(#n1)"/><circle cx="60" cy="52" r="18" fill="url(#n2)"/><circle cx="56" cy="47" r="6" fill="#fff" opacity=".2"/><path d="M60 28 L63 46 L60 52 L57 46Z" fill="#ffb088" opacity=".7"/><path d="M36 52 L52 54 L60 52 L52 50Z" fill="#ffb088" opacity=".55"/><path d="M84 52 L68 54 L60 52 L68 50Z" fill="#ffb088" opacity=".55"/></svg>
+      <span>Somirai Lab</span>
+    </a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="明るい面と暗い面を切り替える">暗い面</button>
+  </div>
+
+  <header class="head">
+    <h1>打線シミュレーター</h1>
+    <p class="sub">9人の打順で143試合を回して、得点と成績を予想します</p>
+  </header>
+
+  <div class="received" id="received" hidden style="margin-top:14px;padding:12px 14px;border:2px solid var(--ink);border-radius:var(--r)">
+    <p><b>届いた打線です。</b>このまま回せます。書き換えると、あなたの端末に保存されます。</p>
+  </div>
+
+  <div class="board" aria-live="polite">
+    <div><div class="k">1試合平均の得点</div><div class="v" id="bMean">-<small>点</small></div></div>
+    <div><div class="k">143試合で</div><div class="v2" id="bSeason">-</div></div>
+    <p class="note" id="bNote">下の打順のまま「143試合を回す」を押してください。架空の9人が入っています。</p>
+  </div>
+
+  <button class="btn-main" id="runSeason" type="button">143試合を回す</button>
+  <div class="btn-row">
+    <button class="btn-sub" id="runOne" type="button">1試合だけ見る</button>
+    <button class="btn-sub" id="runOpt" type="button">打順を比べる</button>
+  </div>
+
+  <section class="res" id="resOpt" hidden>
+    <h2>一番点が取れそうな打順</h2>
+    <div class="bar" id="optBar" aria-hidden="true"><i></i></div>
+    <p class="hint" id="optMsg"></p>
+    <ol class="opt-list" id="optList"></ol>
+    <div class="verdict" id="optVerdict" hidden></div>
+    <button class="btn-sub" id="applyOpt" type="button" hidden>この打順にする</button>
+  </section>
+
+  <section class="res" id="resOne" hidden>
+    <h2>1試合の結果</h2>
+    <div class="line" id="lineScore"></div>
+    <div class="scroll"><table class="tbl" id="oneTbl"></table></div>
+    <p class="hint">記号: 安=単打 二=二塁打 三=三塁打 本=本塁打 四=四球 K=三振 ゴ=ゴロ 飛=フライ 併=併殺</p>
+  </section>
+
+  <section class="res" id="resSeason" hidden>
+    <h2>143試合の成績(予想)</h2>
+    <div class="scroll"><table class="tbl" id="seasonTbl"></table></div>
+    <p class="hint">乱数で回すので、押すたびに少し変わります。成績は1シーズン分(143試合)です。</p>
+  </section>
+
+  <div class="btn-row" style="margin-top:6px">
+    <button class="btn-sub" id="share" type="button">結果を送る</button>
+    <button class="btn-sub" id="copyLink" type="button">URLで送る</button>
+  </div>
+
+  <div class="field">
+    <span class="lbl">打順(タイプを選ぶか、打率・出塁率・本塁打を直接入れます(手入力)。本塁打は550打数あたりの本数)</span>
+  </div>
+  <ol class="order" id="order"></ol>
+  <button class="btn-sub" id="loadMaker" type="button">スタメンメーカーの打順を読み込む</button>
+  <button class="btn-sub" id="reset" type="button">架空の9人に戻す</button>
+  <p class="hint" id="msg" role="status"></p>
+
+  <article class="article">
+    <h2>打線シミュレーターでできること</h2>
+    <p>9人の打順と、各打者の打率・出塁率・本塁打の目安を入れると、1打席ずつ乱数で結果を決めて試合を進め、143試合を自動で回します。1試合平均の得点、1シーズンの総得点、選手ごとの打率・本塁打・打点・得点・出塁率の予想が出ます。</p>
+    <ul>
+      <li><b>143試合を回す</b>: 1シーズン分を回して、チームの得点と選手の成績を出します。</li>
+      <li><b>1試合だけ見る</b>: 1試合のイニングごとの得点と、各打者の打席の結果を見られます。</li>
+      <li><b>打順を比べる</b>: 2人ずつ入れ替えながら点が増える打順を探し、見つけた候補を今の打順と3万試合ずつ回して比べ直します。差が誤差の範囲なら、そう表示します。</li>
+    </ul>
+    <p>143試合は、日本のプロ野球(NPB)のセ・パ公式戦の1球団あたりの試合数です。2026年度はリーグ内の対戦125試合と交流戦18試合で計143試合です(<a href="https://npb.jp/games/2026/schedule_note_cl.html" target="_blank" rel="noopener">NPB「2026年度セントラル・リーグ公式戦日程について」</a>)。</p>
+
+    <h2>使い方</h2>
+    <ol>
+      <li>打順の欄に名前を入れ、打者のタイプを選びます。タイプを選ぶと打率・出塁率・本塁打に目安の数字が入ります。数字を直接書き換えることもできます。</li>
+      <li>▲▼で打順を入れ替えます。スタメンメーカーで組んだ打順があれば「スタメンメーカーの打順を読み込む」で9人を取り込めます。</li>
+      <li>「143試合を回す」でシーズンの予想、「打順を比べる」で一番点が取れそうな打順の候補を出します。</li>
+      <li>気に入った打順は「結果を送る」でLINEやXに、「URLで送る」で同じ打線を相手に渡せます。</li>
+    </ol>
+
+    <h2>打者のタイプの目安</h2>
+    <table>
+      <thead><tr><th>タイプ</th><th>打率</th><th>出塁率</th><th>本塁打(550打数あたり)</th></tr></thead>
+      <tbody>
+        <tr><td>平均</td><td>.260</td><td>.320</td><td>10</td></tr>
+        <tr><td>巧打</td><td>.300</td><td>.360</td><td>5</td></tr>
+        <tr><td>長距離</td><td>.250</td><td>.330</td><td>30</td></tr>
+        <tr><td>選球眼</td><td>.250</td><td>.370</td><td>8</td></tr>
+        <tr><td>強打者</td><td>.300</td><td>.390</td><td>30</td></tr>
+        <tr><td>控え</td><td>.220</td><td>.270</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <p>タイプの数字は、このツールで決めた目安です。実在の選手の成績を使う場合は、その選手の打率・出塁率と、本塁打を550打数あたりに直した本数(本塁打 ÷ 打数 × 550)を入れてください。例えば480打数で24本なら 24 ÷ 480 × 550 ＝ 27.5本です。</p>
+
+    <h2>結果の決まり方(設計値)</h2>
+    <p>1打席の結果の確率は、入力した数字から次の式で作ります。四球率は、出塁率 ＝ (安打＋四球) ÷ 打席、打率 ＝ 安打 ÷ (打席－四球) の2つの式から、<b>四球率 ＝ (出塁率－打率) ÷ (1－打率)</b> として求めています(死球・犠打・犠飛は四球や凡退にまとめています)。</p>
+    <table>
+      <thead><tr><th>項目</th><th>このツールの設計値</th></tr></thead>
+      <tbody>
+        <tr><th>安打の内訳</th><td>本塁打は入力のとおり。残りの安打のうち二塁打18%・三塁打2%・単打80%</td></tr>
+        <tr><th>凡退の内訳</th><td>三振22%・ゴロ43%・フライ35%</td></tr>
+        <tr><th>単打</th><td>三塁走者は生還。二塁走者は60%で生還、40%で三塁止まり。一塁走者は三塁が空いていれば25%で三塁へ、それ以外は二塁へ</td></tr>
+        <tr><th>二塁打</th><td>二塁・三塁走者は生還。一塁走者は40%で生還、60%で三塁へ</td></tr>
+        <tr><th>三塁打・本塁打</th><td>走者は全員生還</td></tr>
+        <tr><th>四球</th><td>押し出される走者だけ進む</td></tr>
+        <tr><th>ゴロ(二死未満)</th><td>一塁走者がいれば35%で併殺(三死にならなければ他の走者は1つ進む)。併殺でなければ打者アウトで走者は全員1つ進む。一塁走者がいなければ、三塁走者は50%で生還、二塁走者は50%で三塁へ</td></tr>
+        <tr><th>フライ(二死未満)</th><td>三塁走者は50%で生還(犠牲フライ)。二塁走者は25%で三塁へ</td></tr>
+        <tr><th>二死・三振</th><td>走者は進まない</td></tr>
+        <tr><th>試合</th><td>9回まで。延長・エラー・盗塁・代打・投手の交代はありません。毎試合1番から始まります</td></tr>
+      </tbody>
+    </table>
+    <p>この設計値で、打率.260・出塁率.320・本塁打10本の打者を9人並べると、1試合平均の得点はおよそ3.9点になります(このツールで20,000試合を回した結果)。打点は、安打・四球・ゴロ・犠牲フライで入った点を打者につけ、併殺の間の得点にはつけていません。</p>
+
+    <h2>打順でどれくらい点が変わるか</h2>
+    <p>このツールのモデルで試した範囲では、打順による違いは思ったより小さく、よく考えた打順と、そこから入れ替えた打順の差は1試合あたり0.1〜0.3点ほどでした。例えば、出塁率の高い打者を上位に、長打のある打者を3・4番に置いた打順と、その逆順(9番から1番へ並べ替えたもの)を2万試合ずつ回すと、差は1試合あたり約0.24点でした。143試合では約34点(0.24 × 143)の差になります。</p>
+    <p>差が小さいので、数百試合回しただけでは、乱数のばらつきで順位が入れ替わります。「打順を比べる」では、候補を探すときと確かめるときで別の乱数を使い、確かめるときは3万試合ずつ回して、差が誤差(標準誤差の2倍)を超えるかどうかを表示しています。誤差の範囲なら「今の打順とほぼ同じ」と出ます。</p>
+    <h3>考え方のヒント</h3>
+    <ul>
+      <li>打席がいちばん多く回るのは1番です。上位ほど打席が増えるので、出塁率の高い打者を上に置くと点が増えやすくなります。</li>
+      <li>長打のある打者の前に走者がいると、1本で入る点が増えます。</li>
+      <li>草野球や少年野球の打順の決め方は<a href="/blog/baseball-batting-order.html">野球の打順の組み方</a>、実際のオーダー作りは<a href="/order-maker/">スタメンメーカー</a>でどうぞ。</li>
+    </ul>
+
+    <details>
+      <summary>よくある質問</summary>
+      <p><b>結果はどうやって決まりますか。</b><br>入力した打率・出塁率・本塁打から1打席ごとの結果の確率を作り、乱数で1打席ずつ抽選して試合を進めます。二塁打の割合や走者の進み方は、上の表のこのツールの設計値です。実在のリーグの統計ではありません。</p>
+      <p><b>相手の投手は考えていますか。</b><br>いいえ。入力した打率・出塁率は、平均的な相手と対戦したときの数字として扱っています。</p>
+      <p><b>走力やバントは入っていますか。</b><br>入っていません。盗塁・送りバント・エンドランなどの作戦を試したいときは、采配ゲームの<a href="/skipper/">SKIPPER</a>をどうぞ。</p>
+      <p><b>入力した選手名はどこに保存されますか。</b><br>お使いの端末のブラウザの中だけです。サーバーには送りません。「URLで送る」を押したときだけ、入力した内容がURLの中に入ります。</p>
+    </details>
+  </article>
+
+  <footer>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <a href="/">Somirai Lab トップ</a>
+    <a href="/order-maker/">スタメンメーカー</a>
+    <a href="/skipper/">SKIPPER</a>
+    <a href="/senryoku/">戦力整理メーカー</a>
+  </footer>
+</div>
+
+<script src="/shared/tool.js"></script>
+<script src="/lineup-sim/sim.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const KEY = 'somirai-lineup-sim-v1';
+const TYPES = {
+  '平均': { avg: .260, obp: .320, hr: 10 }, '巧打': { avg: .300, obp: .360, hr: 5 }, '長距離': { avg: .250, obp: .330, hr: 30 },
+  '選球眼': { avg: .250, obp: .370, hr: 8 }, '強打者': { avg: .300, obp: .390, hr: 30 }, '控え': { avg: .220, obp: .270, hr: 3 },
+};
+// 架空の9人(実在の選手ではありません)
+const DEFAULT = [['青木', '巧打'], ['石田', '選球眼'], ['上田', '強打者'], ['遠藤', '長距離'], ['岡本', '平均'], ['片岡', '長距離'], ['木下', '平均'], ['小山', '控え'], ['坂本', '控え']]
+  .map(([name, type]) => ({ name, type, ...TYPES[type] }));
+let L = Tool.load(KEY, null);
+if (!Array.isArray(L) || L.length !== 9) L = DEFAULT.map(p => ({ ...p }));
+let viewingShared = false, used = false, lastSeason = null;
+const SEASON = 143;
+
+/* ---- 打順の入力欄 ---- */
+const f3 = x => (Math.round(x * 1000) / 1000).toFixed(3).replace(/^0/, '');
+function render() {
+  $('#order').innerHTML = L.map((p, i) => `
+    <li data-i="${i}">
+      <div class="r1">
+        <span class="no">${i + 1}</span>
+        <input class="in nm" data-k="name" value="${Tool.esc(p.name)}" maxlength="12" aria-label="${i + 1}番の名前" autocomplete="off">
+        <select class="in" data-k="type" aria-label="${i + 1}番のタイプ">${[...Object.keys(TYPES), '手入力'].map(t => `<option${t === p.type ? ' selected' : ''}>${t}</option>`).join('')}</select>
+        <button class="mv" data-mv="-1" type="button" aria-label="${i + 1}番を1つ上へ"${i === 0 ? ' disabled' : ''}>▲</button>
+        <button class="mv" data-mv="1" type="button" aria-label="${i + 1}番を1つ下へ"${i === 8 ? ' disabled' : ''}>▼</button>
+      </div>
+      <div class="r2">
+        <label>打率<input class="in" data-k="avg" inputmode="decimal" value="${f3(p.avg)}"></label>
+        <label>出塁率<input class="in" data-k="obp" inputmode="decimal" value="${f3(p.obp)}"></label>
+        <label>本塁打<input class="in" data-k="hr" inputmode="numeric" value="${Math.round(p.hr * 10) / 10}"></label>
+      </div>
+    </li>`).join('');
+}
+function num(v, lo, hi) { const x = parseFloat(String(v).replace(/[^\d.]/g, '')); if (!isFinite(x)) return null; const y = x >= 1 && hi <= 1 ? x / 1000 : x; return Math.max(lo, Math.min(hi, y)); }
+function changed() {
+  if (viewingShared) { viewingShared = false; $('#received').hidden = true; }
+  Tool.save(KEY, L);
+  if (!used) { used = true; if (typeof gtag === 'function') gtag('event', 'lsim_edit'); }
+}
+$('#order').addEventListener('input', e => {
+  const li = e.target.closest('li'), k = e.target.dataset.k; if (!li || !k) return;
+  const p = L[+li.dataset.i];
+  if (k === 'name') p.name = e.target.value.slice(0, 12);
+  else if (k === 'type') { if (TYPES[e.target.value]) Object.assign(p, TYPES[e.target.value]); p.type = e.target.value; render(); }
+  else {
+    const v = k === 'hr' ? num(e.target.value, 0, 80) : num(e.target.value, 0, k === 'avg' ? .6 : .8);
+    if (v === null) return;
+    p[k] = v; p.type = '手入力'; li.querySelector('select').value = '手入力';
+  }
+  changed();
+});
+$('#order').addEventListener('change', e => { if (e.target.dataset.k && e.target.dataset.k !== 'type' && e.target.dataset.k !== 'name') render(); });
+$('#order').addEventListener('click', e => {
+  const b = e.target.closest('[data-mv]'); if (!b) return;
+  const i = +b.closest('li').dataset.i, j = i + +b.dataset.mv; if (j < 0 || j > 8) return;
+  [L[i], L[j]] = [L[j], L[i]]; render(); changed();
+  $(`#order li[data-i="${j}"] [data-mv="${b.dataset.mv}"]`)?.focus();
+});
+function warnObp() { const bad = L.filter(p => p.obp < p.avg).map(p => p.name || '名前なし'); return bad.length ? `出塁率が打率より低い選手(${bad.join('、')})は、四球0として計算します。` : ''; }
+
+/* ---- 143試合 ---- */
+const seed = () => Tool.randInt(2147483647);
+function runSeason() {
+  const r = LineupSim.simulate(L, SEASON, seed(), { stats: true });
+  lastSeason = r;
+  $('#bMean').innerHTML = `${r.mean.toFixed(2)}<small>点</small>`;
+  $('#bSeason').textContent = `${Math.round(r.mean * SEASON)}点`;
+  $('#bNote').textContent = `1試合平均は押すたびに少し変わります(143試合だと±0.5点ほど)。${warnObp()}`;
+  const rows = r.stats.map((s, i) => `<tr><td>${i + 1}</td><td>${Tool.esc(L[i].name || '-')}</td><td>${s.pa}</td><td>${f3(s.ab ? s.h / s.ab : 0)}</td><td>${s.hr}</td><td>${s.rbi}</td><td>${s.r}</td><td>${f3(s.pa ? (s.h + s.bb) / s.pa : 0)}</td></tr>`).join('');
+  $('#seasonTbl').innerHTML = `<thead><tr><th></th><th>名前</th><th>打席</th><th>打率</th><th>本塁打</th><th>打点</th><th>得点</th><th>出塁率</th></tr></thead><tbody>${rows}</tbody>`;
+  $('#resSeason').hidden = false;
+  if (typeof gtag === 'function') gtag('event', 'lsim_season', { mean: Math.round(r.mean * 100) / 100 });
+}
+$('#runSeason').addEventListener('click', () => { runSeason(); $('#resSeason').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+
+/* ---- 1試合 ---- */
+const CODE = { single: '安', double: '二', triple: '三', hr: '本', bb: '四', k: 'K', ground: 'ゴ', fly: '飛', dp: '併' };
+$('#runOne').addEventListener('click', () => {
+  const g = LineupSim.simulate(L, 1, seed(), { keepGames: true, stats: true });
+  const G = g.games[0];
+  $('#lineScore').innerHTML = [...Array(9).keys()].map(i => `<span class="h">${i + 1}</span>`).join('') + '<span class="h">計</span>' + G.line.map(x => `<span>${x}</span>`).join('') + `<span><b>${G.runs}</b></span>`;
+  $('#oneTbl').innerHTML = `<thead><tr><th></th><th>名前</th><th>打席の結果</th><th>打点</th></tr></thead><tbody>${G.log.map((lg, i) => `<tr><td>${i + 1}</td><td>${Tool.esc(L[i].name || '-')}</td><td class="codes" style="text-align:left">${lg.map(c => CODE[c] || c).join(' ')}</td><td>${g.stats[i].rbi}</td></tr>`).join('')}</tbody>`;
+  $('#resOne').hidden = false; $('#resOne').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (typeof gtag === 'function') gtag('event', 'lsim_one');
+});
+
+/* ---- 打順を比べる ---- */
+let optOrder = null, running = false;
+$('#runOpt').addEventListener('click', async () => {
+  if (running) return; running = true;
+  const btn = $('#runOpt'); btn.disabled = true; btn.textContent = '比べています…';
+  $('#resOpt').hidden = false; $('#optList').innerHTML = ''; $('#optVerdict').hidden = true; $('#applyOpt').hidden = true;
+  $('#optMsg').textContent = '2人ずつ入れ替えながら、点が増える打順を探しています(数秒かかります)。';
+  $('#resOpt').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  const bar = $('#optBar i'); bar.style.width = '0';
+  const tick = n => new Promise(res => { bar.style.width = Math.min(90, n / 1.3) + '%'; setTimeout(res, 0); });
+  const o = await LineupSim.optimize(L, { n: 6000, seed: seed(), margin: 0.03, tick });
+  $('#optMsg').textContent = '見つけた打順を、別の乱数で3万試合ずつ回して確かめています。';
+  await tick(117);
+  const cur = [...Array(9).keys()];
+  const c = LineupSim.compare(L, cur, o.order, 30000, seed());
+  bar.style.width = '100%';
+  optOrder = o.order;
+  $('#optList').innerHTML = o.order.map((pi, k) => `<li><span>${k + 1}</span><span class="${pi !== k ? 'moved' : ''}">${Tool.esc(L[pi].name || '-')}</span><small>${pi !== k ? `今は${pi + 1}番` : 'そのまま'}</small></li>`).join('');
+  const same = o.order.every((x, k) => x === k), err = 2 * c.se;
+  let v;
+  if (same || c.diff <= err) {
+    v = `<b>今の打順とほぼ同じです。</b>候補との差は1試合あたり${c.diff >= 0 ? '+' : ''}${c.diff.toFixed(2)}点で、誤差(±${err.toFixed(2)}点)の範囲です。今の打順のままで問題ありません。`;
+    $('#applyOpt').hidden = true;
+  } else {
+    v = `<b>この打順だと1試合あたり +${c.diff.toFixed(2)}点</b>(誤差±${err.toFixed(2)}点)。今の打順 ${c.a.toFixed(2)}点 → ${c.b.toFixed(2)}点で、143試合なら約${Math.round(c.diff * SEASON)}点多くなる計算です。`;
+    $('#applyOpt').hidden = false;
+  }
+  $('#optVerdict').innerHTML = v; $('#optVerdict').hidden = false;
+  $('#optMsg').textContent = `入れ替えを${o.evals}通り試しました(各6,000試合)。確かめは3万試合ずつです。`;
+  btn.disabled = false; btn.textContent = '打順を比べる'; running = false;
+  if (typeof gtag === 'function') gtag('event', 'lsim_optimize', { gain: Math.round(c.diff * 100) / 100, better: !(same || c.diff <= err) });
+});
+$('#applyOpt').addEventListener('click', () => {
+  if (!optOrder) return;
+  L = optOrder.map(i => L[i]); render(); changed();
+  $('#applyOpt').hidden = true; $('#msg').textContent = '打順を入れ替えました。';
+  if (typeof gtag === 'function') gtag('event', 'lsim_apply');
+  runSeason();
+});
+
+/* ---- 共有 ---- */
+function b64url(str) { const b = new TextEncoder().encode(str); let s = ''; b.forEach(x => { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unb64url(s) { const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
+function shareUrl() { return `https://somirai.jp/lineup-sim/?utm_source=lsim_share#d=${b64url(JSON.stringify(L.map(p => [p.name, Math.round(p.avg * 1000), Math.round(p.obp * 1000), Math.round(p.hr * 10) / 10])))}`; }
+$('#share').addEventListener('click', () => {
+  if (!lastSeason) runSeason();
+  const r = lastSeason;
+  const lines = L.map((p, i) => `${i + 1} ${p.name || '-'}  ${f3(r.stats[i].ab ? r.stats[i].h / r.stats[i].ab : 0)} ${r.stats[i].hr}本 ${r.stats[i].rbi}打点`).join('\n');
+  Tool.share(`【打線シミュレーター 143試合の予想】\n1試合平均 ${r.mean.toFixed(2)}点(143試合で${Math.round(r.mean * SEASON)}点)\n${lines}\n${shareUrl()}`, $('#share'));
+  if (typeof gtag === 'function') gtag('event', 'lsim_share', { kind: 'text' });
+});
+$('#copyLink').addEventListener('click', () => {
+  Tool.share(`この打線で143試合を回してみて\n${shareUrl()}`, $('#copyLink'));
+  if (typeof gtag === 'function') gtag('event', 'lsim_share', { kind: 'link' });
+});
+function readShared() {
+  const m = location.hash.match(/^#d=([A-Za-z0-9_-]+)$/); if (!m) return false;
+  history.replaceState(null, '', location.pathname + location.search);
+  try {
+    const a = JSON.parse(unb64url(m[1]));
+    if (!Array.isArray(a) || a.length !== 9) throw 0;
+    L = a.map(x => { const p = { name: String(x[0] || '').slice(0, 12), avg: Math.min(.6, (+x[1] || 0) / 1000), obp: Math.min(.8, (+x[2] || 0) / 1000), hr: Math.min(80, +x[3] || 0) }; p.type = Object.keys(TYPES).find(t => Math.abs(TYPES[t].avg - p.avg) < 1e-6 && Math.abs(TYPES[t].obp - p.obp) < 1e-6 && TYPES[t].hr === p.hr) || '手入力'; return p; });
+    viewingShared = true; $('#received').hidden = false;
+    if (typeof gtag === 'function') gtag('event', 'lsim_open_shared');
+  } catch (e) { $('#msg').textContent = 'URLを読み取れませんでした。送ってくれた人に、もう一度URLを送ってもらってください。'; }
+  return true;
+}
+window.addEventListener('hashchange', () => { if (readShared()) { render(); window.scrollTo(0, 0); } });
+
+/* ---- 読み込み・リセット ---- */
+$('#loadMaker').addEventListener('click', () => {
+  const players = Tool.load('sm_players', []), order = Tool.load('sm_order', []);
+  const byId = Object.fromEntries((Array.isArray(players) ? players : []).filter(p => p && p.id).map(p => [p.id, p]));
+  const names = (Array.isArray(order) ? order : []).slice(0, 9).map(s => s && (s.guestName || (byId[s.playerId] || {}).name)).filter(Boolean).map(String);
+  if (names.length !== 9) { $('#msg').textContent = 'スタメンメーカーで9人そろった打順が見つかりません。先にスタメンメーカーで打順を組んでください。'; return; }
+  L = names.map((n, i) => ({ ...L[i], name: n.slice(0, 12) })); render(); changed();
+  $('#msg').textContent = '9人の名前を読み込みました。タイプか数字を選手に合わせて変えてください。';
+  if (typeof gtag === 'function') gtag('event', 'lsim_import');
+});
+$('#reset').addEventListener('click', () => {
+  if (!confirm('入力を消して、架空の9人に戻します。よろしいですか。')) return;
+  L = DEFAULT.map(p => ({ ...p })); render(); changed(); $('#msg').textContent = '架空の9人に戻しました。';
+});
+
+Tool.initTheme(); Tool.initCookie();
+readShared(); render();
+</script>
+</body>
+</html>

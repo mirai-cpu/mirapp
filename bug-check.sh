@@ -361,6 +361,7 @@ check_html "$BASE/weather/index.html"       "FORECAST"               "https://so
 check_html "$BASE/swing/index.html"         "SWING!"                 "https://somirai.jp/swing/"
 check_html "$BASE/signs/index.html"         "SIGNS"                  "https://somirai.jp/signs/"
 check_html "$BASE/senryoku/index.html"      "戦力整理メーカー"       "https://somirai.jp/senryoku/"
+check_html "$BASE/lineup-sim/index.html"    "打線シミュレーター"     "https://somirai.jp/lineup-sim/"
 check_html "$BASE/skipper/index.html"       "SKIPPER"                "https://somirai.jp/skipper/"
 check_html "$BASE/draft/index.html"         "ドラフト会議"           "https://somirai.jp/draft/"
 check_html "$BASE/split/index.html"         "試合費用の割り勘"       "https://somirai.jp/split/"

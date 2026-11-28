@@ -3285,6 +3285,10 @@ if (players.length === 0 && window.innerWidth >= 768) {
 <section aria-label="関連ツール" style="background:var(--bg);border-top:1px solid var(--border);padding:28px 16px 20px;position:relative;z-index:1;">
   <p style="font-size:10px;color:var(--muted);margin:0 0 16px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;text-align:center;">Somirai Lab の他のツール</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:480px;margin:0 auto;">
+    <a href="https://somirai.jp/lineup-sim/" onclick="gtag('event','cross_tool_click',{from:'tactician',to:'lineup_sim'})" style="display:flex;flex-direction:column;gap:3px;background:var(--card);color:var(--text);padding:12px 13px;border-radius:8px;text-decoration:none;border:1px solid var(--border);transition:border-color .15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='#1c2a3a'">
+      <span style="font-size:13px;font-weight:700;letter-spacing:.03em;">打線シミュレーター</span>
+      <span style="font-size:10px;color:var(--muted);line-height:1.4;">この打順で143試合を回して得点を予想</span>
+    </a>
     <a href="https://somirai.jp/senryoku/" onclick="gtag('event','cross_tool_click',{from:'tactician',to:'senryoku'})" style="display:flex;flex-direction:column;gap:3px;background:var(--card);color:var(--text);padding:12px 13px;border-radius:8px;text-decoration:none;border:1px solid var(--border);transition:border-color .15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='#1c2a3a'">
       <span style="font-size:13px;font-weight:700;letter-spacing:.03em;">戦力整理メーカー</span>
       <span style="font-size:10px;color:var(--muted);line-height:1.4;">新加入・退団をポジション別に画像化</span>
