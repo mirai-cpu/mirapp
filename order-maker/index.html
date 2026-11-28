@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="無料の打順メーカー。自分のチームの選手名を登録するだけで、野球のオーダー表・スタメン表が60秒で完成。印刷してそのまま試合で使えるほか、守備配置図つきでLINEにワンタップ共有も可能。草野球・少年野球に最適。スタメンシミュレーター(シュミレーター)としても使えて、打順の組み替えを何度でも試せます。登録不要・アプリ不要。">
-  <meta name="keywords" content="スタメンシミュレーター,スタメンシュミレーター,野球 打順 シミュレーター,野球スタメン作成サイト,スタメン作成,野球オーダー作成,打順メーカー,スタメンメーカー,オーダー表,草野球,軟式野球,スタメン表,投手ローテ,野球オーダーアプリ,戦力整理メーカー">
+  <meta name="keywords" content="スタメンシミュレーター,スタメンシュミレーター,野球 打順 シミュレーター,野球スタメン作成サイト,スタメン作成,野球オーダー作成,打順メーカー,スタメンメーカー,オーダー表,草野球,軟式野球,スタメン表,投手ローテ,野球オーダーアプリ">
   <meta name="theme-color" content="#F5F7F6">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
@@ -3285,6 +3285,10 @@ if (players.length === 0 && window.innerWidth >= 768) {
 <section aria-label="関連ツール" style="background:var(--bg);border-top:1px solid var(--border);padding:28px 16px 20px;position:relative;z-index:1;">
   <p style="font-size:10px;color:var(--muted);margin:0 0 16px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;text-align:center;">Somirai Lab の他のツール</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:480px;margin:0 auto;">
+    <a href="https://somirai.jp/senryoku/" onclick="gtag('event','cross_tool_click',{from:'tactician',to:'senryoku'})" style="display:flex;flex-direction:column;gap:3px;background:var(--card);color:var(--text);padding:12px 13px;border-radius:8px;text-decoration:none;border:1px solid var(--border);transition:border-color .15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='#1c2a3a'">
+      <span style="font-size:13px;font-weight:700;letter-spacing:.03em;">戦力整理メーカー</span>
+      <span style="font-size:10px;color:var(--muted);line-height:1.4;">新加入・退団をポジション別に画像化</span>
+    </a>
     <a href="https://somirai.jp/batting-stats/" onclick="gtag('event','cross_tool_click',{from:'tactician',to:'lumber'})" style="display:flex;flex-direction:column;gap:3px;background:var(--card);color:var(--text);padding:12px 13px;border-radius:8px;text-decoration:none;border:1px solid var(--border);transition:border-color .15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='#1c2a3a'">
       <span style="font-size:13px;font-weight:700;letter-spacing:.03em;">LUMBER</span>
       <span style="font-size:10px;color:var(--muted);line-height:1.4;">打撃成績・チームスタッツ管理</span>

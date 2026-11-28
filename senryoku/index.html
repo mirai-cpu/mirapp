@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ja" data-tint="navy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戦力整理メーカー【無料】ポジション別に新加入・退団を整理して画像に｜プロ野球・草野球 | Somirai Lab</title>
+<meta name="description" content="球団やチームの戦力整理を、ポジション別に1行ずつ入れるだけで画像にできる無料ツール。新加入・退団・去就未定を記号で付けると、球場の図に並んだ戦力整理表がその場でできます。X向けの縦長画像で保存・共有、URLでも送れます。登録不要・スマホ対応。">
+<meta name="keywords" content="戦力整理メーカー,戦力整理,戦力整理 画像,プロ野球 戦力整理,新加入 退団 まとめ,野球 ポジション別 選手一覧,少年野球 新チーム 戦力">
+<link rel="canonical" href="https://somirai.jp/senryoku/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://somirai.jp/senryoku/">
+<meta property="og:title" content="戦力整理メーカー｜ポジション別に新加入・退団を整理して画像に">
+<meta property="og:description" content="ポジション別に1行ずつ入れるだけ。新加入・退団・去就未定を記号で付けると、球場の図に並んだ戦力整理表の画像ができます。">
+<meta property="og:site_name" content="Somirai Lab">
+<meta property="og:image" content="https://somirai.jp/icons/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2B2420">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"戦力整理メーカー","url":"https://somirai.jp/senryoku/","description":"ポジション別に選手を入れ、新加入・退団・去就未定を記号で付けると、球場の図に並んだ戦力整理表の画像を作れる無料ツール。","applicationCategory":"SportsApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja","author":{"@type":"Organization","name":"Somirai Lab","url":"https://somirai.jp/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"新加入や退団はどうやって付けますか？","acceptedAnswer":{"@type":"Answer","text":"名前の前に記号を付けます。+ は新加入、- は退団、? は去就未定です。何も付けなければ残留(在籍)として並びます。名前の前に数字を入れると背番号になります(例: +18 山田)。"}},
+{"@type":"Question","name":"入力した選手名はどこに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"お使いの端末のブラウザの中だけです。サーバーには送りません。共有URLを作ったときだけ、入力した内容がURLの中に入ります。"}},
+{"@type":"Question","name":"複数のポジションを守る選手はどこに入れればいいですか？","acceptedAnswer":{"@type":"Answer","text":"主に守る位置に1回だけ入れるのがおすすめです。同じ名前を2か所に入れると両方に並びますが、人数の集計では別々に数えます。"}},
+{"@type":"Question","name":"少年野球や草野球のチームでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えます。卒団する選手を退団(-)、新しく入る選手を新加入(+)にすると、新チームの戦力の見通しを1枚にまとめられます。スタメンメーカーに登録した選手を読み込むこともできます。"}}
+]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-902VNDKEE9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-902VNDKEE9');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/tool.css">
+<style>
+  .wrap { max-width: 560px; }
+  .board { margin-top: 16px; }
+  .board canvas { display: block; width: 100%; height: auto; border-radius: var(--r); border: 2px solid var(--ink); background: #2F8F4E; }
+  .board .cap { font-size: .8125rem; color: var(--ink-sec); margin-top: 6px; }
+  .meta-row { display: flex; gap: 8px; }
+  .meta-row .field { flex: 1; min-width: 0; }
+  .meta-row .field.yr { flex: 0 0 6.5em; }
+  .grp { margin-top: 14px; }
+  .grp label { display: flex; justify-content: space-between; align-items: baseline; font-size: .9375rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .grp label small { font-weight: 400; font-size: .8125rem; color: var(--ink-sec); }
+  .grp textarea.in { min-height: 92px; }
+  .keys { margin-top: 12px; padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: .875rem; color: var(--ink-sec); line-height: 1.9; }
+  .keys b { display: inline-block; min-width: 1.4em; text-align: center; color: var(--ink); }
+  .keys .new { background: var(--liner); color: #2B2420; padding: 0 4px; border-radius: 4px; }
+  .received { margin-top: 16px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: var(--r); }
+  .received[hidden] { display: none; }
+  .received p { font-size: .9375rem; }
+  .totals { display: flex; gap: 18px; margin-top: 10px; font-size: .9375rem; }
+  .totals b { font-size: 1.15rem; }
+  .article { margin-top: 36px; border-top: 2px solid var(--ink); padding-top: 8px; }
+  .article h2 { font-size: 1.15rem; margin-top: 24px; line-height: 1.45; }
+  .article h3 { font-size: 1rem; margin-top: 18px; }
+  .article p, .article li { font-size: .9375rem; color: var(--ink-sec); margin-top: 8px; }
+  .article ul, .article ol { padding-left: 1.3em; }
+  .article table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .875rem; }
+  .article th, .article td { border-bottom: 1px solid var(--rule); padding: 7px 6px; text-align: left; vertical-align: top; }
+  .article th { color: var(--ink); white-space: nowrap; }
+  .article code { font-family: var(--body); background: var(--rule); padding: 0 4px; border-radius: 4px; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="/" class="nav-logo" aria-label="Somirai Lab トップへ">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="n1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#111114"/><stop offset="100%" stop-color="#0a0a0b"/></linearGradient><linearGradient id="n2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6428"/><stop offset="100%" stop-color="#e84410"/></linearGradient></defs><rect width="120" height="120" rx="24" fill="url(#n1)"/><circle cx="60" cy="52" r="18" fill="url(#n2)"/><circle cx="56" cy="47" r="6" fill="#fff" opacity=".2"/><path d="M60 28 L63 46 L60 52 L57 46Z" fill="#ffb088" opacity=".7"/><path d="M36 52 L52 54 L60 52 L52 50Z" fill="#ffb088" opacity=".55"/><path d="M84 52 L68 54 L60 52 L68 50Z" fill="#ffb088" opacity=".55"/></svg>
+      <span>Somirai Lab</span>
+    </a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="明るい面と暗い面を切り替える">暗い面</button>
+  </div>
+
+  <header class="head">
+    <h1>戦力整理メーカー</h1>
+    <p class="sub">ポジション別に1行ずつ。新加入・退団を付けると、球場の図に並びます</p>
+  </header>
+
+  <div class="received" id="received" hidden>
+    <p><b>届いた戦力整理です。</b>このまま画像にできます。書き換えると、あなたの端末に保存されます。</p>
+    <button class="btn-sub" id="backOwn" type="button" hidden>自分の戦力整理に戻る</button>
+  </div>
+
+  <div class="board">
+    <canvas id="cv" width="1080" height="1350" role="img" aria-label="戦力整理表のプレビュー"></canvas>
+    <p class="cap">入力するとすぐに変わります。保存される画像もこの形です(1080×1350)。</p>
+  </div>
+
+  <div class="totals" aria-live="polite" id="totals"></div>
+
+  <div class="btn-row">
+    <button class="btn-main" id="saveImg" type="button">画像を保存・共有</button>
+  </div>
+  <button class="btn-sub" id="copyLink" type="button">URLで送る</button>
+  <p class="hint" id="shareHint">URLには入力した名前が入ります。送った相手は同じ表を開いて画像にできます。</p>
+
+  <div class="meta-row">
+    <div class="field"><label for="team">球団・チーム名</label><input class="in" id="team" maxlength="20" placeholder="例: 〇〇ベアーズ" autocomplete="off"></div>
+    <div class="field yr"><label for="year">シーズン</label><input class="in" id="year" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+  </div>
+
+  <div class="keys">
+    名前の前に記号を付けます。<b>+</b><span class="new">新加入</span>　<b>-</b>退団　<b>?</b>去就未定　記号なしは残留。<br>
+    先頭の数字は背番号です。例: <code>+18 山田</code>　<code>-7 佐藤</code>　<code>?鈴木</code>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="field">野手</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="pitch">投手</button>
+  </div>
+  <section class="panel" id="p-field"></section>
+  <section class="panel" id="p-pitch" hidden></section>
+
+  <button class="btn-sub" id="loadRoster" type="button">スタメンメーカーの選手を読み込む</button>
+  <button class="btn-sub" id="trySample" type="button" hidden>架空のチームで試す</button>
+  <button class="btn-sub" id="clearAll" type="button">すべて消す</button>
+  <p class="hint" id="msg" role="status"></p>
+
+  <article class="article">
+    <h2>戦力整理とは</h2>
+    <p>戦力整理は、チームにいる選手をポジションごとに並べて、今の戦力と足りないところを見える形にすることです。シーズンが終わると、退団する選手、新しく入る選手、まだ去就が決まらない選手が出てきます。それを1枚の表にまとめると、「外野は人数が多いのに捕手が薄い」「先発が2人抜けたのに補強は中継ぎばかり」といった偏りが一目で分かります。</p>
+    <p>プロ野球ファンの間では、オフシーズンにひいきの球団の戦力整理を作って、来季の打線や投手陣を予想する楽しみ方があります。少年野球や草野球でも、卒団や入部の時期に新チームの戦力を見通すのに役立ちます。</p>
+
+    <h2>このツールでできること</h2>
+    <ul>
+      <li>ポジション別(捕手・一塁・二塁・三塁・遊撃・外野、先発・中継ぎ・抑え)に、1行に1人ずつ名前を入れるだけで表ができます。</li>
+      <li>新加入は黄色の帯、退団は取り消し線、去就未定は「?」で表示します。上の帯には、新加入(IN)と退団(OUT)の人数が出ます。</li>
+      <li>野手は球場の図の守備位置に、投手は先発・中継ぎ・抑えの3列に並びます。</li>
+      <li>X(旧Twitter)に載せやすい縦長(1080×1350)の画像で保存・共有できます。</li>
+      <li>URLで送ると、相手も同じ表を開いて、そこから自分の予想に書き換えられます。</li>
+      <li>入力はこの端末のブラウザに保存されるので、次に開いたときも続きから直せます。</li>
+    </ul>
+
+    <h2>使い方</h2>
+    <ol>
+      <li>球団・チーム名とシーズン(来季の年)を入れます。</li>
+      <li>「野手」「投手」のタブで、各ポジションの欄に1行に1人ずつ名前を入れます。主に守る位置に1回だけ入れると、人数の集計が正しくなります。</li>
+      <li>新しく入る選手は名前の前に <code>+</code>、抜ける選手は <code>-</code>、決まっていない選手は <code>?</code> を付けます。背番号を入れたいときは、名前の前に数字を書きます(<code>+18 山田</code>)。</li>
+      <li>上の図がその場で変わるので、見ながら並べ替えます。欄の中の行の順番が、図の上からの順番になります。</li>
+      <li>「画像を保存・共有」で画像を保存するか、そのままXやLINEに送ります。</li>
+    </ol>
+
+    <h2>記号の早見表</h2>
+    <table>
+      <thead><tr><th>書き方</th><th>意味</th><th>図での見え方</th></tr></thead>
+      <tbody>
+        <tr><td><code>山田</code></td><td>残留(在籍)</td><td>そのまま</td></tr>
+        <tr><td><code>+山田</code></td><td>新加入(ドラフト・移籍・入部など)</td><td>黄色の帯</td></tr>
+        <tr><td><code>-山田</code></td><td>退団(移籍・引退・卒団など)</td><td>取り消し線・薄く</td></tr>
+        <tr><td><code>?山田</code></td><td>去就未定(交渉中など)</td><td>名前の後ろに「?」</td></tr>
+        <tr><td><code>+18 山田</code></td><td>背番号18の新加入</td><td>背番号つきで黄色の帯</td></tr>
+      </tbody>
+    </table>
+    <p>全角の「＋」「－」「？」でも同じように読み取ります。</p>
+
+    <h2>戦力整理を作るときのコツ</h2>
+    <h3>人数を先に数える</h3>
+    <p>上の帯の IN と OUT は、それぞれ新加入と退団の人数です。OUT が IN より多ければ、そのままでは人数が減ります。ポジションごとの人数は図の各位置に並んだ名前の数なので、退団の取り消し線を除いて数えると、来季に残る人数が分かります。</p>
+    <h3>「去就未定」を使い分ける</h3>
+    <p>結果が出ていない選手は「?」にしておくと、確定したものと区別できます。決まったら記号を付け替えるだけで、表を作り直す必要はありません。</p>
+    <h3>投手は役割で分ける</h3>
+    <p>先発・中継ぎ・抑えの区分は、来季に予想する役割で入れるのがおすすめです。先発から中継ぎに回りそうな選手は、中継ぎの欄に入れると来季の形が見えます。</p>
+    <h3>少年野球・草野球の新チームで使うとき</h3>
+    <p>卒団する学年の選手を <code>-</code>、新しく上がってくる選手や入部する選手を <code>+</code> にすると、新チームで空くポジションが分かります。スタメンメーカーに選手を登録している場合は「スタメンメーカーの選手を読み込む」で、登録した守備位置のとおりに振り分けられます。空いた位置が決まったら、<a href="/order-maker/">スタメンメーカー</a>で新しいオーダーを組んだり、<a href="/draft/">ドラフト会議</a>で紅白戦のチームを分けたりできます。</p>
+
+    <h2>選手名と権利について</h2>
+    <p>このツールには選手のデータは入っていません。名前は使う人が自分で入力します。球団ロゴや選手の写真は使っておらず、画像は文字と図だけでできています。作った画像を公開するときは、各サービスの利用規約に沿って使ってください。</p>
+
+    <details>
+      <summary>よくある質問</summary>
+      <p><b>新加入や退団はどうやって付けますか。</b><br>名前の前に記号を付けます。+ は新加入、- は退団、? は去就未定です。何も付けなければ残留として並びます。名前の前に数字を入れると背番号になります(例: +18 山田)。</p>
+      <p><b>入力した選手名はどこに保存されますか。</b><br>お使いの端末のブラウザの中だけです。サーバーには送りません。「URLで送る」を押したときだけ、入力した内容がURLの中に入ります。</p>
+      <p><b>複数のポジションを守る選手はどこに入れればいいですか。</b><br>主に守る位置に1回だけ入れるのがおすすめです。同じ名前を2か所に入れると両方に並びますが、人数の集計では別々に数えます。</p>
+      <p><b>1つの位置に何人まで入れられますか。</b><br>制限はありませんが、図に収まるように人数が多いほど文字が小さくなります。外野は人数が多いと2列で並びます。読みやすさの目安は、各位置6人前後、投手の各列10人前後です。</p>
+      <p><b>少年野球や草野球のチームでも使えますか。</b><br>使えます。卒団する選手を退団(-)、新しく入る選手を新加入(+)にすると、新チームの戦力の見通しを1枚にまとめられます。</p>
+    </details>
+  </article>
+
+  <footer>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <a href="/">Somirai Lab トップ</a>
+    <a href="/order-maker/">スタメンメーカー</a>
+    <a href="/draft/">ドラフト会議</a>
+    <a href="/skipper/">SKIPPER</a>
+  </footer>
+</div>
+
+<script src="/shared/tool.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const KEY = 'somirai-senryoku-v1';
+const GROUPS = [
+  { k: 'of', label: '外野', tab: 'field', hint: '左翼・中堅・右翼' },
+  { k: 'ss', label: '遊撃', tab: 'field' },
+  { k: 'b2', label: '二塁', tab: 'field' },
+  { k: 'b3', label: '三塁', tab: 'field' },
+  { k: 'b1', label: '一塁', tab: 'field' },
+  { k: 'c',  label: '捕手', tab: 'field' },
+  { k: 'sp', label: '先発', tab: 'pitch' },
+  { k: 'rp', label: '中継ぎ', tab: 'pitch' },
+  { k: 'cl', label: '抑え', tab: 'pitch' },
+];
+const nextSeason = () => { const d = new Date(); return String(d.getMonth() >= 9 ? d.getFullYear() + 1 : d.getFullYear()); };
+const blank = () => ({ team: '', year: nextSeason(), g: Object.fromEntries(GROUPS.map(g => [g.k, ''])) });
+let own = Object.assign(blank(), Tool.load(KEY, {}));
+let D = own, viewingShared = false, touched = false;
+
+/* ---- 入力欄 ---- */
+GROUPS.forEach(g => {
+  const box = document.createElement('div');
+  box.className = 'grp';
+  box.innerHTML = `<label for="g-${g.k}">${g.label}<small id="n-${g.k}"></small></label><textarea class="in" id="g-${g.k}" autocomplete="off" spellcheck="false" placeholder="1行に1人"></textarea>`;
+  $('#p-' + g.tab).appendChild(box);
+});
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+  ['field', 'pitch'].forEach(k => $('#p-' + k).hidden = k !== t.dataset.tab);
+}));
+
+/* ---- 1行の読み取り: [記号][背番号] 名前 ---- */
+function parseLine(line) {
+  let s = line.trim(), st = 'stay';
+  if (!s) return null;
+  const c = s[0];
+  if ('+＋'.includes(c)) { st = 'in'; s = s.slice(1); }
+  else if ('-－−'.includes(c)) { st = 'out'; s = s.slice(1); }
+  else if ('?？'.includes(c)) { st = 'tbd'; s = s.slice(1); }
+  s = s.trim().replace(/^[０-９]+/, m => m.replace(/[０-９]/g, d => String.fromCharCode(d.charCodeAt(0) - 0xFEE0)));
+  const m = s.match(/^(\d{1,3})[\s　]*(.+)$/);
+  const num = m ? m[1] : '', name = (m ? m[2] : s).trim().slice(0, 16);
+  return name ? { st, num, name } : null;
+}
+const rows = k => (D.g[k] || '').split(/\r?\n/).map(parseLine).filter(Boolean);
+
+/* ---- 図(canvas) ---- */
+const W = 1080, H = 1350;
+const C = { dirt: '#2B2420', chalk: '#F5F7F6', turf: '#2F8F4E', turfDark: '#27794A', liner: '#F5C400', red: '#D64545', ink: '#2B2420', sec: '#5B534D' };
+const F = (w, px, fam) => `${w} ${px}px ${fam === 'dot' ? "'DotGothic16'" : fam === 'round' ? "'Zen Maru Gothic'" : "'BIZ UDPGothic'"}, sans-serif`;
+
+function fitText(ctx, text, maxW, px, w, fam) {
+  let size = px;
+  ctx.font = F(w, size, fam);
+  while (ctx.measureText(text).width > maxW && size > 14) { size -= 1; ctx.font = F(w, size, fam); }
+  return size;
+}
+// 1人分の名前を描く。新加入=黄色の帯、退団=取り消し線、未定=末尾に「?」
+function drawName(ctx, p, x, y, px, maxW, align, onDark) {
+  const label = (p.num ? p.num + ' ' : '') + p.name + (p.st === 'tbd' ? ' ?' : '');
+  const size = fitText(ctx, label, maxW, px, 700);
+  const w = ctx.measureText(label).width;
+  const left = align === 'center' ? x - w / 2 : x;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  if (p.st === 'in') {
+    ctx.fillStyle = C.liner;
+    ctx.beginPath(); ctx.roundRect(left - 8, y - size * 0.62, w + 16, size * 1.24, 6); ctx.fill();
+    ctx.fillStyle = C.ink;
+  } else {
+    ctx.fillStyle = onDark ? C.chalk : C.ink;
+  }
+  ctx.globalAlpha = p.st === 'out' ? 0.55 : 1;
+  ctx.fillText(label, left, y);
+  if (p.st === 'out') {
+    ctx.strokeStyle = C.red; ctx.lineWidth = Math.max(3, size / 9);
+    ctx.beginPath(); ctx.moveTo(left - 4, y); ctx.lineTo(left + w + 4, y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+// 守備位置ひとつ分: 位置名の札と、その下に名前を縦に並べる
+function drawStack(ctx, label, list, cx, top, boxW, boxH, cols = 1) {
+  ctx.font = F(700, 26); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const tagW = ctx.measureText(label).width + 28;
+  ctx.fillStyle = C.chalk; ctx.beginPath(); ctx.roundRect(cx - tagW / 2, top, tagW, 38, 19); ctx.fill();
+  ctx.fillStyle = C.dirt; ctx.fillText(label, cx, top + 20);
+  if (!list.length) return;
+  const perCol = Math.ceil(list.length / cols);
+  const avail = boxH - 52;
+  const px = Math.max(18, Math.min(34, Math.floor(avail / perCol / 1.32)));
+  const lh = px * 1.32, colW = boxW / cols;
+  list.forEach((p, i) => {
+    const col = Math.floor(i / perCol), row = i % perCol;
+    const x = cols === 1 ? cx : cx - boxW / 2 + colW * col + colW / 2;
+    drawName(ctx, p, x, top + 52 + lh * row + lh / 2, px, colW - 20, 'center', true);
+  });
+}
+function draw() {
+  const cv = $('#cv'), ctx = cv.getContext('2d');
+  const all = Object.fromEntries(GROUPS.map(g => [g.k, rows(g.k)]));
+  const flat = Object.values(all).flat();
+  const nIn = flat.filter(p => p.st === 'in').length, nOut = flat.filter(p => p.st === 'out').length, nTbd = flat.filter(p => p.st === 'tbd').length;
+
+  // 帯(タイトル・IN/OUT)
+  ctx.fillStyle = C.dirt; ctx.fillRect(0, 0, W, 150);
+  ctx.fillStyle = C.chalk; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const title = (D.team.trim() || 'チーム名') + ' 戦力整理';
+  fitText(ctx, title, 600, 54, 900, 'round');
+  ctx.fillText(title, 48, 62);
+  ctx.font = F(700, 28); ctx.fillStyle = '#B9B1AA';
+  ctx.fillText((D.year || '').trim() ? `${D.year.trim()}年シーズン` : '', 50, 116);
+  // 右上: IN(新加入)とOUT(退団)の人数。電光掲示板の書体はこの1か所だけ
+  ctx.textAlign = 'right';
+  ctx.font = F(400, 30, 'dot'); ctx.fillStyle = '#B9B1AA';
+  ctx.fillText('IN', 950, 50); ctx.fillText('OUT', 950, 108);
+  ctx.font = F(400, 58, 'dot');
+  ctx.fillStyle = C.liner; ctx.fillText(String(nIn), 1032, 48);
+  ctx.fillStyle = C.chalk; ctx.fillText(String(nOut), 1032, 106);
+
+  // 球場(芝・内野の土・ライン)
+  ctx.fillStyle = C.turf; ctx.fillRect(0, 150, W, 700);
+  for (let i = 0; i < 7; i++) { ctx.fillStyle = i % 2 ? C.turfDark : C.turf; ctx.fillRect(0, 150 + i * 100, W, 100); }
+  const home = { x: 540, y: 820 };
+  ctx.strokeStyle = 'rgba(245,247,246,.85)'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(home.x, home.y); ctx.lineTo(60, home.y - 480); ctx.moveTo(home.x, home.y); ctx.lineTo(W - 60, home.y - 480); ctx.stroke();
+  ctx.fillStyle = 'rgba(139,94,60,.55)';
+  ctx.beginPath(); ctx.moveTo(home.x, home.y + 10); ctx.lineTo(home.x + 250, home.y - 240); ctx.lineTo(home.x, home.y - 490); ctx.lineTo(home.x - 250, home.y - 240); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(245,247,246,.6)'; ctx.lineWidth = 3; ctx.stroke();
+
+  drawStack(ctx, '外野', all.of, 540, 166, 900, 196, all.of.length > 4 ? 3 : 1);
+  drawStack(ctx, '遊撃', all.ss, 330, 378, 300, 210);
+  drawStack(ctx, '二塁', all.b2, 750, 378, 300, 210);
+  drawStack(ctx, '三塁', all.b3, 150, 596, 270, 230);
+  drawStack(ctx, '一塁', all.b1, 930, 596, 270, 230);
+  drawStack(ctx, '捕手', all.c, 540, 620, 300, 220);
+
+  // 投手(先発・中継ぎ・抑え)
+  ctx.fillStyle = C.chalk; ctx.fillRect(0, 850, W, 500);
+  const colsP = [['先発', all.sp], ['中継ぎ', all.rp], ['抑え', all.cl]];
+  colsP.forEach(([lab, list], i) => {
+    const x0 = 48 + i * 336, x1 = x0 + 312;
+    ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = F(700, 30);
+    ctx.fillText(lab, x0, 892);
+    ctx.font = F(700, 24); ctx.fillStyle = C.sec; ctx.textAlign = 'right';
+    ctx.fillText(list.filter(p => p.st !== 'out').length + '人', x1, 894);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, 918); ctx.lineTo(x1, 918); ctx.stroke();
+    const px = Math.max(18, Math.min(32, Math.floor(350 / Math.max(1, list.length) / 1.3)));
+    list.forEach((p, j) => drawName(ctx, p, x0 + 6, 950 + px * 1.3 * j + px * 0.4, px, 300, 'left', false));
+  });
+
+  // 下の行(未定の人数とURL)
+  ctx.fillStyle = C.sec; ctx.font = F(400, 24); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(nTbd ? `去就未定 ${nTbd}人` : '', 48, 1318);
+  ctx.textAlign = 'right'; ctx.fillText('somirai.jp/senryoku で作成', 1032, 1318);
+
+  if (!flat.length) {
+    ctx.fillStyle = 'rgba(43,36,32,.72)'; ctx.beginPath(); ctx.roundRect(240, 450, 600, 120, 16); ctx.fill();
+    ctx.fillStyle = C.chalk; ctx.font = F(700, 34); ctx.textAlign = 'center';
+    ctx.fillText('名前を入れると、ここに並びます', 540, 510);
+  }
+
+  // 画面の数(帯と同じもの)と各欄の人数
+  $('#totals').innerHTML = flat.length ? `<span>在籍 <b>${flat.filter(p => p.st !== 'out').length}</b>人</span><span>新加入 <b>${nIn}</b></span><span>退団 <b>${nOut}</b></span><span>未定 <b>${nTbd}</b></span>` : '';
+  GROUPS.forEach(g => { const n = all[g.k].length; $('#n-' + g.k).textContent = n ? `${n}人` : (g.hint || ''); });
+}
+let raf = 0;
+const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+
+/* ---- 保存・編集 ---- */
+function fill() {
+  $('#team').value = D.team; $('#year').value = D.year;
+  GROUPS.forEach(g => { $('#g-' + g.k).value = D.g[g.k] || ''; });
+  syncSample(); redraw();
+}
+function onEdit() {
+  D.team = $('#team').value; D.year = $('#year').value.replace(/[^0-9]/g, '');
+  GROUPS.forEach(g => { D.g[g.k] = $('#g-' + g.k).value; });
+  if (viewingShared) { viewingShared = false; own = D; $('#received').hidden = true; }
+  Tool.save(KEY, D);
+  if (!touched) { touched = true; if (typeof gtag === 'function') gtag('event', 'senryoku_input'); }
+  syncSample(); redraw();
+}
+['#team', '#year', ...GROUPS.map(g => '#g-' + g.k)].forEach(s => $(s).addEventListener('input', onEdit));
+const isEmpty = d => !d.team.trim() && GROUPS.every(g => !(d.g[g.k] || '').trim());
+function syncSample() { $('#trySample').hidden = !isEmpty(D); }
+
+// 架空のチーム(実在の選手・球団ではありません)
+const SAMPLE = { team: '架空ベアーズ', g: {
+  of: '8 青木\n+31 石田\n-51 上田\n9 遠藤\n?0 岡本', ss: '6 片岡\n+5 木下', b2: '4 小山\n-25 坂本', b3: '?5 佐々木\n33 柴田', b1: '3 鈴木\n+44 高橋', c: '2 田中\n-27 中村\n+22 西田',
+  sp: '18 野村\n+11 長谷川\n-14 平田\n17 藤井\n+21 前田', rp: '20 松本\n-29 宮本\n15 村田\n+36 森\n?47 山口', cl: '19 横山' } };
+$('#trySample').addEventListener('click', () => {
+  D.team = SAMPLE.team; Object.assign(D.g, SAMPLE.g);
+  fill(); Tool.save(KEY, D);
+  $('#msg').textContent = '架空のチームを入れました(実在の選手ではありません)。書き換えて試せます。';
+  if (typeof gtag === 'function') gtag('event', 'senryoku_sample');
+});
+$('#clearAll').addEventListener('click', () => {
+  if (isEmpty(D) || !confirm('入力した名前をすべて消します。よろしいですか。')) return;
+  D = own = blank(); viewingShared = false; $('#received').hidden = true;
+  Tool.save(KEY, D); fill(); $('#msg').textContent = 'すべて消しました。';
+});
+
+// スタメンメーカーの選手を、登録した最初の守備位置で振り分ける
+const POS_TO_G = { '投': 'sp', '捕': 'c', '一': 'b1', '二': 'b2', '三': 'b3', '遊': 'ss', '左': 'of', '中': 'of', '右': 'of' };
+$('#loadRoster').addEventListener('click', () => {
+  const list = Tool.load('sm_players', []);
+  const ps = Array.isArray(list) ? list.filter(p => p && p.name) : [];
+  if (!ps.length) { $('#msg').textContent = 'スタメンメーカーの選手が見つかりません。先に選手を登録するか、欄に直接入れてください。'; return; }
+  if (!isEmpty(D) && !confirm('今の入力を、スタメンメーカーの選手で置き換えます。よろしいですか。')) return;
+  const g = Object.fromEntries(GROUPS.map(x => [x.k, []]));
+  let other = 0;
+  ps.forEach(p => {
+    const k = POS_TO_G[(Array.isArray(p.pos) ? p.pos : [])[0]];
+    const line = (p.num ? String(p.num).replace(/[^0-9]/g, '') + ' ' : '') + String(p.name);
+    if (k) g[k].push(line); else { g.of.push(line); other++; }
+  });
+  D.g = Object.fromEntries(GROUPS.map(x => [x.k, g[x.k].join('\n')]));
+  fill(); Tool.save(KEY, D);
+  $('#msg').textContent = `${ps.length}人を読み込みました。` + (other ? `守備位置が未登録の${other}人は外野に入れています。` : '') + '抜ける選手に - 、入る選手に + を付けてください。';
+  if (typeof gtag === 'function') gtag('event', 'senryoku_import', { players: ps.length });
+});
+
+/* ---- 画像・URL ---- */
+function fileName() { return `戦力整理_${(D.team.trim() || 'チーム').replace(/[\\/:*?"<>|\s]/g, '')}_${D.year || ''}.png`; }
+$('#saveImg').addEventListener('click', () => {
+  draw();
+  $('#cv').toBlob(blob => {
+    if (!blob) return;
+    const file = new File([blob], fileName(), { type: 'image/png' });
+    if (typeof gtag === 'function') gtag('event', 'senryoku_image', { players: Object.values(D.g).join('\n').split('\n').filter(s => s.trim()).length });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], text: `${D.team.trim() || ''} 戦力整理 ${shareUrl()}`.trim() }).catch(() => {});
+    } else {
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = fileName(); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      $('#msg').textContent = '画像を保存しました。';
+    }
+  }, 'image/png');
+});
+function b64url(str) { const b = new TextEncoder().encode(str); let s = ''; b.forEach(x => { s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unb64url(s) { const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
+function shareUrl() {
+  const g = {}; GROUPS.forEach(x => { const v = (D.g[x.k] || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean).join('\n'); if (v) g[x.k] = v; });
+  return `https://somirai.jp/senryoku/?utm_source=senryoku_share#d=${b64url(JSON.stringify({ t: D.team.trim(), y: D.year, g }))}`;
+}
+$('#copyLink').addEventListener('click', () => {
+  if (isEmpty(D)) { $('#msg').textContent = '先に名前を入れてください。'; return; }
+  Tool.share(`${D.team.trim() || 'チーム'}の戦力整理(${D.year || ''})\n${shareUrl()}`, $('#copyLink'));
+  if (typeof gtag === 'function') gtag('event', 'senryoku_link');
+});
+
+/* ---- 届いたURLを開いたとき ---- */
+function readShared() {
+  const m = location.hash.match(/^#d=([A-Za-z0-9_-]+)$/);
+  if (!m) return false;
+  history.replaceState(null, '', location.pathname + location.search);
+  try {
+    const o = JSON.parse(unb64url(m[1]));
+    const d = blank(); d.team = String(o.t || '').slice(0, 20); d.year = String(o.y || '').replace(/[^0-9]/g, '').slice(0, 4);
+    GROUPS.forEach(x => { d.g[x.k] = String((o.g || {})[x.k] || '').slice(0, 2000); });
+    D = d; viewingShared = true;
+    $('#received').hidden = false; $('#backOwn').hidden = isEmpty(own);
+    if (typeof gtag === 'function') gtag('event', 'senryoku_open_shared');
+  } catch (e) { $('#msg').textContent = 'URLを読み取れませんでした。送ってくれた人に、もう一度URLを送ってもらってください。'; }
+  return true;
+}
+readShared();
+// 開いたままのページで別の共有URLを開いたとき(#だけ変わるので読み直されない)
+window.addEventListener('hashchange', () => { if (readShared()) { fill(); window.scrollTo(0, 0); } });
+$('#backOwn').addEventListener('click', () => { D = own; viewingShared = false; $('#received').hidden = true; fill(); });
+
+/* ---- 初期化 ---- */
+Tool.initTheme(); Tool.initCookie();
+fill();
+// 図の書体が届いたら描き直す(先に描いた分は代わりの書体)
+if (document.fonts) Promise.all(["700 30px 'BIZ UDPGothic'", "900 54px 'Zen Maru Gothic'", "400 56px 'DotGothic16'"].map(f => document.fonts.load(f, 'IN戦力整理0'))).then(redraw).catch(() => {});
+</script>
+</body>
+</html>
