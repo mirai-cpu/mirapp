@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja" data-tint="orange">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>打順とポジションの組み合わせ方｜守備で選んだ選手・投手は何番？3万試合のシミュレーションで比べた得点差 | Somirai Lab</title>
+  <meta name="description" content="打順と守備位置(ポジション)の組み合わせ方を、打線シミュレーターで各3万試合回して比較。打てない選手は9番で+0.09点、守備型の選手は何番でも誤差の範囲、強打者は9番より2番で+0.08点、打てる選手を1人入れると+0.50点。決める手順とFAQつき。">
+  <meta name="keywords" content="野球 打順 ポジション,打順 ポジション 組み合わせ,野球 打者 順番,投手 打順 何番,守備型 打順,打順 シミュレーション">
+  <link rel="canonical" href="https://somirai.jp/blog/batting-order-position.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://somirai.jp/blog/batting-order-position.html">
+  <meta property="og:title" content="打順とポジションの組み合わせ方｜守備で選んだ選手・投手は何番？3万試合のシミュレーションで比べた得点差">
+  <meta property="og:description" content="打順と守備位置(ポジション)の組み合わせ方を、打線シミュレーターで各3万試合回して比較。打てない選手は9番で+0.09点、守備型の選手は何番でも誤差の範囲、強打者は9番より2番で+0.08点、打てる選手を1人入れると+0.50点。決める手順とFAQつき。">
+  <meta property="og:image" content="https://somirai.jp/icons/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Article", "headline": "打順とポジションの組み合わせ方｜守備で選んだ選手・投手は何番？3万試合のシミュレーションで比べた得点差", "description": "打順と守備位置(ポジション)の組み合わせ方を、打線シミュレーターで各3万試合回して比較。打てない選手は9番で+0.09点、守備型の選手は何番でも誤差の範囲、強打者は9番より2番で+0.08点、打てる選手を1人入れると+0.50点。決める手順とFAQつき。", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Somirai Lab", "url": "https://somirai.jp/"}, "publisher": {"@type": "Organization", "name": "Somirai Lab", "url": "https://somirai.jp/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://somirai.jp/blog/batting-order-position.html"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "打順と守備位置に決まった組み合わせはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。打順と守備位置は別々に決め、オーダー表には打順ごとに名前と守備位置を書きます。先に守備で9人を決め、あとから打順を並べると迷いにくくなります。"}}, {"@type": "Question", "name": "投手は何番に置けばいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "打席に立つなら9番がおすすめです。打てない選手（打率.120）を9番に置くと、1番に置くより1試合あたり+0.09点（誤差±0.04点）でした。9番は打席が一番少なく回るためです。"}}, {"@type": "Question", "name": "守備がうまいけれど打てない選手は何番がいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "打率.200前後なら、何番に置いても得点の差は誤差の範囲（9番と1番で+0.03点、誤差±0.04点）でした。走力やチームの事情で決めて構いません。"}}, {"@type": "Question", "name": "打順を工夫するのと、打てる選手を1人入れるのはどちらが効きますか？", "acceptedAnswer": {"@type": "Answer", "text": "打てる選手を入れるほうがずっと効きます。打率.120の選手を.260の選手に代えると1試合あたり+0.50点で、打順の並べ替えで動く0.03〜0.09点の5倍以上でした。"}}, {"@type": "Question", "name": "この数字は実際の野球の統計ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。打線シミュレーターの設計値（走者の進み方などの確率）で回した結果です。実在のリーグの統計ではありませんが、条件をそろえて比べているので、打順による差の大きさを知る目安になります。"}}]}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-902VNDKEE9"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-902VNDKEE9');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0b; --surface: #111114; --surface2: #18181c;
+      --border: #222228; --text: #e2e8f0; --text-sec: #94a3b8;
+      --text-mut: #475569; --accent: #ff6428; --accent-soft: rgba(255,100,40,0.12);
+      --radius: 16px;
+    }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', sans-serif; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; align-items: center; gap: 12px; }
+    .site-logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .site-logo span { color: var(--accent); }
+    .header-nav { margin-left: auto; display: flex; gap: 16px; }
+    .header-nav a { color: var(--text-sec); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .header-nav a:hover { color: var(--text); }
+
+    .breadcrumb { max-width: 860px; margin: 0 auto; padding: 12px 24px; font-size: 0.8rem; color: var(--text-mut); }
+    .breadcrumb a { color: var(--text-mut); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { margin: 0 6px; }
+
+    .page-wrapper { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+
+    .article-header { padding: 32px 0 40px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+    .article-category { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; margin-bottom: 16px; }
+    .article-title { font-family: 'Noto Sans JP', sans-serif; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; margin-bottom: 20px; }
+    .article-meta { display: flex; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--text-mut); flex-wrap: wrap; }
+
+    .toc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; }
+    .toc-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
+    .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc-counter; }
+    .toc ol li { counter-increment: toc-counter; padding: 4px 0 4px 24px; position: relative; font-size: 0.88rem; }
+    .toc ol li::before { content: counter(toc-counter); position: absolute; left: 0; top: 4px; font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .toc a { color: var(--text-sec); text-decoration: none; }
+    .toc a:hover { color: var(--text); }
+
+    .article-body { font-size: 1rem; line-height: 1.9; }
+    .article-body h2 { font-size: 1.4rem; font-weight: 700; color: var(--text); margin: 56px 0 20px; padding-left: 16px; border-left: 3px solid var(--accent); line-height: 1.4; }
+    .article-body h2:first-of-type { margin-top: 0; }
+    .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 36px 0 12px; }
+    .article-body p { color: var(--text-sec); margin-bottom: 20px; }
+    .article-body p strong { color: var(--text); font-weight: 700; }
+    .article-body ul, .article-body ol { margin: 0 0 20px 0; padding-left: 0; list-style: none; }
+    .article-body ul li, .article-body ol li { color: var(--text-sec); padding: 6px 0 6px 24px; position: relative; }
+    .article-body ul li::before { content: ''; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .article-body ol { counter-reset: ol-counter; }
+    .article-body ol li { counter-increment: ol-counter; }
+    .article-body ol li::before { content: counter(ol-counter); position: absolute; left: 0; top: 6px; font-size: 0.75rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+    .point-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 28px 0; }
+    .point-box .box-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; }
+    .point-box p { margin-bottom: 0; }
+    .point-box ul { margin-bottom: 0; }
+
+    .highlight-box { background: var(--accent-soft); border: 1px solid rgba(255,100,40,0.25); border-radius: var(--radius); padding: 20px 24px; margin: 28px 0; }
+    .highlight-box p { margin-bottom: 0; color: var(--text); }
+
+    .tool-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin: 36px 0; }
+    .tool-card-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+    .tool-icon { width: 48px; height: 48px; background: var(--accent-soft); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .tool-name { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .tool-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 700; color: #4ade80; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2); padding: 3px 8px; border-radius: 6px; }
+    .tool-desc { color: var(--text-sec); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+    .tool-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .tool-feature { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.85rem; color: var(--text-sec); }
+    .tool-feature strong { display: block; color: var(--text); font-size: 0.8rem; margin-bottom: 3px; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.95rem; padding: 12px 28px; border-radius: 999px; text-decoration: none; transition: opacity 0.2s; }
+    .cta-btn:hover { opacity: 0.85; }
+
+    .failure-list { counter-reset: failure-counter; list-style: none; padding: 0; margin: 0 0 28px; }
+    .failure-item { counter-increment: failure-counter; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 20px 20px 56px; position: relative; margin-bottom: 12px; }
+    .failure-item::before { content: counter(failure-counter); position: absolute; left: 16px; top: 18px; width: 28px; height: 28px; background: #ef4444; color: #fff; font-weight: 700; font-size: 0.82rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .failure-item .failure-title { font-weight: 700; color: var(--text); margin-bottom: 6px; font-size: 0.95rem; }
+    .failure-item p { font-size: 0.88rem; color: var(--text-sec); margin-bottom: 0; line-height: 1.7; }
+    .failure-item .fix { margin-top: 10px; padding: 8px 12px; background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2); border-radius: 8px; font-size: 0.82rem; color: #4ade80; }
+    .failure-item .fix strong { color: #4ade80; }
+
+    .step-list { counter-reset: step-counter; list-style: none; padding: 0; margin: 0 0 28px; }
+    .step-list li { counter-increment: step-counter; position: relative; padding: 0 0 28px 52px; color: var(--text-sec); }
+    .step-list li::before { content: counter(step-counter); position: absolute; left: 0; top: 0; width: 32px; height: 32px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-list li::after { content: ''; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--border); }
+    .step-list li:last-child::after { display: none; }
+    .step-list li strong { display: block; color: var(--text); font-weight: 700; margin-bottom: 6px; }
+
+    .table-scroll { overflow-x: auto; margin: 24px 0; }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.9rem; }
+    .table-scroll .compare-table { margin: 0; min-width: 560px; }
+    .compare-table th, .compare-table td { padding: 12px 16px; border: 1px solid var(--border); text-align: left; }
+    .compare-table th { background: var(--surface2); color: var(--text); font-weight: 700; font-size: 0.82rem; }
+    .compare-table td { color: var(--text-sec); background: var(--surface); }
+    .compare-table td.good { color: #4ade80; font-weight: 600; }
+    .compare-table td.bad { color: #f87171; }
+    .compare-table tr:first-child th:first-child { border-radius: 10px 0 0 0; }
+    .compare-table tr:first-child th:last-child { border-radius: 0 10px 0 0; }
+
+    .faq-section { margin: 12px 0; }
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+    .faq-q { background: var(--surface); padding: 16px 20px; font-weight: 700; color: var(--text); font-size: 0.95rem; display: flex; align-items: flex-start; gap: 12px; }
+    .faq-q::before { content: 'Q'; color: var(--accent); font-weight: 700; font-size: 0.9rem; background: var(--accent-soft); width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .faq-a { background: var(--surface2); padding: 16px 20px 16px 54px; color: var(--text-sec); font-size: 0.92rem; line-height: 1.8; }
+
+    .related-article { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; display: flex; align-items: center; gap: 16px; text-decoration: none; transition: border-color 0.2s; }
+    .related-article:hover { border-color: var(--accent); }
+    .related-article-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .related-article-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+    .related-article-title { font-size: 0.95rem; font-weight: 700; color: var(--text); line-height: 1.5; }
+
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-size: 0.85rem; color: var(--text-mut); margin-top: 80px; }
+    .site-footer a { color: var(--text-mut); text-decoration: none; margin: 0 10px; }
+    .site-footer a:hover { color: var(--text); }
+    .site-footer .footer-links { margin-bottom: 16px; }
+
+    @media (max-width: 600px) {
+      .page-wrapper { padding: 0 16px 60px; }
+      .article-header { padding: 24px 0 32px; }
+      .tool-features { grid-template-columns: 1fr 1fr; }
+      .compare-table { font-size: 0.8rem; }
+      .compare-table th, .compare-table td { padding: 10px 10px; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/article.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="https://somirai.jp/" class="site-logo">Somirai<span>.</span>jp</a>
+  <nav class="header-nav">
+    <a href="https://somirai.jp/">ホーム</a>
+    <a href="https://somirai.jp/lineup-sim/">打線シミュレーター</a>
+    <a href="https://somirai.jp/blog/">ブログ</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="明るい面と暗い面を切り替える">暗い面</button>
+</header>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <a href="https://somirai.jp/">ホーム</a><span>›</span><a href="https://somirai.jp/blog/">ブログ</a><span>›</span>打順とポジションの組み合わせ方
+</nav>
+<main class="page-wrapper">
+  <article>
+    <header class="article-header">
+      <div class="article-category">野球・スポーツ</div>
+      <h1 class="article-title">打順とポジションの組み合わせ方｜守備で選んだ選手・投手は何番？3万試合のシミュレーションで比べた得点差</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-05">2026年12月5日</time>
+        <span>約3,500字 · 読了約7分</span>
+      </div>
+    </header>
+    <nav class="toc" aria-label="目次">
+      <div class="toc-title">目次</div>
+      <ol>
+        <li><a href="#order">先に守備、あとから打順</a></li>
+        <li><a href="#how">比べ方（シミュレーションの条件）</a></li>
+        <li><a href="#pitcher">打てない選手は何番に置くか</a></li>
+        <li><a href="#glove">守備型の選手は何番でもよい</a></li>
+        <li><a href="#star">強打者を下位に置くと損</a></li>
+        <li><a href="#dh">打順より「誰を入れるか」が5倍効く</a></li>
+        <li><a href="#steps">組み合わせを決める手順</a></li>
+        <li><a href="#faq">よくある質問（FAQ）</a></li>
+        <li><a href="#source">参考・計算の条件</a></li>
+      </ol>
+    </nav>
+    <div class="article-body">
+      <p>「守備がうまいから入れたいけれど、打てない」「投手は何番に置くのがいい？」——打順とポジションの組み合わせは、監督や主将が毎試合迷うところです。</p>
+      <p>この記事では、打順の違いで得点がどれくらい変わるかを、このサイトの<a href="/lineup-sim/">打線シミュレーター</a>で1パターンにつき3万試合ずつ回して比べました。感覚ではなく「1試合あたり何点の差か」で、守備で選んだ選手・打てない選手・強打者の置き場所を整理します。</p>
+      <div class="highlight-box">
+        <p><strong>この記事の結論：</strong>打てない選手は9番が一番損が少ない（1番に置くより1試合+0.09点）。打率.200前後の守備型の選手は何番でも差は誤差の範囲。強打者は9番より2番（+0.08点）。そして、打順の入れ替えより「打てる選手を1人入れる」ほうが5倍以上効く（+0.50点）。</p>
+      </div>
+
+      <h2 id="order">先に守備、あとから打順</h2>
+      <p>打順とポジションは別々に決めるものです。オーダー表には打順ごとに名前と守備位置を書きますが（書き方は<a href="/blog/baseball-order-sheet.html">オーダー表の書き方</a>）、「4番は一塁手」のような決まった組み合わせはありません。</p>
+      <p>実際に組むときは、<strong>先に守備で9人を決め、あとから打順を並べる</strong>のが迷いにくい順番です。守備は「その位置を守れる選手」が限られるので先に埋まりやすく、打順はその9人の並べ替えで済むからです。そして、後で見るとおり、打順の並べ方で変わる得点は思ったより小さいので、守備の都合を優先しても失うものはわずかです。</p>
+
+      <h2 id="how">比べ方（シミュレーションの条件）</h2>
+      <p>比べるために、打率.260・出塁率.320・本塁打10本（550打数あたり）の「平均的な打者」を8人並べ、残りの1人を次の3タイプに入れ替えて、その1人の打順だけを動かしました。</p>
+      <div class="table-scroll">
+        <table class="compare-table fit">
+          <thead><tr><th>入れ替える1人</th><th>打率</th><th>出塁率</th><th>本塁打</th><th>想定</th></tr></thead>
+          <tbody>
+            <tr><td>打てない選手</td><td>.120</td><td>.150</td><td>0</td><td>投手が打席に立つ場合など</td></tr>
+            <tr><td>守備型の選手</td><td>.200</td><td>.250</td><td>2</td><td>守備で選んだ選手</td></tr>
+            <tr><td>強打者</td><td>.300</td><td>.390</td><td>30</td><td>チームで一番打てる選手</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>各パターンを3万試合ずつ回し、1試合あたりの平均得点を比べました。同じ乱数の流れで2つの打順を回して差をとり、その差のばらつきから誤差（標準誤差の2倍）も出しています。<strong>差が誤差より小さいものは「差がない」と読んでください。</strong>走者の進み方などの確率は、打線シミュレーターのページで公開している設計値です。実在のリーグの統計ではありません。</p>
+
+      <h2 id="pitcher">打てない選手は何番に置くか</h2>
+      <div class="table-scroll">
+        <table class="compare-table fit">
+          <thead><tr><th>打てない選手（.120）の打順</th><th>1試合平均の得点</th></tr></thead>
+          <tbody>
+            <tr><td>1番</td><td class="bad">3.28点</td></tr>
+            <tr><td>2番</td><td>3.30点</td></tr>
+            <tr><td>4番</td><td>3.31点</td></tr>
+            <tr><td>9番</td><td class="good">3.37点</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>9番に置くと、1番に置くより<strong>1試合あたり+0.09点（誤差±0.04点）</strong>。143試合なら約13点（0.09 × 143 ＝ 12.9）の差です。9番は打席が一番少なく回る打順なので、打てない選手の打席を減らせます（打順ごとの打席数は<a href="/blog/baseball-batting-order.html#meaning">打順の意味</a>で表にしています）。投手が打席に立つ試合で投手を9番に置くのは、この点で理にかなっています。</p>
+
+      <h2 id="glove">守備型の選手は何番でもよい</h2>
+      <div class="table-scroll">
+        <table class="compare-table fit">
+          <thead><tr><th>守備型の選手（.200）の打順</th><th>1試合平均の得点</th></tr></thead>
+          <tbody>
+            <tr><td>1番</td><td>3.64点</td></tr>
+            <tr><td>2番</td><td>3.63点</td></tr>
+            <tr><td>4番</td><td>3.63点</td></tr>
+            <tr><td>9番</td><td>3.66点</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>打率.200前後の選手だと、9番と1番の差は+0.03点で、<strong>誤差（±0.04点）の範囲</strong>でした。つまり、守備で選んだ選手が少し打てない程度なら、何番に置いても得点はほとんど変わりません。8番に置いて9番に足の速い選手を回す、本人のやる気を考えて7番にする、といった判断をしても、得点の面で困ることはほぼないということです。</p>
+
+      <h2 id="star">強打者を下位に置くと損</h2>
+      <div class="table-scroll">
+        <table class="compare-table fit">
+          <thead><tr><th>強打者（.300・30本）の打順</th><th>1試合平均の得点</th></tr></thead>
+          <tbody>
+            <tr><td>1番</td><td>4.24点</td></tr>
+            <tr><td>2番</td><td class="good">4.27点</td></tr>
+            <tr><td>4番</td><td>4.25点</td></tr>
+            <tr><td>9番</td><td class="bad">4.19点</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>強打者を9番に置くと、2番に置くより<strong>1試合あたり−0.08点（誤差±0.05点）</strong>。1番・2番・4番の間の差は誤差の範囲です。強打者は上位のどこかに置けばよく、「1番か2番か4番か」で悩むより、下位に下げないことのほうが大事だと分かります。</p>
+
+      <h2 id="dh">打順より「誰を入れるか」が5倍効く</h2>
+      <p>最後に、9番の「打てない選手（.120）」を「平均的な打者（.260）」に入れ替えた場合を比べました。DH制（指名打者）を使える試合で、投手の代わりに打者を入れるのに近い形です。</p>
+      <div class="point-box">
+        <div class="box-label">結果（各3万試合）</div>
+        <p><strong>3.41点 → 3.91点（1試合あたり+0.50点、誤差±0.04点）</strong>。143試合なら約72点（0.50 × 143 ＝ 71.5）です。この比較は別の乱数の流れで回したので、上の表の9番（3.37点）とは少しずれます。</p>
+      </div>
+      <p>打順の並べ替えで動く得点（0.03〜0.09点）と比べると、<strong>5倍以上</strong>の差です。打順を考える前に、「打てる控え選手を入れられないか」「DHを使える大会か」を確かめるほうが、得点への効き目は大きいということになります。高校野球では2026年度からDH制が採用されています（詳しくは<a href="/blog/koshien-2026-dh-rule.html">高校野球のDH制の解説</a>）。草野球はリーグや大会によって決まりが違うので、大会の規定を確認してください。</p>
+
+      <div class="tool-card">
+        <div class="tool-card-header">
+          <div class="tool-icon">&#9918;</div>
+          <div>
+            <div class="tool-name">打線シミュレーター（無料）</div>
+            <div class="tool-badge">無料 · 登録不要</div>
+          </div>
+        </div>
+        <p class="tool-desc">自分のチームの9人で同じ比べ方ができます。打率・出塁率・本塁打を入れて143試合を回し、「打順を比べる」で一番点が取れそうな打順を、誤差つきで探します。スタメンメーカーで組んだ打順もそのまま読み込めます。</p>
+        <a href="https://somirai.jp/lineup-sim/" class="cta-btn" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','blog_cta_click',{location:'batting_order_position'});">自分の打順で試す &#8594;</a>
+      </div>
+
+      <h2 id="steps">組み合わせを決める手順</h2>
+      <ol>
+        <li><strong>守備で9人を決める。</strong>捕手・遊撃など守れる選手が限られる位置から埋めます。</li>
+        <li><strong>打てる選手をできるだけ入れる。</strong>DHや打てる控えを使えるなら、ここが一番効きます（+0.50点）。</li>
+        <li><strong>強打者を上位（1〜4番）に置く。</strong>上位のどこかは誤差の範囲なので、本人の得意な役割で決めて構いません。</li>
+        <li><strong>打てない選手は9番に。</strong>投手が打席に立つなら投手を9番にします。</li>
+        <li><strong>残りは自由に。</strong>打率.200前後の差なら得点はほとんど変わらないので、走力やチームの事情で決めます。</li>
+      </ol>
+      <p>各打順に求められる役割（1番は出塁、4番は長打など）は<a href="/blog/baseball-batting-order.html">野球の打順の決め方と意味</a>で、実際の打順作りは<a href="/order-maker/">スタメンメーカー</a>でどうぞ。</p>
+
+      <h2 id="faq">よくある質問（FAQ）</h2>
+      <div class="faq-section">
+      <div class="faq-item"><div class="faq-q">打順と守備位置に決まった組み合わせはありますか？</div><div class="faq-a">ありません。打順と守備位置は別々に決め、オーダー表には打順ごとに名前と守備位置を書きます。先に守備で9人を決め、あとから打順を並べると迷いにくくなります。</div></div>
+      <div class="faq-item"><div class="faq-q">投手は何番に置けばいいですか？</div><div class="faq-a">打席に立つなら9番がおすすめです。打てない選手（打率.120）を9番に置くと、1番に置くより1試合あたり+0.09点（誤差±0.04点）でした。9番は打席が一番少なく回るためです。</div></div>
+      <div class="faq-item"><div class="faq-q">守備がうまいけれど打てない選手は何番がいいですか？</div><div class="faq-a">打率.200前後なら、何番に置いても得点の差は誤差の範囲（9番と1番で+0.03点、誤差±0.04点）でした。走力やチームの事情で決めて構いません。</div></div>
+      <div class="faq-item"><div class="faq-q">打順を工夫するのと、打てる選手を1人入れるのはどちらが効きますか？</div><div class="faq-a">打てる選手を入れるほうがずっと効きます。打率.120の選手を.260の選手に代えると1試合あたり+0.50点で、打順の並べ替えで動く0.03〜0.09点の5倍以上でした。</div></div>
+      <div class="faq-item"><div class="faq-q">この数字は実際の野球の統計ですか？</div><div class="faq-a">いいえ。打線シミュレーターの設計値（走者の進み方などの確率）で回した結果です。実在のリーグの統計ではありませんが、条件をそろえて比べているので、打順による差の大きさを知る目安になります。</div></div>
+      </div>
+
+      <h2 id="source">参考・計算の条件</h2>
+      <ul>
+        <li><a href="/lineup-sim/">打線シミュレーター</a>：計算の仕組みと設計値（安打の内訳・走者の進み方・9回で延長なし）はページ内の「結果の決まり方」に掲載</li>
+        <li>各パターン3万試合。差は同じ乱数の流れで回した2つの打順の、1試合ごとの差の平均。誤差は標準誤差の2倍</li>
+        <li>143試合は日本のプロ野球（NPB）のセ・パ公式戦の1球団あたりの試合数（<a href="https://npb.jp/games/2026/schedule_note_cl.html" target="_blank" rel="noopener">NPB「2026年度セントラル・リーグ公式戦日程について」</a>）</li>
+      </ul>
+      <p>表の得点は小数第3位を四捨五入しています。差と誤差は丸める前の値から計算しています。</p>
+
+      <a href="https://somirai.jp/blog/baseball-batting-order.html" class="related-article">
+        <span class="related-article-icon">&#128200;</span>
+        <div>
+          <div class="related-article-label">関連記事</div>
+          <div class="related-article-title">野球の打順の決め方と意味｜1番〜9番の役割と組み方【草野球・少年野球】</div>
+        </div>
+      </a>
+      <a href="https://somirai.jp/blog/koshien-2026-dh-rule.html" class="related-article">
+        <span class="related-article-icon">&#128200;</span>
+        <div>
+          <div class="related-article-label">関連記事</div>
+          <div class="related-article-title">高校野球のDH制（指名打者）2026年ルールを解説｜草野球にも使える活用術</div>
+        </div>
+      </a>
+    </div>
+    <!-- /article-body -->
+
+      <!-- 著者 -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:40px 0 0;display:flex;gap:16px;align-items:flex-start;">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ff6428,#e84410);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:18px;">S</div>
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mut);margin-bottom:4px;">この記事を書いた人</div>
+          <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">Somirai Lab 開発者</div>
+          <p style="font-size:13px;color:var(--text-sec);line-height:1.75;margin:0;">Somirai Lab 運営者。Next.js・React を使った無料Webツールを作成・運営しています。野球・習慣化・家計管理など、日常の小さな課題を解決するツールを中心に作成中。</p>
+        </div>
+      </div>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="https://somirai.jp/">ホーム</a>
+    <a href="https://somirai.jp/about.html">このサイトについて</a>
+    <a href="https://somirai.jp/privacy.html">プライバシーポリシー</a>
+    <a href="https://somirai.jp/contact.html">お問い合わせ</a>
+  </div>
+  <p>&#169; 2026 Somirai Lab</p>
+</footer>
+
+<script src="/shared/tool.js"></script>
+<script src="/shared/blog-ga.js"></script>
+<script>Tool.initTheme();</script>
+</body>
+</html>
