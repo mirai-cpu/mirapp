@@ -1,5 +1,5 @@
 // blog-good.js — ブログの閲覧数と Good ボタン
-// 数字は /blog/stats.json(GA4 から週1回、analytics/blog-stats.js で集計)。リアルタイムではない。
+// 数字は /blog/stats.json(GA4 から毎朝6時に GitHub Actions が analytics/blog-stats.js で集計)。リアルタイムではない。
 // Good は GA4 イベント blog_good として送り、押した人の端末には押した印を残す(1記事1回)。
 (function () {
   var MIN_VIEWS = 1;             // 記事ページ上部の閲覧数は1回以上で出す
@@ -51,7 +51,7 @@
       '<p class="bg-note"></p></div>' +
       '<button type="button" class="bg-btn" aria-pressed="false"><span class="bg-ball" aria-hidden="true"></span><span class="bg-label">Good</span><span class="bg-num"></span></button>';
     var btn = box.querySelector('.bg-btn'), num = box.querySelector('.bg-num'), note = box.querySelector('.bg-note'), label = box.querySelector('.bg-label');
-    var baseNote = upd ? '数字は週に1回まとめて更新しています（' + jpDate(upd) + '時点）' : '数字は週に1回まとめて更新しています';
+    var baseNote = upd ? '数字は毎朝まとめて更新しています（' + jpDate(upd) + '時点）' : '数字は毎朝まとめて更新しています';
     function paint(pressed) {
       num.textContent = fmt(s.good + extra);
       btn.setAttribute('aria-pressed', pressed ? 'true' : 'false');

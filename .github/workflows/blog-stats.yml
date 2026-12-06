@@ -1,0 +1,52 @@
+# 毎朝6時(日本時間)に、ブログの閲覧数と Good の数を GA4 から集計して blog/stats.json を更新する。
+# 変わったときだけ stats.json をコミットして main に push する(サイトはそれで再デプロイされる)。
+# 必要なシークレット: GA4_KEY_JSON(GA4 を読めるサービスアカウントの鍵 JSON の中身)
+name: blog-stats
+
+on:
+  schedule:
+    - cron: '0 21 * * *' # UTC 21:00 = 日本時間 6:00
+  workflow_dispatch: {}  # Actions の画面から手動でも実行できる
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: GA4 のライブラリを入れる
+        working-directory: analytics
+        run: npm install --no-save --no-package-lock @google-analytics/data@4
+
+      - name: 集計する
+        working-directory: analytics
+        env:
+          GA4_KEY_JSON: ${{ secrets.GA4_KEY_JSON }}
+          GA4_PROPERTY_ID: '531562556'
+        run: |
+          if [ -z "$GA4_KEY_JSON" ]; then echo "シークレット GA4_KEY_JSON が未登録です"; exit 1; fi
+          KEY="$RUNNER_TEMP/ga4-key.json"
+          printf '%s' "$GA4_KEY_JSON" > "$KEY"
+          GOOGLE_APPLICATION_CREDENTIALS="$KEY" node blog-stats.js
+          rm -f "$KEY"
+
+      - name: 変わっていればコミットして push
+        run: |
+          if git diff --quiet -- blog/stats.json; then echo "変化なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blog/stats.json
+          git commit -m "ブログの閲覧数とGoodを更新（$(TZ=Asia/Tokyo date +%F)）"
+          git pull --rebase origin main
+          git push origin HEAD:main
