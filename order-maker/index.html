@@ -372,6 +372,13 @@
       padding: 9px 12px; font-family: inherit; outline: none;
       transition: border-color .2s, box-shadow .2s; width: 100%;
     }
+    /* iPhone の日付欄は独自の最低幅を持ち、枠を押し広げてカードからはみ出すため見た目をリセットする */
+    input[type=date] {
+      -webkit-appearance: none; appearance: none;
+      min-width: 0; max-width: 100%; display: block;
+      min-height: 44px; line-height: 1.4;
+    }
+    input[type=date]::-webkit-date-and-time-value { text-align: left; }
     input:focus, select:focus { border-color: var(--accent); }
     select option { background: var(--surface); }
 
