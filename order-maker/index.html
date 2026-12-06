@@ -486,6 +486,18 @@
     .save-dock[hidden] { display: none; }
     .save-dock .dock-count { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; margin-right: auto; }
     .save-dock .btn { min-height: 44px; padding: 0 12px; font-size: 14px; white-space: nowrap; flex-shrink: 0; }
+    /* 有料チーム版の関心(準備中・料金なし)。押された割合で作るかを決める */
+    #pro-card[hidden] { display: none; }
+    #pro-card .pro-lead { font-size: 13px; color: var(--text); line-height: 1.8; margin: 0 0 4px; }
+    #pro-card .pro-note { font-size: 11px; color: var(--muted); line-height: 1.7; margin: 0 0 12px; }
+    #pro-card .pro-opts { display: grid; gap: 8px; }
+    #pro-card .pro-opt { text-align: left; min-height: 48px; padding: 8px 12px; background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 13px; line-height: 1.5; cursor: pointer; }
+    #pro-card .pro-opt small { display: block; color: var(--muted); font-size: 11px; }
+    #pro-card .pro-opt[aria-pressed="true"] { border: 2px solid var(--accent); padding: 7px 11px; }
+    #pro-card .pro-opt[aria-pressed="true"]::before { content: '使いたい　'; color: var(--accent); font-weight: 700; font-size: 11px; }
+    #pro-card .pro-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    #pro-card .pro-row .btn { min-height: 44px; }
+    #pro-card .pro-thanks { font-size: 13px; color: var(--text); line-height: 1.8; margin: 0; }
     .btn-primary.is-saved { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
     .saved-chips { display: flex; gap: 7px; flex-wrap: wrap; }
     .saved-chip {
@@ -976,6 +988,32 @@
       <div class="card-header"><span class="card-title">この打順で何点取れる？</span></div>
       <p style="font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 10px">打線シミュレーターに今の9人を送って、143試合を自動で回します。1試合平均の得点と、もっと点が取れる打順があるかを比べられます。</p>
       <a class="btn btn-ghost btn-sm" href="/lineup-sim/?from=tactician" onclick="if(typeof gtag==='function')gtag('event','cross_tool_click',{from:'tactician_order',to:'lineup_sim'})" style="text-decoration:none;display:inline-flex">打線シミュレーターで143試合を回す</a>
+    </div>
+    <div class="card no-print" id="pro-card" hidden>
+      <div class="card-header"><span class="card-title">チーム版を考えています</span></div>
+      <div id="pro-step1">
+        <p class="pro-lead">今後つけるか考えている機能です。使いたいものがあれば押してください（いくつでも）。</p>
+        <p class="pro-note">まだ準備中で、押しても料金はかかりません。メールアドレスなどの情報も集めません。押された数を見て、作るかどうかを決めます。</p>
+        <div class="pro-opts">
+          <button type="button" class="pro-opt" data-feature="sync" aria-pressed="false">スマホとパソコンなど、複数の端末で同じデータを使う<small>今はこの端末のブラウザの中だけに保存されます</small></button>
+          <button type="button" class="pro-opt" data-feature="coedit" aria-pressed="false">コーチや主将と一緒にオーダーを編集する<small>同じチームのデータを複数人で直せる</small></button>
+          <button type="button" class="pro-opt" data-feature="history" aria-pressed="false">シーズンの出場記録を残す<small>誰が何試合・どの打順と守備で出たかを集計</small></button>
+        </div>
+        <div class="pro-row">
+          <button type="button" class="btn btn-primary btn-sm" id="pro-send" disabled>選んだものを送る</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="pro-skip">今はいらない</button>
+        </div>
+      </div>
+      <div id="pro-step2" hidden>
+        <p class="pro-lead">もし有料になるとしたら、いくらまでなら使いますか。</p>
+        <p class="pro-note">これも参考に聞くだけで、料金はかかりません。</p>
+        <div class="pro-opts">
+          <button type="button" class="pro-opt" data-price="0">無料なら使う</button>
+          <button type="button" class="pro-opt" data-price="300">月300円くらいなら使う</button>
+          <button type="button" class="pro-opt" data-price="500">月500円でも使う</button>
+        </div>
+      </div>
+      <p class="pro-thanks" id="pro-step3" hidden>ありがとうございました。作るかどうかの参考にします。今の機能はこれまでどおり無料で使えます。</p>
     </div>
     <div class="save-dock no-print" id="save-dock" hidden>
       <span class="dock-count" id="dock-count">0 / 9人</span>
@@ -1599,6 +1637,7 @@ function renderPosStats() {
 }
 
 function renderRoster() {
+  if (window.__proInterestSync) window.__proInterestSync();
   const el = document.getElementById('roster-list');
   document.getElementById('roster-count').textContent = players.length + '人';
   const benchCountEl = document.getElementById('bench-count');
@@ -2248,6 +2287,61 @@ function importSharedLineup(L, el) {
   showToast(added ? `届いたオーダーを取り込みました(新しい選手${added}人)` : '届いたオーダーを取り込みました');
   if (typeof gtag === 'function') gtag('event', 'shared_lineup_import', { added });
 }
+// ── チーム版の関心(準備中)。選手を1人以上登録した人にだけ出し、答えるか「今はいらない」で消える ──
+(function initProInterest() {
+  const KEY = 'sm_pro_interest';
+  const card = () => document.getElementById('pro-card');
+  const ev = (name, params) => { if (typeof gtag === 'function') gtag('event', name, params || {}); };
+  function sync() {
+    const c = card(); if (!c) return;
+    // 答えている途中(価格の質問・お礼)は消さない
+    if (!document.getElementById('pro-step2').hidden || !document.getElementById('pro-step3').hidden) return;
+    let st = null; try { st = localStorage.getItem(KEY); } catch (e) {}
+    c.hidden = !!st || !(Array.isArray(players) && players.length > 0);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const c = card(); if (!c) return;
+    sync();
+    // 見た人の数(押した割合の分母)。1人1回だけ
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => {
+        if (es.some(e => e.isIntersecting && !c.hidden)) {
+          let seen = null; try { seen = localStorage.getItem(KEY + '_seen'); } catch (e) {}
+          if (!seen) { ev('pro_card_view'); try { localStorage.setItem(KEY + '_seen', '1'); } catch (e) {} }
+          io.disconnect();
+        }
+      }, { threshold: 0.5 });
+      io.observe(c);
+    }
+    const opts = [...c.querySelectorAll('#pro-step1 .pro-opt')];
+    opts.forEach(b => b.addEventListener('click', () => {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      document.getElementById('pro-send').disabled = !opts.some(x => x.getAttribute('aria-pressed') === 'true');
+    }));
+    document.getElementById('pro-send').addEventListener('click', () => {
+      const picked = opts.filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.dataset.feature);
+      if (!picked.length) return;
+      picked.forEach(f => ev('pro_interest_click', { feature: f }));
+      ev('pro_interest_submit', { count: picked.length });
+      try { localStorage.setItem(KEY, 'answered'); } catch (e) {}
+      document.getElementById('pro-step1').hidden = true;
+      document.getElementById('pro-step2').hidden = false;
+    });
+    c.querySelectorAll('#pro-step2 .pro-opt').forEach(b => b.addEventListener('click', () => {
+      ev('price_vote', { price: b.dataset.price });
+      document.getElementById('pro-step2').hidden = true;
+      document.getElementById('pro-step3').hidden = false;
+    }));
+    document.getElementById('pro-skip').addEventListener('click', () => {
+      ev('pro_dismiss');
+      try { localStorage.setItem(KEY, 'dismissed'); } catch (e) {}
+      c.hidden = true;
+    });
+  });
+  // 選手の登録・削除のたびに出す/出さないを見直す
+  window.__proInterestSync = sync;
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   if (!window.__sharedLineup) return;
   const L = readSharedLineup(window.__sharedLineup);
