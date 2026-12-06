@@ -59,6 +59,8 @@ body { font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif
 
 /* ボタン */
 .cta-btn { background: var(--btn-bg); color: var(--btn-ink); border-radius: var(--r); min-height: 48px; padding: 0 24px; box-shadow: none; }
+/* 本文中のリンク色(.article-body a)に負けてボタンの文字が背景と同じ色になっていたため、本文の中でもボタンの文字色を守る */
+.article-body .cta-btn, .article-body .cta-btn:hover { color: var(--btn-ink); text-decoration: none; }
 
 /* 手順の番号: 丸ではなく四角 */
 .step-list li::before { background: var(--text); color: var(--bg); border-radius: var(--r); }
@@ -176,3 +178,33 @@ h1, h2, h3 { font-family: inherit; }
 }
 /* 2〜3列の小さな表はスマホで横スクロールさせない */
 .table-scroll .compare-table.fit { min-width: 0; }
+
+/* ================= 閲覧数と Good ボタン(shared/blog-good.js が差し込む) ================= */
+.bg-views { white-space: nowrap; }
+.bg-box {
+  margin: 48px 0 8px; padding: 18px 20px; border: 2px solid var(--tint, var(--border)); border-radius: var(--r, 12px);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.bg-ask { font-family: var(--round); font-weight: 700; font-size: 1.05rem; color: var(--text); margin: 0; }
+.bg-note { font-size: .8rem; color: var(--text-sec); margin: 4px 0 0; }
+.bg-btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 6px 0 8px;
+  border: 2px solid var(--tint, var(--text)); border-radius: 999px; background: transparent; color: var(--text);
+  font-family: var(--round); font-weight: 900; font-size: 1rem; cursor: pointer;
+}
+.bg-btn .bg-ball { width: 32px; height: 32px; background: var(--ball) no-repeat center / contain; flex-shrink: 0; }
+.bg-btn .bg-num {
+  min-width: 2.4em; padding: 4px 10px; border-radius: 999px; text-align: center;
+  background: var(--tint, var(--text)); color: #fff; font-variant-numeric: tabular-nums;
+}
+.bg-btn:hover { background: color-mix(in srgb, var(--tint, #888) 10%, transparent); }
+.bg-btn[aria-pressed="true"] { background: var(--tint, var(--text)); color: #fff; cursor: default; }
+.bg-btn[aria-pressed="true"] .bg-num { background: #fff; color: var(--tint-deep, var(--text)); }
+.bg-btn:focus-visible { outline: 3px solid var(--tint, var(--text)); outline-offset: 3px; }
+.bg-btn.bg-hit .bg-ball { animation: bg-spin .6s ease-out; }
+@keyframes bg-spin { from { transform: rotate(0) scale(1.15); } to { transform: rotate(360deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .bg-btn.bg-hit .bg-ball { animation: none; } }
+/* ブログ一覧のカード: 閲覧数が増えても日付・字数・「読む」が途中で折れないように */
+.card-meta { flex-wrap: wrap; row-gap: 4px; }
+.card-meta > * { white-space: nowrap; }
+.card-meta .card-read { margin-left: auto; }
