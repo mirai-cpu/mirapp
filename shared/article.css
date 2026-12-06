@@ -180,7 +180,9 @@ h1, h2, h3 { font-family: inherit; }
 .table-scroll .compare-table.fit { min-width: 0; }
 
 /* ================= 閲覧数と Good ボタン(shared/blog-good.js が差し込む) ================= */
-.bg-views { white-space: nowrap; }
+.bg-views { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; }
+.bg-good-mini { display: inline-flex; align-items: center; gap: 4px; }
+.bg-good-mini .bg-ball { width: 14px; height: 14px; background: var(--ball) no-repeat center / contain; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
 .bg-box {
   margin: 48px 0 8px; padding: 18px 20px; border: 2px solid var(--tint, var(--border)); border-radius: var(--r, 12px);
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
@@ -208,3 +210,21 @@ h1, h2, h3 { font-family: inherit; }
 .card-meta { flex-wrap: wrap; row-gap: 4px; }
 .card-meta > * { white-space: nowrap; }
 .card-meta .card-read { margin-left: auto; }
+
+/* サイトのロゴ(メインのロゴ。トップページと同じ) */
+.site-logo { display: inline-flex; align-items: center; gap: 8px; }
+.site-logo svg { width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0; }
+.site-logo, .header-nav a { white-space: nowrap; }
+.site-header { gap: 12px; }
+@media (max-width: 480px) {
+  .site-header { padding-left: 16px; padding-right: 16px; }
+  .site-logo { gap: 6px; font-size: .95rem; }
+  .header-nav { gap: 12px; font-size: .85rem; }
+}
+@media (max-width: 420px) { .header-nav a[href="https://somirai.jp/"], .header-nav a[href="/"] { display: none; } }
+@media (max-width: 340px) { .site-logo-name { display: none; } }
+
+/* 記事の図解(blog/images/fig-*.svg。作戦ボード風) */
+.article-fig { margin: 28px 0; }
+.article-fig img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.article-fig figcaption { font-size: 0.82rem; color: var(--text-mut); margin-top: 10px; line-height: 1.7; }

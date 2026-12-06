@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Meiryo',sans-serif">
+<rect width="800" height="480" rx="20" fill="#B8322A"/>
+<rect x="12" y="12" width="776" height="456" rx="14" fill="none" stroke="#F7F5EE" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity=".45"/>
+<text x="40" y="62" font-size="26" font-weight="700" fill="#F7F5EE">塁間の長さを同じ縮尺で比べる</text>
+<text x="40" y="92" font-size="15" font-weight="500" fill="rgba(247,245,238,.62)">点線が野球、黄色がソフトボール</text>
+<path d="M250 440 L389.6558520260429 300.3441479739571 L250 160.68829594791413 L110.34414797395706 300.3441479739571 Z" fill="none" stroke="#F7F5EE" stroke-width="2.5" stroke-dasharray="2 8"/><path d="M250 440 L343.11747780089405 346.88252219910595 L250 253.7650443982119 L156.88252219910595 346.88252219910595 Z" fill="none" stroke="#F3D36B" stroke-width="3.5"/><text x="500" y="200" font-size="20" font-weight="700" fill="#F7F5EE">野球</text><text x="500" y="232" font-size="22" font-weight="700" fill="#F7F5EE">塁間 27.431m</text><text x="500" y="300" font-size="20" font-weight="700" fill="#F3D36B">ソフトボール</text><text x="500" y="332" font-size="22" font-weight="700" fill="#F3D36B">塁間 18.29m</text><text x="500" y="380" font-size="16" font-weight="500" fill="rgba(247,245,238,.62)">野球の約3分の2</text>
+<text x="760" y="454" font-size="13" font-weight="500" fill="rgba(247,245,238,.62)" text-anchor="end">Somirai Lab</text>
+</svg>

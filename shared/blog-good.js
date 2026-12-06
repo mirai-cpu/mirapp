@@ -2,7 +2,7 @@
 // 数字は /blog/stats.json(GA4 から週1回、analytics/blog-stats.js で集計)。リアルタイムではない。
 // Good は GA4 イベント blog_good として送り、押した人の端末には押した印を残す(1記事1回)。
 (function () {
-  var MIN_VIEWS = 10;            // これより少ない閲覧数は出さない
+  var MIN_VIEWS = 1;             // 記事ページ上部の閲覧数は1回以上で出す
   var KEY = 'somirai-blog-good'; // { "/blog/xxx.html": "2026-12-06T…" }
   function norm(p) { p = p.split('?')[0].split('#')[0]; if (!/\.[a-z]+$/.test(p)) p = p.replace(/\/$/, '') + '.html'; return p; }
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
@@ -14,12 +14,17 @@
     var pages = (stats && stats.pages) || {}, upd = (stats && stats.updatedAt) || '';
     var mine = load();
 
-    // ブログ一覧: カードに閲覧数(と Good)を足す
+    // ブログ一覧: すべてのカードに閲覧数と Good を足す(まだ集計に入っていない新しい記事は「集計前」)
     document.querySelectorAll('a.article-card[href]').forEach(function (a) {
-      var s = pages[norm(a.getAttribute('href'))], meta = a.querySelector('.card-meta');
-      if (!s || !meta || s.views < MIN_VIEWS) return;
+      var p = norm(a.getAttribute('href')), s = pages[p], meta = a.querySelector('.card-meta');
+      if (!meta || meta.querySelector('.bg-views')) return;
+      var pressed = mine[p] && (!upd || mine[p].slice(0, 10) >= upd) ? 1 : 0;
       var span = document.createElement('span'); span.className = 'bg-views';
-      span.textContent = '閲覧 ' + fmt(s.views) + '回' + (s.good > 0 ? '　Good ' + fmt(s.good) : '');
+      if (s) {
+        span.innerHTML = '<span>閲覧 ' + fmt(s.views) + '回</span><span class="bg-good-mini"><span class="bg-ball" aria-hidden="true"></span>Good ' + fmt(s.good + pressed) + '</span>';
+      } else {
+        span.textContent = '閲覧数は集計前';
+      }
       var read = meta.querySelector('.card-read');
       meta.insertBefore(span, read || null);
     });

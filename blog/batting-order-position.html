@@ -155,7 +155,7 @@
 </head>
 <body>
 <header class="site-header">
-  <a href="https://somirai.jp/" class="site-logo">Somirai<span>.</span>jp</a>
+  <a href="https://somirai.jp/" class="site-logo" aria-label="Somirai Lab トップへ"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="sml-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#111114"/><stop offset="100%" stop-color="#0a0a0b"/></linearGradient><linearGradient id="sml-ball" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6428"/><stop offset="100%" stop-color="#e84410"/></linearGradient></defs><rect width="120" height="120" rx="24" fill="url(#sml-bg)"/><rect x="16" y="16" width="88" height="88" rx="14" fill="none" stroke="#ff6428" stroke-width="1.5" opacity=".15"/><circle cx="60" cy="52" r="18" fill="url(#sml-ball)"/><circle cx="56" cy="47" r="6" fill="#fff" opacity=".2"/><path d="M60 28 L63 46 L60 52 L57 46Z" fill="#ffb088" opacity=".7"/><path d="M36 52 L52 54 L60 52 L52 50Z" fill="#ffb088" opacity=".55"/><path d="M84 52 L68 54 L60 52 L68 50Z" fill="#ffb088" opacity=".55"/><circle cx="88" cy="30" r="3" fill="#ff6428" opacity=".5"/><circle cx="32" cy="72" r="2.5" fill="#ff6428" opacity=".35"/></svg><span class="site-logo-name">Somirai Lab</span></a>
   <nav class="header-nav">
     <a href="https://somirai.jp/">ホーム</a>
     <a href="https://somirai.jp/lineup-sim/">打線シミュレーター</a>
@@ -228,6 +228,7 @@
         </table>
       </div>
       <p>9番に置くと、1番に置くより<strong>1試合あたり+0.09点（誤差±0.04点）</strong>。143試合なら約13点（0.09 × 143 ＝ 12.9）の差です。9番は打席が一番少なく回る打順なので、打てない選手の打席を減らせます（打順ごとの打席数は<a href="/blog/baseball-batting-order.html#meaning">打順の意味</a>で表にしています）。投手が打席に立つ試合で投手を9番に置くのは、この点で理にかなっています。</p>
+      <figure class="article-fig"><img src="/blog/images/fig-batting-order-position.svg" alt="打率.120の打てない選手を置く打順と1試合平均の得点。1番3.28点、2番3.30点、4番3.31点、9番3.37点" width="800" height="450" loading="lazy" decoding="async"><figcaption>9番に置くと1番より1試合+0.09点。目盛りは3.20点から始まっているので、差は実際より大きく見えます</figcaption></figure>
 
       <h2 id="glove">守備型の選手は何番でもよい</h2>
       <div class="table-scroll">
