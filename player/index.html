@@ -2,7 +2,7 @@
 <html lang="ja" data-tint="navy">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <meta name="description" content="Somirai Labの各ツールの利用状況から、あなたの選手ステータスを可視化するMY PLAYER。">
   <title>MY PLAYER | Somirai Lab</title>
@@ -64,8 +64,6 @@
     #share-card-status { display: none; font-size: .875rem; color: var(--ink-sec); margin-top: 8px; }
     .note { font-size: .875rem; color: var(--ink-sec); line-height: 1.85; margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--rule); }
   </style>
-  <!-- ホーム画面から開くとステータスバー(時刻・電池)が画面に重なるため、その高さの分だけ下げる -->
-  <style>body{padding-top:env(safe-area-inset-top)}html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:10000;pointer-events:none}</style>
 </head>
 <body>
 <div class="wrap">
