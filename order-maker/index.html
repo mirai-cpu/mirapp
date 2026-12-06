@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="無料の打順メーカー。自分のチームの選手名を登録するだけで、野球のオーダー表・スタメン表が60秒で完成。印刷してそのまま試合で使えるほか、守備配置図つきでLINEにワンタップ共有も可能。草野球・少年野球に最適。スタメンシミュレーター(シュミレーター)としても使えて、打順の組み替えを何度でも試せます。登録不要・アプリ不要。">
+  <meta name="description" content="無料の打順メーカー・スタメンシミュレーター。選手を登録して打順と守備を組むと、野球のオーダー表・スタメン表が60秒で完成し、印刷やLINE共有もできます。組んだ打順は打線シミュレーターで143試合回して得点を比べられ、プロ野球のオリジナル打線づくりにも使えます。登録不要。">
   <meta name="keywords" content="スタメンシミュレーター,スタメンシュミレーター,野球 打順 シミュレーター,野球スタメン作成サイト,スタメン作成,野球オーダー作成,打順メーカー,スタメンメーカー,オーダー表,草野球,軟式野球,スタメン表,投手ローテ,野球オーダーアプリ">
   <meta name="theme-color" content="#F5F7F6">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-title" content="スタメンメーカー">
   <meta property="og:type"        content="website">
   <meta property="og:title"       content="野球オーダー作成・打順メーカー【無料】スタメン表を印刷・共有 TACTICIAN">
-  <meta property="og:description" content="打順メーカー×野球のオーダー表が60秒で完成。印刷対応・登録不要・アプリ不要・完全無料。草野球の打順・守備・投手ローテをまとめて管理してLINEで即共有。">
+  <meta property="og:description" content="打順メーカー・スタメンシミュレーター。野球のオーダー表が60秒で完成し、印刷・LINE共有も。組んだ打順で143試合を回して得点を比べたり、プロ野球のオリジナル打線を作ったりもできます。登録不要・無料。">
   <meta property="og:url"         content="https://somirai.jp/order-maker/">
   <meta property="og:site_name"   content="Somirai Lab">
   <meta property="og:locale"      content="ja_JP">
@@ -29,7 +29,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="野球オーダー作成・打順メーカー【無料】スタメン表を印刷・共有 TACTICIAN">
-  <meta name="twitter:description" content="打順メーカー×野球のオーダー表が60秒で完成。印刷対応・登録不要・アプリ不要・完全無料。草野球の打順・守備・投手ローテをLINEで即共有。">
+  <meta name="twitter:description" content="打順メーカー・スタメンシミュレーター。野球のオーダー表が60秒で完成し、印刷・LINE共有も。組んだ打順で143試合を回して得点を比べたり、プロ野球のオリジナル打線を作ったりもできます。登録不要・無料。">
   <meta name="twitter:image"       content="https://somirai.jp/icons/ogp-order-maker.png">
   <link rel="canonical"            href="https://somirai.jp/order-maker/">
   <script type="application/ld+json">
@@ -38,7 +38,7 @@
     "@type": "WebApplication",
     "name": "TACTICIAN - 野球スタメン作成サイト",
     "url": "https://somirai.jp/order-maker/",
-    "description": "草野球・軟式野球の無料スタメン作成サイト。選手登録・打順・守備・投手ローテをスマホで簡単管理。印刷・シェア機能付き。アプリ不要・登録不要。",
+    "description": "草野球・軟式野球の無料スタメン作成サイト兼スタメンシミュレーター。選手登録・打順・守備・投手ローテをスマホで管理し、印刷・シェアできます。組んだ打順は打線シミュレーターで143試合回して得点を比べられます。アプリ不要・登録不要。",
     "applicationCategory": "SportsApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires JavaScript",
@@ -3106,6 +3106,14 @@ if (players.length === 0 && window.innerWidth >= 768) {
     <li>スタメンをSNSでシェア</li>
     <li>データのエクスポート・インポートに対応（JSON形式）</li>
   </ul>
+  <h3 style="font-size:13px;font-weight:700;color:var(--text);margin:14px 0 8px;">スタメンシミュレーターとして使う</h3>
+  <p style="font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:8px;">
+    打順は何度でも組み替えられるので、「この9人ならどう並べるか」を試すスタメンシミュレーターとして使えます。組んだ打順で実際に何点くらい取れそうかを知りたいときは、オーダータブの「この打順で何点取れる？」から<a href="/lineup-sim/" style="color:var(--accent)">打線シミュレーター</a>に9人をそのまま送り、143試合を自動で回して1試合平均の得点や、もっと点が取れる打順があるかを比べられます。
+  </p>
+  <h3 style="font-size:13px;font-weight:700;color:var(--text);margin:14px 0 8px;">プロ野球のオリジナル打線づくりにも</h3>
+  <p style="font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:0;">
+    選手名は自由に入力できるので、好きな選手を集めたオリジナル打線（ドリーム打線）を守備位置つきで組み、スタメン表の画像にしてXやLINEで見せ合うこともできます。選手のデータはこのツールに入っていないので、名前は自分で入力してください。球団の選手を守備位置ごとに整理したいときは<a href="/senryoku/" style="color:var(--accent)">戦力整理メーカー</a>もどうぞ。
+  </p>
 </section>
 
 <!-- ── 使い方3ステップ ── -->
