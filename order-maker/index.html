@@ -2,7 +2,7 @@
 <html lang="ja" data-tint="turf">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="無料の打順メーカー・スタメンシミュレーター。選手を登録して打順と守備を組むと、野球のオーダー表・スタメン表が60秒で完成し、印刷やLINE共有もできます。組んだ打順は打線シミュレーターで143試合回して得点を比べられ、プロ野球のオリジナル打線づくりにも使えます。登録不要。">
   <meta name="keywords" content="スタメンシミュレーター,スタメンシュミレーター,野球 打順 シミュレーター,野球スタメン作成サイト,スタメン作成,野球オーダー作成,打順メーカー,スタメンメーカー,オーダー表,草野球,軟式野球,スタメン表,投手ローテ,野球オーダーアプリ">
   <meta name="theme-color" content="#F5F7F6">
@@ -698,6 +698,8 @@
     .tab-btn.active { color: var(--accent); }
     .tab-btn { letter-spacing: .02em; }
   </style>
+  <!-- ホーム画面から開くとステータスバー(時刻・電池)が画面に重なるため、その高さの分だけ下げる -->
+  <style>body{padding-top:env(safe-area-inset-top)}html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:10000;pointer-events:none}header{top:env(safe-area-inset-top)}.tab-nav{top:calc(52px + env(safe-area-inset-top))}</style>
 </head>
 <body>
 <div id="starfield" aria-hidden="true"></div>
