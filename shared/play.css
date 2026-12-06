@@ -5,9 +5,9 @@
   --r: 12px;
   --ball: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23FBFAF6'/%3E%3Cpath d='M9 6c5 4 7 9 7 14s-2 10-7 14M31 6c-5 4-7 9-7 14s2 10 7 14' fill='none' stroke='%23D2382F' stroke-width='2' stroke-linecap='round' stroke-dasharray='1.6 3.4'/%3E%3C/svg%3E");
 }
-html[data-tint="leather"] { --tint: #9A6B3A; }  /* バットの木・グラブの革 */
-html[data-tint="turf"]    { --tint: #2F7F4A; }  /* 芝 */
-html[data-tint] { --tint-deep: color-mix(in srgb, var(--tint) 82%, #000); }
+html[data-tint="leather"] { --tint: #9A6B3A; --tint-deep: #7E5830; }  /* バットの木・グラブの革 */
+html[data-tint="turf"]    { --tint: #2F7F4A; --tint-deep: #27683D; }  /* 芝 */
+/* 濃い色は固定値(color-mix() は古い iOS で無効になり帯の背景が消えるため) */
 
 /* 題字の帯(芝刈りのしま + ボール) */
 html[data-tint] .app-title, html[data-tint] .header-title {

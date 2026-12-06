@@ -70,24 +70,26 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 /* ---- ベースボールの色(ツールごとの色 / 丸ゴシックの題字 / 芝刈りのしま) ---- */
-[data-tint="red"]     { --tint: #B8322A; }  /* 縫い目 */
-[data-tint="teal"]    { --tint: #1F7A74; }
-[data-tint="leather"] { --tint: #7F5A33; }  /* グラブの革 */
-[data-tint="gold"]    { --tint: #96700A; }
-[data-tint="navy"]    { --tint: #2F4B82; }  /* ナイター */
-[data-tint="purple"]  { --tint: #6A4C93; }
-[data-tint="orange"]  { --tint: #C9501F; }  /* 夕焼け */
-[data-tint="turf"]    { --tint: #2F7F4A; }  /* 芝 */
-[data-tint="clay"]    { --tint: #B5592A; }  /* 内野の土 */
-[data-tint="sky"]     { --tint: #2A6FA8; }
+[data-tint="red"]     { --tint: #B8322A; --tint-deep: #972922; }  /* 縫い目 */
+[data-tint="teal"]    { --tint: #1F7A74; --tint-deep: #19645F; }
+[data-tint="leather"] { --tint: #7F5A33; --tint-deep: #684A2A; }  /* グラブの革 */
+[data-tint="gold"]    { --tint: #96700A; --tint-deep: #7B5C08; }
+[data-tint="navy"]    { --tint: #2F4B82; --tint-deep: #273D6B; }  /* ナイター */
+[data-tint="purple"]  { --tint: #6A4C93; --tint-deep: #573E79; }
+[data-tint="orange"]  { --tint: #C9501F; --tint-deep: #A54219; }  /* 夕焼け */
+[data-tint="turf"]    { --tint: #2F7F4A; --tint-deep: #27683D; }  /* 芝 */
+[data-tint="clay"]    { --tint: #B5592A; --tint-deep: #944922; }  /* 内野の土 */
+[data-tint="sky"]     { --tint: #2A6FA8; --tint-deep: #225B8A; }
 [data-tint] {
-  --tint-deep: color-mix(in srgb, var(--tint) 82%, #000);
+  --tint-ink: var(--tint);
   --btn-bg: var(--tint);
   --btn-ink: #fff;
   --ball: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23FBFAF6'/%3E%3Cpath d='M9 6c5 4 7 9 7 14s-2 10-7 14M31 6c-5 4-7 9-7 14s2 10 7 14' fill='none' stroke='%23D2382F' stroke-width='2' stroke-linecap='round' stroke-dasharray='1.6 3.4'/%3E%3C/svg%3E");
 }
+@supports (color: color-mix(in srgb, red, blue)) {
 :root[data-theme="dark"][data-tint] { --btn-bg: color-mix(in srgb, var(--tint) 62%, #fff); --btn-ink: #14110F; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-tint] { --btn-bg: color-mix(in srgb, var(--tint) 62%, #fff); --btn-ink: #14110F; } }
+}
 
 /* 題字: 芝刈りのしまの帯に、まるいゴシック。右端にボール */
 [data-tint] .head h1, [data-tint] main > h1, [data-tint] .app-title {
@@ -104,6 +106,9 @@ a { color: inherit; }
 [data-tint] h2 { font-family: var(--round); }
 
 /* ---- 全体の配色: ページ全体をツールの色で染める(題字の帯と同じ世界) ---- */
+/* color-mix() は iOS 16.1 以前の Safari などで使えず、使うと値ごと無効になり題字の帯の背景が消えて白い文字が見えなくなる。
+   濃い色は固定値で持ち、color-mix() を使う配色は @supports の中に入れる(使えない端末では標準の配色になる) */
+@supports (color: color-mix(in srgb, red, blue)) {
 [data-tint] {
   --tint-ink: var(--tint);                                        /* 文字・線に使う色 */
   --wash: color-mix(in srgb, var(--tint) 7%, var(--chalk));        /* 地の色 */
@@ -125,6 +130,7 @@ a { color: inherit; }
   --line: color-mix(in srgb, var(--tint) 45%, #4B403A);
   --bg: var(--wash); --rule: var(--line);
 } }
+}
 /* 本文の見出し: 左にツールの色の柱 */
 [data-tint] h2 { border-left: 6px solid var(--tint); padding-left: 10px; border-radius: 3px; }
 [data-tint] #tc-landing h2, [data-tint] .multi-card h2 { border-left-width: 6px; }

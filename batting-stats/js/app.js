@@ -141,8 +141,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     root.style.setProperty('--surface-2', theme.surface2);
     // header/tabbar bg adapts to selected bg with slight opacity
     const mix = theme.mode === 'light' ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.1)';
-    root.style.setProperty('--header-bg', `color-mix(in srgb, ${color} 92%, ${mix})`);
-    root.style.setProperty('--tabbar-bg', `color-mix(in srgb, ${color} 95%, ${mix})`);
+    // color-mix() が使えない端末(古いiOS)では無効になり帯が透けるので、そのときは背景色そのまま
+    const canMix = window.CSS && CSS.supports('color', 'color-mix(in srgb, red, blue)');
+    root.style.setProperty('--header-bg', canMix ? `color-mix(in srgb, ${color} 92%, ${mix})` : color);
+    root.style.setProperty('--tabbar-bg', canMix ? `color-mix(in srgb, ${color} 95%, ${mix})` : color);
     localStorage.setItem('bs-bgColor', color);
     applyColor(currentAccent);
     document.querySelectorAll('.bg-swatch').forEach(s =>
