@@ -234,5 +234,6 @@
   <script>(function(){try{if(localStorage.getItem('somirai:seen')){}else{localStorage.setItem('somirai:seen','1');}var t=new Date(),ld=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};var today=ld(t),r=localStorage.getItem('somirai:streak'),s=r?JSON.parse(r):null;if(!s||s.lastDate!==today){var y=ld(new Date(Date.now()-864e5));localStorage.setItem('somirai:streak',JSON.stringify({lastDate:today,count:(s&&s.lastDate===y)?s.count+1:1}));}}catch(e){}})();</script>
 <script src="/shared/tool.js"></script>
   <script>Tool.initTheme(); Tool.initCookie();</script>
+<script src="/shared/ask.js" defer></script>
 </body>
 </html>
