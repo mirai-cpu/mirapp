@@ -222,7 +222,7 @@ h1, h2, h3 { font-family: inherit; }
   .header-nav { gap: 12px; font-size: .85rem; }
 }
 @media (max-width: 420px) { .header-nav a[href="https://somirai.jp/"], .header-nav a[href="/"] { display: none; } }
-@media (max-width: 340px) { .site-logo-name { display: none; } }
+@media (max-width: 420px) { .site-logo-name { display: none; } .site-logo svg { width: 30px; height: 30px; } }
 
 /* 記事の図解(blog/images/fig-*.svg。作戦ボード風) */
 .article-fig { margin: 28px 0; }
