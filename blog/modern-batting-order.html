@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja" data-tint="orange">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>現代野球の打順｜2番に強打者を置く型と昔ながらの打順を20万試合で比べた得点差 | Somirai Lab</title>
+  <meta name="description" content="プロ野球・現代野球で増えた「2番に強打者」の打順は本当に得か。昔ながらの打順（2番に小技型・3番に最強打者）と、同じ9人で各20万試合を回して比較。現代型は1試合+0.04点（143試合で約6点）、2番と3番を入れ替えただけでは差なし。効いたのは打てない打者を下げること。">
+  <meta name="keywords" content="現代野球 打順,プロ野球 打順,2番打者 最強,2番 強打者,打順 セイバーメトリクス,打順 シミュレーション">
+  <link rel="canonical" href="https://somirai.jp/blog/modern-batting-order.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://somirai.jp/blog/modern-batting-order.html">
+  <meta property="og:title" content="現代野球の打順｜2番に強打者を置く型と昔ながらの打順を20万試合で比べた得点差">
+  <meta property="og:description" content="プロ野球・現代野球で増えた「2番に強打者」の打順は本当に得か。昔ながらの打順（2番に小技型・3番に最強打者）と、同じ9人で各20万試合を回して比較。現代型は1試合+0.04点（143試合で約6点）、2番と3番を入れ替えただけでは差なし。効いたのは打てない打者を下げること。">
+  <meta property="og:image" content="https://somirai.jp/icons/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Article", "headline": "現代野球の打順｜2番に強打者を置く型と昔ながらの打順を20万試合で比べた得点差", "description": "プロ野球・現代野球で増えた「2番に強打者」の打順は本当に得か。昔ながらの打順（2番に小技型・3番に最強打者）と、同じ9人で各20万試合を回して比較。現代型は1試合+0.04点（143試合で約6点）、2番と3番を入れ替えただけでは差なし。効いたのは打てない打者を下げること。", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Somirai Lab", "url": "https://somirai.jp/"}, "publisher": {"@type": "Organization", "name": "Somirai Lab", "url": "https://somirai.jp/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://somirai.jp/blog/modern-batting-order.html"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "現代野球では2番に一番いい打者を置くのですか？", "acceptedAnswer": {"@type": "Answer", "text": "MLBではその傾向が強まっています。MLB.comによると、2023年にメジャー全体で2番打者のOPSが打順別で初めて最も高くなりました（.788、平均より14%上）。日本の草野球では昔ながらの「2番はつなぎ役」もまだ多い打ち方です。"}}, {"@type": "Question", "name": "昔ながらの打順と現代型の打順でどれくらい得点が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "この記事の条件（同じ9人・各20万試合）では、現代型が1試合あたり+0.04点（誤差±0.02点）、143試合で約6点多い結果でした。差はありますが小さく、打順全体を逆さにしたときの差（−0.15点）の4分の1ほどです。"}}, {"@type": "Question", "name": "強打者を3番から2番に動かすだけで得点は増えますか？", "acceptedAnswer": {"@type": "Answer", "text": "この記事の条件では増えませんでした（+0.006点、誤差±0.02点）。強打者を2番に上げても、代わりに小技型の打者が3番に入ると打席の多い上位に打てない打者が残るためです。得点が増えたのは、打てない打者を下位に下げたときでした。"}}, {"@type": "Question", "name": "2番打者のバントの効果は入っていますか？", "acceptedAnswer": {"@type": "Answer", "text": "入っていません。打線シミュレーターはバント・盗塁・走塁の速さ・投手との左右を計算に入れていないので、小技型の2番打者の価値は実際より低く出ている可能性があります。"}}, {"@type": "Question", "name": "この数字は実際の野球の統計ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。打線シミュレーターの設計値（走者の進み方などの確率）で回した結果です。実在のリーグや選手の統計ではありませんが、同じ条件で並べ方だけを変えているので、打順による差の大きさの目安になります。"}}]}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-902VNDKEE9"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-902VNDKEE9');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0b; --surface: #111114; --surface2: #18181c;
+      --border: #222228; --text: #e2e8f0; --text-sec: #94a3b8;
+      --text-mut: #475569; --accent: #ff6428; --accent-soft: rgba(255,100,40,0.12);
+      --radius: 16px;
+    }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', sans-serif; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; align-items: center; gap: 12px; }
+    .site-logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .site-logo span { color: var(--accent); }
+    .header-nav { margin-left: auto; display: flex; gap: 16px; }
+    .header-nav a { color: var(--text-sec); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .header-nav a:hover { color: var(--text); }
+
+    .breadcrumb { max-width: 860px; margin: 0 auto; padding: 12px 24px; font-size: 0.8rem; color: var(--text-mut); }
+    .breadcrumb a { color: var(--text-mut); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { margin: 0 6px; }
+
+    .page-wrapper { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+
+    .article-header { padding: 32px 0 40px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+    .article-category { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; margin-bottom: 16px; }
+    .article-title { font-family: 'Noto Sans JP', sans-serif; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; margin-bottom: 20px; }
+    .article-meta { display: flex; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--text-mut); flex-wrap: wrap; }
+
+    .toc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; }
+    .toc-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
+    .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc-counter; }
+    .toc ol li { counter-increment: toc-counter; padding: 4px 0 4px 24px; position: relative; font-size: 0.88rem; }
+    .toc ol li::before { content: counter(toc-counter); position: absolute; left: 0; top: 4px; font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .toc a { color: var(--text-sec); text-decoration: none; }
+    .toc a:hover { color: var(--text); }
+
+    .article-body { font-size: 1rem; line-height: 1.9; }
+    .article-body h2 { font-size: 1.4rem; font-weight: 700; color: var(--text); margin: 56px 0 20px; padding-left: 16px; border-left: 3px solid var(--accent); line-height: 1.4; }
+    .article-body h2:first-of-type { margin-top: 0; }
+    .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 36px 0 12px; }
+    .article-body p { color: var(--text-sec); margin-bottom: 20px; }
+    .article-body p strong { color: var(--text); font-weight: 700; }
+    .article-body ul, .article-body ol { margin: 0 0 20px 0; padding-left: 0; list-style: none; }
+    .article-body ul li, .article-body ol li { color: var(--text-sec); padding: 6px 0 6px 24px; position: relative; }
+    .article-body ul li::before { content: ''; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .article-body ol { counter-reset: ol-counter; }
+    .article-body ol li { counter-increment: ol-counter; }
+    .article-body ol li::before { content: counter(ol-counter); position: absolute; left: 0; top: 6px; font-size: 0.75rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+    .point-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 28px 0; }
+    .point-box .box-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; }
+    .point-box p { margin-bottom: 0; }
+    .point-box ul { margin-bottom: 0; }
+
+    .highlight-box { background: var(--accent-soft); border: 1px solid rgba(255,100,40,0.25); border-radius: var(--radius); padding: 20px 24px; margin: 28px 0; }
+    .highlight-box p { margin-bottom: 0; color: var(--text); }
+
+    .tool-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin: 36px 0; }
+    .tool-card-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+    .tool-icon { width: 48px; height: 48px; background: var(--accent-soft); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .tool-name { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .tool-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 700; color: #4ade80; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2); padding: 3px 8px; border-radius: 6px; }
+    .tool-desc { color: var(--text-sec); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+    .tool-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .tool-feature { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.85rem; color: var(--text-sec); }
+    .tool-feature strong { display: block; color: var(--text); font-size: 0.8rem; margin-bottom: 3px; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.95rem; padding: 12px 28px; border-radius: 999px; text-decoration: none; transition: opacity 0.2s; }
+    .cta-btn:hover { opacity: 0.85; }
+
+    .failure-list { counter-reset: failure-counter; list-style: none; padding: 0; margin: 0 0 28px; }
+    .failure-item { counter-increment: failure-counter; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 20px 20px 56px; position: relative; margin-bottom: 12px; }
+    .failure-item::before { content: counter(failure-counter); position: absolute; left: 16px; top: 18px; width: 28px; height: 28px; background: #ef4444; color: #fff; font-weight: 700; font-size: 0.82rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .failure-item .failure-title { font-weight: 700; color: var(--text); margin-bottom: 6px; font-size: 0.95rem; }
+    .failure-item p { font-size: 0.88rem; color: var(--text-sec); margin-bottom: 0; line-height: 1.7; }
+    .failure-item .fix { margin-top: 10px; padding: 8px 12px; background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2); border-radius: 8px; font-size: 0.82rem; color: #4ade80; }
+    .failure-item .fix strong { color: #4ade80; }
+
+    .step-list { counter-reset: step-counter; list-style: none; padding: 0; margin: 0 0 28px; }
+    .step-list li { counter-increment: step-counter; position: relative; padding: 0 0 28px 52px; color: var(--text-sec); }
+    .step-list li::before { content: counter(step-counter); position: absolute; left: 0; top: 0; width: 32px; height: 32px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-list li::after { content: ''; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--border); }
+    .step-list li:last-child::after { display: none; }
+    .step-list li strong { display: block; color: var(--text); font-weight: 700; margin-bottom: 6px; }
+
+    .table-scroll { overflow-x: auto; margin: 24px 0; }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.9rem; }
+    .table-scroll .compare-table { margin: 0; min-width: 560px; }
+    .compare-table th, .compare-table td { padding: 12px 16px; border: 1px solid var(--border); text-align: left; }
+    .compare-table th { background: var(--surface2); color: var(--text); font-weight: 700; font-size: 0.82rem; }
+    .compare-table td { color: var(--text-sec); background: var(--surface); }
+    .compare-table td.good { color: #4ade80; font-weight: 600; }
+    .compare-table td.bad { color: #f87171; }
+    .compare-table tr:first-child th:first-child { border-radius: 10px 0 0 0; }
+    .compare-table tr:first-child th:last-child { border-radius: 0 10px 0 0; }
+
+    .faq-section { margin: 12px 0; }
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+    .faq-q { background: var(--surface); padding: 16px 20px; font-weight: 700; color: var(--text); font-size: 0.95rem; display: flex; align-items: flex-start; gap: 12px; }
+    .faq-q::before { content: 'Q'; color: var(--accent); font-weight: 700; font-size: 0.9rem; background: var(--accent-soft); width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .faq-a { background: var(--surface2); padding: 16px 20px 16px 54px; color: var(--text-sec); font-size: 0.92rem; line-height: 1.8; }
+
+    .related-article { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; display: flex; align-items: center; gap: 16px; text-decoration: none; transition: border-color 0.2s; }
+    .related-article:hover { border-color: var(--accent); }
+    .related-article-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .related-article-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+    .related-article-title { font-size: 0.95rem; font-weight: 700; color: var(--text); line-height: 1.5; }
+
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-size: 0.85rem; color: var(--text-mut); margin-top: 80px; }
+    .site-footer a { color: var(--text-mut); text-decoration: none; margin: 0 10px; }
+    .site-footer a:hover { color: var(--text); }
+    .site-footer .footer-links { margin-bottom: 16px; }
+
+    @media (max-width: 600px) {
+      .page-wrapper { padding: 0 16px 60px; }
+      .article-header { padding: 24px 0 32px; }
+      .tool-features { grid-template-columns: 1fr 1fr; }
+      .compare-table { font-size: 0.8rem; }
+      .compare-table th, .compare-table td { padding: 10px 10px; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/article.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="https://somirai.jp/" class="site-logo">Somirai<span>.</span>jp</a>
+  <nav class="header-nav">
+    <a href="https://somirai.jp/">ホーム</a>
+    <a href="https://somirai.jp/lineup-sim/">打線シミュレーター</a>
+    <a href="https://somirai.jp/blog/">ブログ</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="明るい面と暗い面を切り替える">暗い面</button>
+</header>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <a href="https://somirai.jp/">ホーム</a><span>›</span><a href="https://somirai.jp/blog/">ブログ</a><span>›</span>現代野球の打順
+</nav>
+<main class="page-wrapper">
+  <article>
+    <header class="article-header">
+      <div class="article-category">野球・スポーツ</div>
+      <h1 class="article-title">現代野球の打順｜2番に強打者を置く型と昔ながらの打順を20万試合で比べた得点差</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-06">2026年12月6日</time>
+        <span>約4,000字 · 読了約8分</span>
+      </div>
+    </header>
+    <nav class="toc" aria-label="目次">
+      <div class="toc-title">目次</div>
+      <ol>
+        <li><a href="#change">プロ野球で「2番」が変わった</a></li>
+        <li><a href="#how">比べ方：同じ9人で並べ方だけ変える</a></li>
+        <li><a href="#result">結果：現代型は1試合+0.04点</a></li>
+        <li><a href="#why">効いたのは「2番に強打者」より「打てない打者を下げる」</a></li>
+        <li><a href="#limit">この比較に入っていないもの</a></li>
+        <li><a href="#steps">自分のチームで現代型を試す手順</a></li>
+        <li><a href="#faq">よくある質問（FAQ）</a></li>
+        <li><a href="#source">参考・計算の条件</a></li>
+      </ol>
+    </nav>
+    <div class="article-body">
+      <p>「2番はバントのうまいつなぎ役、3番に一番いい打者、4番に長距離砲」——日本の野球で長く使われてきた打順の型です。一方、プロ野球、とくにメジャーリーグでは、<strong>2番にチームで一番いい打者を置く</strong>打順が当たり前になってきました。</p>
+      <p>では、草野球や少年野球のチームが「現代型」に組み替えると、得点は本当に増えるのでしょうか。この記事では、同じ9人の選手を昔ながらの打順と現代型の打順に並べ、このサイトの<a href="/lineup-sim/">打線シミュレーター</a>で<strong>各20万試合</strong>回して、1試合あたりの得点を比べました。</p>
+      <div class="highlight-box">
+        <p><strong>この記事の結論：</strong>現代型は昔ながらの打順より1試合+0.04点（誤差±0.02点）、143試合で約6点多く取れた。ただし「強打者を3番から2番に動かすだけ」では差は出なかった。得点を増やしたのは、打てない打者を上位から下げ、打てる打者に打席を多く回すことだった。</p>
+      </div>
+
+      <h2 id="change">プロ野球で「2番」が変わった</h2>
+      <p>MLB公式サイトの記事（2023年9月）によると、2023年のメジャーリーグでは、<strong>2番打者のOPS（出塁率＋長打率）が打順別で初めて最も高くなりました</strong>。2番が.788（その年の平均より14%上）、3番が.772（10%上）で、記事は1920年以降で初めてのことだとしています。2008年には、2番は1〜6番の中で最もOPSが低い打順（.742）でした。</p>
+      <p>同じ記事は、セイバーメトリクスの本『The Book』（トム・タンゴら著）が、2番には小技よりも総合的な打力が必要で、1番には足の速さよりも出塁する力が必要だと論じたことに触れています。2番に強打者を置く考え方は、こうした分析から広がったものです。</p>
+      <p>理由の一つは打席数です。打順は上から回るので、上位ほど1試合の打席が多くなります。今回の9人で数えると、1試合の打席は1番が4.79、2番が4.69、3番が4.57……9番が3.92でした。1番と9番の差は0.87打席で、143試合なら約124打席（0.87 × 143 ＝ 124.4）になります。いい打者を上に置けば、その分だけ多く打たせられます。</p>
+
+      <h2 id="how">比べ方：同じ9人で並べ方だけ変える</h2>
+      <p>比べるために、タイプの違う架空の9人を用意しました。実在の選手ではありません。本塁打は550打数あたりの本数です。</p>
+      <div class="table-scroll">
+        <table class="compare-table fit">
+          <thead><tr><th>選手のタイプ</th><th>打率</th><th>出塁率</th><th>本塁打</th></tr></thead>
+          <tbody>
+            <tr><td>強打者</td><td>.310</td><td>.400</td><td>30</td></tr>
+            <tr><td>出塁型</td><td>.290</td><td>.390</td><td>8</td></tr>
+            <tr><td>巧打者</td><td>.300</td><td>.350</td><td>12</td></tr>
+            <tr><td>長距離</td><td>.250</td><td>.330</td><td>35</td></tr>
+            <tr><td>中距離</td><td>.270</td><td>.330</td><td>18</td></tr>
+            <tr><td>平均的</td><td>.260</td><td>.320</td><td>10</td></tr>
+            <tr><td>小技型</td><td>.250</td><td>.300</td><td>2</td></tr>
+            <tr><td>守備型</td><td>.230</td><td>.290</td><td>4</td></tr>
+            <tr><td>捕手</td><td>.220</td><td>.280</td><td>6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>この9人を次の4つの打順に並べました。</p>
+      <div class="table-scroll">
+        <table class="compare-table fit">
+          <thead><tr><th>打順</th><th>1番</th><th>2番</th><th>3番</th><th>4番</th><th>5番</th><th>6番</th><th>7番</th><th>8番</th><th>9番</th></tr></thead>
+          <tbody>
+            <tr><td>昔ながら</td><td>出塁型</td><td>小技型</td><td>強打者</td><td>長距離</td><td>中距離</td><td>巧打者</td><td>平均的</td><td>守備型</td><td>捕手</td></tr>
+            <tr><td>現代型</td><td>出塁型</td><td>強打者</td><td>巧打者</td><td>長距離</td><td>中距離</td><td>平均的</td><td>小技型</td><td>守備型</td><td>捕手</td></tr>
+            <tr><td>出塁率の高い順</td><td>強打者</td><td>出塁型</td><td>巧打者</td><td>長距離</td><td>中距離</td><td>平均的</td><td>小技型</td><td>守備型</td><td>捕手</td></tr>
+            <tr><td>2番と3番だけ入れ替え</td><td>出塁型</td><td>強打者</td><td>小技型</td><td>長距離</td><td>中距離</td><td>巧打者</td><td>平均的</td><td>守備型</td><td>捕手</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>各打順を20万試合ずつ回し、昔ながらの打順との差をとりました。2つの打順は同じ乱数の流れで回し、1試合ごとの差のばらつきから誤差（標準誤差の2倍）を出しています。<strong>差が誤差より小さいものは「差がない」と読んでください。</strong>走者の進み方などの確率は、打線シミュレーターのページで公開している設計値です。</p>
+
+      <h2 id="result">結果：現代型は1試合+0.04点</h2>
+      <div class="table-scroll">
+        <table class="compare-table fit">
+          <thead><tr><th>打順</th><th>1試合平均の得点</th><th>昔ながらとの差</th><th>143試合で</th></tr></thead>
+          <tbody>
+            <tr><td>昔ながら</td><td>4.475点</td><td>—</td><td>—</td></tr>
+            <tr><td>現代型</td><td class="good">4.515点</td><td class="good">+0.040点（±0.019）</td><td>約+6点</td></tr>
+            <tr><td>出塁率の高い順</td><td>4.499点</td><td>+0.024点（±0.019）</td><td>約+3点</td></tr>
+            <tr><td>2番と3番だけ入れ替え</td><td>4.481点</td><td>+0.006点（±0.019）</td><td>差なし</td></tr>
+            <tr><td>（参考）現代型を逆さに</td><td class="bad">4.329点</td><td class="bad">−0.145点（±0.019）</td><td>約−21点</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>現代型は昔ながらの打順より<strong>1試合あたり+0.040点</strong>で、誤差（±0.019点）より大きい差でした。143試合なら約6点（0.040 × 143 ＝ 5.7）です。出塁率の高い順に並べただけでも+0.024点と、昔ながらの打順を上回りました。</p>
+      <p>ただ、差の大きさも見ておきましょう。参考に、現代型を丸ごと逆さ（捕手が1番、出塁型が9番）にすると−0.145点でした。打順を考えずに並べたときの損がこのくらいだとすると、昔ながらと現代型の差はその4分の1ほどです。<strong>昔ながらの打順も「大きく損な打順」ではない</strong>ということです。</p>
+
+      <h2 id="why">効いたのは「2番に強打者」より「打てない打者を下げる」</h2>
+      <p>意外だったのは「2番と3番だけ入れ替え」の結果です。昔ながらの打順で強打者を3番から2番に上げても、+0.006点で差は出ませんでした。この打順では、代わりに小技型の打者が3番に入るため、打席の多い上位に打てない打者が残ったままだからです。</p>
+      <p>現代型で得点が増えたのは、<strong>小技型（出塁率.300・2本）を2番から7番に下げ、巧打者（出塁率.350）を6番から3番に上げた</strong>ことが大きいと考えられます。打席の多い上位に打てる打者を集めると、その打者たちの打席が1試合に少しずつ増え、それが積み重なって得点の差になります。</p>
+      <div class="point-box">
+        <div class="box-label">ポイント</div>
+        <p>「2番に強打者」は目的ではなく、<strong>上位（1〜5番）をチームの打てる順に5人で固める</strong>ための形の一つです。強打者が2番でも3番でも、上位に打てない打者が混ざっていれば得点は増えにくくなります。</p>
+      </div>
+      <p>強打者を2番・4番・1番のどこに置いても差が小さいことは、<a href="/blog/batting-order-position.html">打順とポジションの組み合わせ方</a>の記事でも確かめています。</p>
+
+      <h2 id="limit">この比較に入っていないもの</h2>
+      <p>打線シミュレーターは、打席の結果（四球・安打・本塁打・凡退）と走者の進み方だけで試合を進めます。次のものは計算に入っていません。</p>
+      <ul>
+        <li><strong>バント・盗塁・エンドラン</strong>：小技型の2番打者が送りバントで走者を進める価値は入っていないので、昔ながらの打順は実際より少し低く出ている可能性があります</li>
+        <li><strong>足の速さ</strong>：1番に俊足の選手を置く利点（内野安打・盗塁）は反映されません</li>
+        <li><strong>投手との左右</strong>：左打者を続けない、といった配慮の効果も入っていません</li>
+        <li><strong>選手の気持ち・慣れ</strong>：「4番を任されると打てる」といった効果は数字にできません</li>
+      </ul>
+      <p>草野球では打てる打者と打てない打者の差がプロより大きいことも多く、その場合は打順の効果も今回より大きくなるはずです。数字はあくまで「同じ条件で並べ方だけを変えたら」の目安として使ってください。</p>
+
+      <div class="tool-card">
+        <div class="tool-card-header">
+          <div class="tool-icon">&#9918;</div>
+          <div>
+            <div class="tool-name">打線シミュレーター（無料）</div>
+            <div class="tool-badge">無料 · 登録不要</div>
+          </div>
+        </div>
+        <p class="tool-desc">自分のチームの9人で、昔ながらの打順と現代型を比べられます。打率・出塁率・本塁打を入れて143試合を回し、「打順を比べる」で2つの打順の得点差を誤差つきで出します。スタメンメーカーで組んだ打順もそのまま読み込めます。</p>
+        <a href="https://somirai.jp/lineup-sim/" class="cta-btn" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','blog_cta_click',{location:'modern_batting_order'});">自分のチームで比べる &#8594;</a>
+      </div>
+
+      <h2 id="steps">自分のチームで現代型を試す手順</h2>
+      <ol>
+        <li><strong>9人を「打てる順」に並べる。</strong>迷ったら出塁率（四球も含めて塁に出た割合）の高い順で構いません。</li>
+        <li><strong>上位5人を1〜5番に入れる。</strong>出塁の多い打者を1番、一番打てる打者を2番か4番に。</li>
+        <li><strong>残りの4人を6〜9番に。</strong>一番打てない打者を9番にします。</li>
+        <li><strong>今の打順と比べる。</strong><a href="/lineup-sim/">打線シミュレーター</a>の「打順を比べる」で、差が誤差より大きいかを確かめます。</li>
+        <li><strong>バントを多く使うチームなら</strong>、小技型を2番に残す昔ながらの打順も選択肢です。差は1試合0.04点ほどなので、チームの戦い方に合うほうを選びましょう。</li>
+      </ol>
+      <p>1番〜9番それぞれの役割は<a href="/blog/baseball-batting-order.html">野球の打順の決め方と意味</a>で、オーダー表づくりは<a href="/order-maker/">スタメンメーカー</a>でどうぞ。</p>
+
+      <h2 id="faq">よくある質問（FAQ）</h2>
+      <div class="faq-section">
+      <div class="faq-item"><div class="faq-q">現代野球では2番に一番いい打者を置くのですか？</div><div class="faq-a">MLBではその傾向が強まっています。MLB.comによると、2023年にメジャー全体で2番打者のOPSが打順別で初めて最も高くなりました（.788、平均より14%上）。日本の草野球では昔ながらの「2番はつなぎ役」もまだ多い打ち方です。</div></div>
+      <div class="faq-item"><div class="faq-q">昔ながらの打順と現代型の打順でどれくらい得点が違いますか？</div><div class="faq-a">この記事の条件（同じ9人・各20万試合）では、現代型が1試合あたり+0.04点（誤差±0.02点）、143試合で約6点多い結果でした。差はありますが小さく、打順全体を逆さにしたときの差（−0.15点）の4分の1ほどです。</div></div>
+      <div class="faq-item"><div class="faq-q">強打者を3番から2番に動かすだけで得点は増えますか？</div><div class="faq-a">この記事の条件では増えませんでした（+0.006点、誤差±0.02点）。強打者を2番に上げても、代わりに小技型の打者が3番に入ると打席の多い上位に打てない打者が残るためです。得点が増えたのは、打てない打者を下位に下げたときでした。</div></div>
+      <div class="faq-item"><div class="faq-q">2番打者のバントの効果は入っていますか？</div><div class="faq-a">入っていません。打線シミュレーターはバント・盗塁・走塁の速さ・投手との左右を計算に入れていないので、小技型の2番打者の価値は実際より低く出ている可能性があります。</div></div>
+      <div class="faq-item"><div class="faq-q">この数字は実際の野球の統計ですか？</div><div class="faq-a">いいえ。打線シミュレーターの設計値（走者の進み方などの確率）で回した結果です。実在のリーグや選手の統計ではありませんが、同じ条件で並べ方だけを変えているので、打順による差の大きさの目安になります。</div></div>
+      </div>
+
+      <h2 id="source">参考・計算の条件</h2>
+      <ul>
+        <li><a href="https://www.mlb.com/news/number-2-spot-in-lineup-now-the-best-in-baseball" target="_blank" rel="noopener">MLB.com「New approach to lineup strategy has turned No. 2 into No. 1」（2023年9月8日）</a>：2023年の打順別OPS（2番.788・3番.772）、2008年の2番のOPS（.742）、『The Book』の2番・1番についての考え方</li>
+        <li><a href="/lineup-sim/">打線シミュレーター</a>：計算の仕組みと設計値（安打の内訳・走者の進み方・9回で延長なし）はページ内の「結果の決まり方」に掲載</li>
+        <li>各打順20万試合。差は同じ乱数の流れで回した2つの打順の、1試合ごとの差の平均。誤差は標準誤差の2倍。1試合の打席数は昔ながらの打順で数えた値</li>
+        <li>143試合は日本のプロ野球（NPB）のセ・パ公式戦の1球団あたりの試合数（<a href="https://npb.jp/games/2026/schedule_note_cl.html" target="_blank" rel="noopener">NPB「2026年度セントラル・リーグ公式戦日程について」</a>）</li>
+      </ul>
+      <p>表の得点は小数第4位を四捨五入しています。143試合の値は丸める前の差から計算しています。</p>
+
+      <a href="https://somirai.jp/blog/batting-order-position.html" class="related-article">
+        <span class="related-article-icon">&#128200;</span>
+        <div>
+          <div class="related-article-label">関連記事</div>
+          <div class="related-article-title">打順とポジションの組み合わせ方｜守備で選んだ選手・投手は何番？3万試合のシミュレーションで比べた得点差</div>
+        </div>
+      </a>
+      <a href="https://somirai.jp/blog/baseball-batting-order.html" class="related-article">
+        <span class="related-article-icon">&#128200;</span>
+        <div>
+          <div class="related-article-label">関連記事</div>
+          <div class="related-article-title">野球の打順の決め方と意味｜1番〜9番の役割と組み方</div>
+        </div>
+      </a>
+    </div>
+    <!-- /article-body -->
+
+      <!-- 著者 -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:40px 0 0;display:flex;gap:16px;align-items:flex-start;">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ff6428,#e84410);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:18px;">S</div>
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mut);margin-bottom:4px;">この記事を書いた人</div>
+          <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">Somirai Lab 開発者</div>
+          <p style="font-size:13px;color:var(--text-sec);line-height:1.75;margin:0;">Somirai Lab 運営者。Next.js・React を使った無料Webツールを作成・運営しています。野球・習慣化・家計管理など、日常の小さな課題を解決するツールを中心に作成中。</p>
+        </div>
+      </div>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="https://somirai.jp/">ホーム</a>
+    <a href="https://somirai.jp/about.html">このサイトについて</a>
+    <a href="https://somirai.jp/privacy.html">プライバシーポリシー</a>
+    <a href="https://somirai.jp/contact.html">お問い合わせ</a>
+  </div>
+  <p>&#169; 2026 Somirai Lab</p>
+</footer>
+
+<script src="/shared/tool.js"></script>
+<script src="/shared/blog-ga.js"></script>
+<script>Tool.initTheme();</script>
+</body>
+</html>
