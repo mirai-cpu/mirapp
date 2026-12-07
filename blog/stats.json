@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-07",
  "pages": {
   "/blog/baseball-order-maker.html": {
-   "views": 668,
+   "views": 670,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 353,
+   "views": 357,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
-   "views": 296,
-   "good": 0
+   "views": 297,
+   "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
-   "views": 226,
+   "views": 227,
    "good": 0
   },
   "/blog/baseball-order-sheet.html": {
-   "views": 116,
+   "views": 118,
    "good": 0
   },
   "/blog/koshien-2026-dh-rule.html": {
@@ -49,6 +49,10 @@
    "views": 8,
    "good": 0
   },
+  "/blog/modern-batting-order.html": {
+   "views": 5,
+   "good": 1
+  },
   "/blog/sanbikoboshi-kagaku.html": {
    "views": 4,
    "good": 0
@@ -61,6 +65,14 @@
    "views": 3,
    "good": 0
   },
+  "/blog/batting-order-position.html": {
+   "views": 3,
+   "good": 1
+  },
+  "/blog/winter-practice-sunset.html": {
+   "views": 3,
+   "good": 0
+  },
   "/blog/baseball-era-calculation.html": {
    "views": 2,
    "good": 0
@@ -69,15 +81,15 @@
    "views": 2,
    "good": 0
   },
-  "/blog/batting-order-position.html": {
+  "/blog/baseball-whip-calculation.html": {
    "views": 2,
-   "good": 0
+   "good": 1
   },
   "/blog/tactician-howto.html": {
    "views": 2,
    "good": 0
   },
-  "/blog/baseball-whip-calculation.html": {
+  "/blog/baseball-bb9-k9-calculation.html": {
    "views": 1,
    "good": 0
   }
