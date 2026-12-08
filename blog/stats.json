@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-07",
+ "updatedAt": "2026-12-08",
  "pages": {
   "/blog/baseball-order-maker.html": {
-   "views": 670,
+   "views": 671,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 357,
+   "views": 360,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
-   "views": 297,
+   "views": 300,
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
-   "views": 227,
+   "views": 230,
    "good": 0
   },
   "/blog/baseball-order-sheet.html": {
-   "views": 118,
+   "views": 119,
    "good": 0
   },
   "/blog/koshien-2026-dh-rule.html": {
@@ -46,14 +46,22 @@
    "good": 0
   },
   "/blog/zero-second-thinking-app.html": {
-   "views": 8,
+   "views": 9,
    "good": 0
   },
   "/blog/modern-batting-order.html": {
-   "views": 5,
+   "views": 6,
+   "good": 1
+  },
+  "/blog/batting-order-position.html": {
+   "views": 4,
    "good": 1
   },
   "/blog/sanbikoboshi-kagaku.html": {
+   "views": 4,
+   "good": 0
+  },
+  "/blog/winter-practice-sunset.html": {
    "views": 4,
    "good": 0
   },
@@ -65,12 +73,8 @@
    "views": 3,
    "good": 0
   },
-  "/blog/batting-order-position.html": {
-   "views": 3,
-   "good": 1
-  },
-  "/blog/winter-practice-sunset.html": {
-   "views": 3,
+  "/blog/baseball-bb9-k9-calculation.html": {
+   "views": 2,
    "good": 0
   },
   "/blog/baseball-era-calculation.html": {
@@ -87,10 +91,6 @@
   },
   "/blog/tactician-howto.html": {
    "views": 2,
-   "good": 0
-  },
-  "/blog/baseball-bb9-k9-calculation.html": {
-   "views": 1,
    "good": 0
   }
  }
