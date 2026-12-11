@@ -1,20 +1,20 @@
 {
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "pages": {
   "/blog/baseball-order-maker.html": {
    "views": 671,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 364,
+   "views": 369,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
-   "views": 303,
+   "views": 305,
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
-   "views": 238,
+   "views": 242,
    "good": 0
   },
   "/blog/baseball-order-sheet.html": {
@@ -34,7 +34,7 @@
    "good": 0
   },
   "/blog/new-team-lineup.html": {
-   "views": 14,
+   "views": 15,
    "good": 0
   },
   "/blog/memo-marginalia.html": {
@@ -57,16 +57,16 @@
    "views": 5,
    "good": 1
   },
+  "/blog/baseball-bb9-k9-calculation.html": {
+   "views": 4,
+   "good": 0
+  },
   "/blog/sanbikoboshi-kagaku.html": {
    "views": 4,
    "good": 0
   },
   "/blog/winter-practice-sunset.html": {
    "views": 4,
-   "good": 0
-  },
-  "/blog/baseball-bb9-k9-calculation.html": {
-   "views": 3,
    "good": 0
   },
   "/blog/baseball-era-calculation.html": {
