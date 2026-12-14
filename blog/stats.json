@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-13",
+ "updatedAt": "2026-12-14",
  "pages": {
   "/blog/baseball-order-maker.html": {
    "views": 671,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 377,
+   "views": 382,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
-   "views": 314,
+   "views": 321,
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
-   "views": 250,
+   "views": 254,
    "good": 0
   },
   "/blog/baseball-order-sheet.html": {
-   "views": 124,
+   "views": 126,
    "good": 0
   },
   "/blog/koshien-2026-dh-rule.html": {
@@ -26,7 +26,7 @@
    "good": 0
   },
   "/blog/softball-batting-order.html": {
-   "views": 56,
+   "views": 59,
    "good": 0
   },
   "/blog/kakeibo-kura.html": {
@@ -50,7 +50,7 @@
    "good": 0
   },
   "/blog/modern-batting-order.html": {
-   "views": 7,
+   "views": 8,
    "good": 1
   },
   "/blog/batting-order-position.html": {
@@ -61,16 +61,16 @@
    "views": 5,
    "good": 0
   },
+  "/blog/baseball-era-calculation.html": {
+   "views": 4,
+   "good": 0
+  },
   "/blog/sanbikoboshi-kagaku.html": {
    "views": 4,
    "good": 0
   },
   "/blog/winter-practice-sunset.html": {
    "views": 4,
-   "good": 0
-  },
-  "/blog/baseball-era-calculation.html": {
-   "views": 3,
    "good": 0
   },
   "/blog/baseball-pitch-count.html": {
