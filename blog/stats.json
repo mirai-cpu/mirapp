@@ -1,20 +1,20 @@
 {
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-20",
  "pages": {
   "/blog/baseball-order-maker.html": {
    "views": 673,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 391,
+   "views": 398,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
-   "views": 336,
+   "views": 339,
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
-   "views": 275,
+   "views": 277,
    "good": 0
   },
   "/blog/baseball-order-sheet.html": {
@@ -92,6 +92,10 @@
   "/blog/baseball-whip-calculation.html": {
    "views": 2,
    "good": 1
+  },
+  "/blog/baseball-batting-average-ops.html": {
+   "views": 1,
+   "good": 0
   }
  }
 }
