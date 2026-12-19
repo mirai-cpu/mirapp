@@ -1,6 +1,6 @@
 // sw.js - Service Worker (Cache-First Strategy)
 
-const CACHE_NAME = 'batting-stats-v11';
+const CACHE_NAME = 'batting-stats-v12';
 const ASSETS = [
   '/batting-stats/',
   '/batting-stats/index.html',

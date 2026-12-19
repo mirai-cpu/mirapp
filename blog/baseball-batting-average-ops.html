@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja" data-tint="leather">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>打率・出塁率・長打率・OPSの計算方法【式と例題】打数の数え方・犠飛と犠打の違い | Somirai Lab</title>
+  <meta name="description" content="打率・出塁率・長打率・OPSの計算式を、NPB公式の算出方法に沿って例題つきで解説。打席と打数の違い、犠飛・犠打・失策で出塁したときに各率がどう変わるか、小数点の丸め方、通算の出し方まで。全部の計算式を本文に載せています。">
+  <meta name="keywords" content="打率 計算,出塁率 計算,長打率 計算,OPS 計算,打率 計算方法,打数 数え方,犠飛 出塁率,野球 成績 計算">
+  <link rel="canonical" href="https://somirai.jp/blog/baseball-batting-average-ops.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://somirai.jp/blog/baseball-batting-average-ops.html">
+  <meta property="og:title" content="打率・出塁率・長打率・OPSの計算方法【式と例題】打数の数え方・犠飛と犠打の違い">
+  <meta property="og:description" content="打率・出塁率・長打率・OPSの計算式を、NPB公式の算出方法に沿って例題つきで解説。打席と打数の違い、犠飛・犠打・失策で出塁したときに各率がどう変わるか、小数点の丸め方、通算の出し方まで。">
+  <meta property="og:image" content="https://somirai.jp/icons/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"打率・出塁率・長打率・OPSの計算方法【式と例題】打数の数え方・犠飛と犠打の違い","description":"打率・出塁率・長打率・OPSの計算式を、NPB公式の算出方法に沿って例題つきで解説。打席と打数の違い、犠飛・犠打・失策で出塁したときに各率がどう変わるか、小数点の丸め方、通算の出し方まで。","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Organization","name":"Somirai Lab","url":"https://somirai.jp/"},"publisher":{"@type":"Organization","name":"Somirai Lab","url":"https://somirai.jp/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://somirai.jp/blog/baseball-batting-average-ops.html"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"打率の計算式は？","acceptedAnswer":{"@type":"Answer","text":"打率 ＝ 安打数 ÷ 打数 です。打数は、打席数から犠打・犠飛・四球・死球を除いた数です。例えば30打数9安打なら 9 ÷ 30 ＝ .300 です。"}},
+      {"@type":"Question","name":"出塁率の計算式は？","acceptedAnswer":{"@type":"Answer","text":"出塁率 ＝（安打 ＋ 四球 ＋ 死球）÷（打数 ＋ 四球 ＋ 死球 ＋ 犠飛）です。犠飛は分母に入るので出塁率を下げ、犠打は計算から除かれるので出塁率に影響しません。"}},
+      {"@type":"Question","name":"OPSはどうやって計算しますか？","acceptedAnswer":{"@type":"Answer","text":"OPS ＝ 出塁率 ＋ 長打率 です。出塁率.405・長打率.533なら、およそ.938〜.939になります（丸める前の値で足すか、丸めた値を足すかで最後の桁が変わることがあります）。"}},
+      {"@type":"Question","name":"エラーで出塁したら出塁率は上がりますか？","acceptedAnswer":{"@type":"Answer","text":"上がりません。NPBの解説では、失策で出塁した場合は打数が1増えるだけなので出塁率は下がるとされています。打率も凡打と同じく下がります。"}},
+      {"@type":"Question","name":"打率は小数点以下何桁まで出しますか？","acceptedAnswer":{"@type":"Answer","text":"NPBの解説では、率が割り切れない場合は小数点以下4位まで求めて四捨五入するとされています。公式ページの例では 168 ÷ 488 ＝ 0.3442 を打率.344と表しています。"}},
+      {"@type":"Question","name":"通算打率は試合ごとの打率を平均すればいいですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。4打数2安打（.500）と1打数0安打（.000）を平均すると.250ですが、正しくは安打と打数を合計して 2 ÷ 5 ＝ .400 です。"}}
+  ]}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-902VNDKEE9"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-902VNDKEE9');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0b; --surface: #111114; --surface2: #18181c;
+      --border: #222228; --text: #e2e8f0; --text-sec: #94a3b8;
+      --text-mut: #475569; --accent: #ff6428; --accent-soft: rgba(255,100,40,0.12);
+      --radius: 16px;
+    }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', sans-serif; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; align-items: center; gap: 12px; }
+    .site-logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .site-logo span { color: var(--accent); }
+    .header-nav { margin-left: auto; display: flex; gap: 16px; }
+    .header-nav a { color: var(--text-sec); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .header-nav a:hover { color: var(--text); }
+
+    .breadcrumb { max-width: 860px; margin: 0 auto; padding: 12px 24px; font-size: 0.8rem; color: var(--text-mut); }
+    .breadcrumb a { color: var(--text-mut); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { margin: 0 6px; }
+
+    .page-wrapper { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+
+    .article-header { padding: 32px 0 40px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+    .article-category { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; margin-bottom: 16px; }
+    .article-title { font-family: 'Noto Sans JP', sans-serif; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; margin-bottom: 20px; }
+    .article-meta { display: flex; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--text-mut); flex-wrap: wrap; }
+
+    .toc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 0 0 40px; }
+    .toc-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
+    .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc-counter; }
+    .toc ol li { counter-increment: toc-counter; padding: 4px 0 4px 24px; position: relative; font-size: 0.88rem; }
+    .toc ol li::before { content: counter(toc-counter); position: absolute; left: 0; top: 4px; font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .toc a { color: var(--text-sec); text-decoration: none; }
+    .toc a:hover { color: var(--text); }
+
+    .article-body { font-size: 1rem; line-height: 1.9; }
+    .article-body h2 { font-size: 1.4rem; font-weight: 700; color: var(--text); margin: 56px 0 20px; padding-left: 16px; border-left: 3px solid var(--accent); line-height: 1.4; }
+    .article-body h2:first-of-type { margin-top: 0; }
+    .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 36px 0 12px; }
+    .article-body p { color: var(--text-sec); margin-bottom: 20px; }
+    .article-body p strong { color: var(--text); font-weight: 700; }
+    .article-body ul, .article-body ol { margin: 0 0 20px 0; padding-left: 0; list-style: none; }
+    .article-body ul li, .article-body ol li { color: var(--text-sec); padding: 6px 0 6px 24px; position: relative; }
+    .article-body ul li::before { content: ''; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .article-body ol { counter-reset: ol-counter; }
+    .article-body ol li { counter-increment: ol-counter; }
+    .article-body ol li::before { content: counter(ol-counter); position: absolute; left: 0; top: 6px; font-size: 0.75rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+    .point-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin: 28px 0; }
+    .point-box .box-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; }
+    .point-box p { margin-bottom: 0; }
+    .point-box ul { margin-bottom: 0; }
+
+    .highlight-box { background: var(--accent-soft); border: 1px solid rgba(255,100,40,0.25); border-radius: var(--radius); padding: 20px 24px; margin: 28px 0; }
+    .highlight-box p { margin-bottom: 0; color: var(--text); }
+
+    .tool-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin: 36px 0; }
+    .tool-card-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+    .tool-icon { width: 48px; height: 48px; background: var(--accent-soft); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .tool-name { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .tool-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 700; color: #4ade80; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2); padding: 3px 8px; border-radius: 6px; }
+    .tool-desc { color: var(--text-sec); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+    .tool-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .tool-feature { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.85rem; color: var(--text-sec); }
+    .tool-feature strong { display: block; color: var(--text); font-size: 0.8rem; margin-bottom: 3px; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.95rem; padding: 12px 28px; border-radius: 999px; text-decoration: none; transition: opacity 0.2s; }
+    .cta-btn:hover { opacity: 0.85; }
+
+    .failure-list { counter-reset: failure-counter; list-style: none; padding: 0; margin: 0 0 28px; }
+    .failure-item { counter-increment: failure-counter; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 20px 20px 56px; position: relative; margin-bottom: 12px; }
+    .failure-item::before { content: counter(failure-counter); position: absolute; left: 16px; top: 18px; width: 28px; height: 28px; background: #ef4444; color: #fff; font-weight: 700; font-size: 0.82rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .failure-item .failure-title { font-weight: 700; color: var(--text); margin-bottom: 6px; font-size: 0.95rem; }
+    .failure-item p { font-size: 0.88rem; color: var(--text-sec); margin-bottom: 0; line-height: 1.7; }
+    .failure-item .fix { margin-top: 10px; padding: 8px 12px; background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2); border-radius: 8px; font-size: 0.82rem; color: #4ade80; }
+    .failure-item .fix strong { color: #4ade80; }
+
+    .step-list { counter-reset: step-counter; list-style: none; padding: 0; margin: 0 0 28px; }
+    .step-list li { counter-increment: step-counter; position: relative; padding: 0 0 28px 52px; color: var(--text-sec); }
+    .step-list li::before { content: counter(step-counter); position: absolute; left: 0; top: 0; width: 32px; height: 32px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-list li::after { content: ''; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--border); }
+    .step-list li:last-child::after { display: none; }
+    .step-list li strong { display: block; color: var(--text); font-weight: 700; margin-bottom: 6px; }
+
+    .table-scroll { overflow-x: auto; margin: 24px 0; }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.9rem; }
+    .table-scroll .compare-table { margin: 0; min-width: 560px; }
+    .compare-table th, .compare-table td { padding: 12px 16px; border: 1px solid var(--border); text-align: left; }
+    .compare-table th { background: var(--surface2); color: var(--text); font-weight: 700; font-size: 0.82rem; }
+    .compare-table td { color: var(--text-sec); background: var(--surface); }
+    .compare-table td.good { color: #4ade80; font-weight: 600; }
+    .compare-table td.bad { color: #f87171; }
+    .compare-table tr:first-child th:first-child { border-radius: 10px 0 0 0; }
+    .compare-table tr:first-child th:last-child { border-radius: 0 10px 0 0; }
+
+    .faq-section { margin: 12px 0; }
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+    .faq-q { background: var(--surface); padding: 16px 20px; font-weight: 700; color: var(--text); font-size: 0.95rem; display: flex; align-items: flex-start; gap: 12px; }
+    .faq-q::before { content: 'Q'; color: var(--accent); font-weight: 700; font-size: 0.9rem; background: var(--accent-soft); width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .faq-a { background: var(--surface2); padding: 16px 20px 16px 54px; color: var(--text-sec); font-size: 0.92rem; line-height: 1.8; }
+
+    .related-article { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; display: flex; align-items: center; gap: 16px; text-decoration: none; transition: border-color 0.2s; }
+    .related-article:hover { border-color: var(--accent); }
+    .related-article-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .related-article-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+    .related-article-title { font-size: 0.95rem; font-weight: 700; color: var(--text); line-height: 1.5; }
+
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-size: 0.85rem; color: var(--text-mut); margin-top: 80px; }
+    .site-footer a { color: var(--text-mut); text-decoration: none; margin: 0 10px; }
+    .site-footer a:hover { color: var(--text); }
+    .site-footer .footer-links { margin-bottom: 16px; }
+
+    @media (max-width: 600px) {
+      .page-wrapper { padding: 0 16px 60px; }
+      .article-header { padding: 24px 0 32px; }
+      .tool-features { grid-template-columns: 1fr 1fr; }
+      .compare-table { font-size: 0.8rem; }
+      .compare-table th, .compare-table td { padding: 10px 10px; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/article.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="https://somirai.jp/" class="site-logo" aria-label="Somirai Lab トップへ"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="sml-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#111114"/><stop offset="100%" stop-color="#0a0a0b"/></linearGradient><linearGradient id="sml-ball" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6428"/><stop offset="100%" stop-color="#e84410"/></linearGradient></defs><rect width="120" height="120" rx="24" fill="url(#sml-bg)"/><rect x="16" y="16" width="88" height="88" rx="14" fill="none" stroke="#ff6428" stroke-width="1.5" opacity=".15"/><circle cx="60" cy="52" r="18" fill="url(#sml-ball)"/><circle cx="56" cy="47" r="6" fill="#fff" opacity=".2"/><path d="M60 28 L63 46 L60 52 L57 46Z" fill="#ffb088" opacity=".7"/><path d="M36 52 L52 54 L60 52 L52 50Z" fill="#ffb088" opacity=".55"/><path d="M84 52 L68 54 L60 52 L68 50Z" fill="#ffb088" opacity=".55"/><circle cx="88" cy="30" r="3" fill="#ff6428" opacity=".5"/><circle cx="32" cy="72" r="2.5" fill="#ff6428" opacity=".35"/></svg><span class="site-logo-name">Somirai Lab</span></a>
+  <nav class="header-nav">
+    <a href="https://somirai.jp/">ホーム</a>
+    <a href="https://somirai.jp/batting-stats/">LUMBER</a>
+    <a href="https://somirai.jp/blog/">ブログ</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="明るい面と暗い面を切り替える">暗い面</button>
+</header>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <a href="https://somirai.jp/">ホーム</a><span>›</span><a href="https://somirai.jp/blog/">ブログ</a><span>›</span>打率・出塁率・長打率・OPSの計算方法
+</nav>
+<main class="page-wrapper">
+  <article>
+    <header class="article-header">
+      <div class="article-category">野球・スポーツ</div>
+      <h1 class="article-title">打率・出塁率・長打率・OPSの計算方法【式と例題】打数の数え方・犠飛と犠打の違い</h1>
+      <div class="article-meta">
+        <time datetime="2026-12-19">2026年12月19日</time>
+        <span>約4,200字 · 読了約8分</span>
+      </div>
+    </header>
+    <nav class="toc" aria-label="目次">
+      <div class="toc-title">目次</div>
+      <ol>
+        <li><a href="#formula">4つの計算式（NPBの算出方法）</a></li>
+        <li><a href="#atbat">「打席」と「打数」の違い</a></li>
+        <li><a href="#example">例題：1人の成績から4つの率を出す</a></li>
+        <li><a href="#change">犠飛・犠打・エラー出塁で率はどう変わるか</a></li>
+        <li><a href="#rounding">小数点の丸め方と書き方</a></li>
+        <li><a href="#pro">NPB公式の例で答え合わせ</a></li>
+        <li><a href="#total">通算は「合計してから」割る</a></li>
+        <li><a href="#mistakes">よくある計算ミス5つ</a></li>
+        <li><a href="#faq">よくある質問（FAQ）</a></li>
+        <li><a href="#source">参考・出典</a></li>
+      </ol>
+    </nav>
+    <div class="article-body">
+      <p>シーズンが終わって、スコアブックから自分やチームの成績を出してみようとすると、「四球は打数に入る？」「犠牲フライは出塁率でどう扱う？」「OPSは丸めてから足す？」と、細かいところで手が止まります。</p>
+      <p>この記事では、打率・出塁率・長打率の計算式をNPB（日本野球機構）の公式解説で確認したうえで、<strong>1人の選手の成績から4つの率を出す例題</strong>と、<strong>同じ1打席が犠飛・凡打・犠打・エラー出塁だったら数字がどう変わるか</strong>を表にしました。出てくる数字はすべて計算式つきなので、手元の成績にそのまま当てはめられます。</p>
+      <div class="highlight-box">
+        <p><strong>この記事で分かること：</strong>打率・出塁率・長打率・OPSの式 / 打席と打数の違い / 例題（39打席の成績） / 犠飛・犠打・エラー出塁の扱い / 小数点の丸め方 / 通算の出し方 / よくある計算ミス</p>
+      </div>
+
+      <h2 id="formula">4つの計算式（NPBの算出方法）</h2>
+      <p>打率・出塁率・長打率は、NPBの「記録の計算方法」のページに式が載っています。OPSはこのページには載っていませんが、MLB公式の用語解説で「出塁率と長打率を足したもの」と説明されています。</p>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead><tr><th>指標</th><th>計算式</th><th>何を表すか</th></tr></thead>
+          <tbody>
+            <tr><td>打率</td><td>安打 ÷ 打数</td><td>打数のうち、安打になった割合</td></tr>
+            <tr><td>出塁率</td><td>（安打 ＋ 四球 ＋ 死球）÷（打数 ＋ 四球 ＋ 死球 ＋ 犠飛）</td><td>安打・四球・死球で塁に出た割合</td></tr>
+            <tr><td>長打率</td><td>塁打 ÷ 打数</td><td>1打数あたりの塁打の平均</td></tr>
+            <tr><td>OPS</td><td>出塁率 ＋ 長打率</td><td>出塁と長打をまとめて見る数字</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>長打率の「塁打」は、<strong>単打＝1、二塁打＝2、三塁打＝3、本塁打＝4</strong>として数えた合計です。名前に「率」とついていますが、割合ではなく平均なので1を超えることがあります。NPBのページでも、1打数1本塁打なら長打率は4.000になると説明されています。</p>
+
+      <h2 id="atbat">「打席」と「打数」の違い</h2>
+      <p>計算でいちばん間違えやすいのが、分母の<strong>打数</strong>です。打席に立った回数（打席数）とは違います。</p>
+      <div class="point-box">
+        <div class="box-label">打数の数え方</div>
+        <p><strong>打数 ＝ 打席数 −（犠打 ＋ 犠飛 ＋ 四球 ＋ 死球）</strong></p>
+      </div>
+      <p>NPBの解説でも、打率は「打席数から犠打、犠飛、四死球を除いた打数」のうちの安打の割合だと書かれています。つまり、送りバントを決めても、四球を選んでも、<strong>打率は上がりも下がりもしません</strong>。</p>
+      <p>一方、<strong>エラーで一塁に出た打席は打数に入ります</strong>。NPBの解説でも、失策で出塁した場合は打数が1増えるとされています。塁には出ていても、記録上は「安打ではない打数」です。</p>
+
+      <h2 id="example">例題：1人の成績から4つの率を出す</h2>
+      <p>次の成績の選手（架空）で、4つの率を出してみます。</p>
+      <ul>
+        <li>打席 39（内訳：打数30・四球5・死球1・犠打2・犠飛1）</li>
+        <li>安打 9（単打5・二塁打2・三塁打1・本塁打1）</li>
+      </ul>
+      <figure class="article-fig"><img src="/blog/images/fig-baseball-batting-average-ops.svg" alt="例題の成績（39打席・30打数・9安打うち二塁打2・三塁打1・本塁打1、四球5・死球1・犠打2・犠飛1）から、打率9÷30=.300、出塁率15÷37=.405、長打率16÷30=.533、OPS=.939を出す図" width="800" height="510" loading="lazy" decoding="async"><figcaption>塁打は 単打5×1＋二塁打2×2＋三塁打1×3＋本塁打1×4＝16。犠打2は打率にも出塁率にも入りません</figcaption></figure>
+      <ol>
+        <li><strong>打率</strong>：9 ÷ 30 ＝ <strong>.300</strong></li>
+        <li><strong>出塁率</strong>：（9 ＋ 5 ＋ 1）÷（30 ＋ 5 ＋ 1 ＋ 1）＝ 15 ÷ 37 ＝ 0.4054… → <strong>.405</strong></li>
+        <li><strong>塁打</strong>：5×1 ＋ 2×2 ＋ 1×3 ＋ 1×4 ＝ 5 ＋ 4 ＋ 3 ＋ 4 ＝ 16</li>
+        <li><strong>長打率</strong>：16 ÷ 30 ＝ 0.5333… → <strong>.533</strong></li>
+        <li><strong>OPS</strong>：0.4054… ＋ 0.5333… ＝ 0.9387… → <strong>.939</strong></li>
+      </ol>
+      <p>ここで1つ注意があります。丸めたあとの .405 と .533 を足すと <strong>.938</strong> になり、丸める前に足した .939 と最後の桁がずれます。OPSの端数をどう処理するかを定めた公式の決まりは、今回調べた範囲（NPB・MLBの公式解説）では見つかりませんでした。チームで成績を出すときは、<strong>どちらのやり方にするかを決めて毎回そろえる</strong>のが安全です。</p>
+
+      <div class="tool-card">
+        <div class="tool-card-header">
+          <div class="tool-icon">&#9918;</div>
+          <div>
+            <div class="tool-name">LUMBER（打撃成績トラッカー・無料）</div>
+            <div class="tool-badge">無料 · 登録不要</div>
+          </div>
+        </div>
+        <p class="tool-desc">打席の結果（安打・四球・犠打・犠飛など）をボタンで記録すると、打率・出塁率・長打率・OPSを自動で計算します。試合ごとの記録から通算成績まで、ブラウザだけで管理できます。</p>
+        <a href="https://somirai.jp/batting-stats/" class="cta-btn" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','blog_cta_click',{location:'avg_ops_top'});">成績を記録する &#8594;</a>
+      </div>
+
+      <h2 id="change">犠飛・犠打・エラー出塁で率はどう変わるか</h2>
+      <p>例題の選手の「犠飛1」の打席が、もし別の結果だったら4つの率はどう変わるでしょうか。ほかの38打席はそのままにして、この1打席だけを入れ替えて計算しました。</p>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead><tr><th>その1打席の結果</th><th>打率</th><th>出塁率</th><th>長打率</th></tr></thead>
+          <tbody>
+            <tr><td>犠飛（例題のまま）</td><td>9÷30 ＝ .300</td><td>15÷37 ＝ .405</td><td>16÷30 ＝ .533</td></tr>
+            <tr><td>外野フライでアウト（得点なし）</td><td class="bad">9÷31 ＝ .290</td><td>15÷37 ＝ .405</td><td class="bad">16÷31 ＝ .516</td></tr>
+            <tr><td>エラーで出塁</td><td class="bad">9÷31 ＝ .290</td><td>15÷37 ＝ .405</td><td class="bad">16÷31 ＝ .516</td></tr>
+            <tr><td>送りバント成功（犠打）</td><td>9÷30 ＝ .300</td><td class="good">15÷36 ＝ .417</td><td>16÷30 ＝ .533</td></tr>
+            <tr><td>四球</td><td>9÷30 ＝ .300</td><td class="good">16÷37 ＝ .432</td><td>16÷30 ＝ .533</td></tr>
+            <tr><td>単打</td><td class="good">10÷31 ＝ .323</td><td class="good">16÷37 ＝ .432</td><td class="good">17÷31 ＝ .548</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>表から分かることは3つです。</p>
+      <ul>
+        <li><strong>犠飛は、打率と長打率を守るが、出塁率では凡打と同じ</strong>。犠飛は打数に入らない一方で、出塁率の分母には入るためです。出塁率だけを見ると、犠飛も外野フライのアウトも.405で同じになります。</li>
+        <li><strong>エラーでの出塁は、記録上は凡打と同じ</strong>。NPBの解説でも、失策で出塁した場合は打数が1増えるだけなので出塁率は下がるとされています。塁に出たのに出塁率が下がるので、意外に感じる人が多いところです。</li>
+        <li><strong>犠打はどの率の計算からも外れる</strong>。打数にも出塁率の分母にも入らないため、送りバントを決めた打席は「なかったこと」になります。分母が1つ減るぶん、この例では出塁率が.405から.417に上がっています。</li>
+      </ul>
+      <p>犠打・犠飛がどんな場面で記録されるか（二死からのバント、走者がアウトになったスクイズなど）は、<a href="https://somirai.jp/blog/baseball-strategy-scoring.html">スクイズ・ダブルスチールの記録のつけ方</a>の記事で野球規則の条文番号つきでまとめています。</p>
+
+      <h2 id="rounding">小数点の丸め方と書き方</h2>
+      <p>NPBの解説では、率が割り切れない場合は<strong>小数点以下4位まで求めて四捨五入する</strong>とされています。公式ページの打率の例は、168 ÷ 488 ＝ 0.3442 を<strong>.344</strong>と表しています。</p>
+      <p>表記は「0.344」ではなく、先頭の0を省いた「.344」の形がNPBの例でも使われています。読むときは「3割4分4厘」です。</p>
+      <p>草野球や少年野球のチーム成績なら、<strong>途中で丸めず、最後に1回だけ丸める</strong>ことと、<strong>チーム内で桁数をそろえる</strong>ことの2つを守れば十分です。途中で丸めると、OPSのように足し算をする指標で最後の桁がずれます。</p>
+
+      <h2 id="pro">NPB公式の例で答え合わせ</h2>
+      <p>NPBの「記録の計算方法」のページには、2016年のタイトルホルダーの成績を使った計算例が載っています。自分の計算方法が合っているか、この数字で確かめられます。</p>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead><tr><th>指標</th><th>選手（2016年）</th><th>計算</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td>打率</td><td>坂本勇人（巨人）</td><td>168安打 ÷ 488打数 ＝ 0.3442</td><td>.344</td></tr>
+            <tr><td>出塁率</td><td>柳田悠岐（ソフトバンク）</td><td>（131 ＋ 100 ＋ 8）÷（428 ＋ 100 ＋ 8 ＋ 0）＝ 239 ÷ 536 ＝ 0.4458</td><td>.446</td></tr>
+            <tr><td>長打率</td><td>筒香嘉智（DeNA）</td><td>319塁打 ÷ 469打数 ＝ 0.6801</td><td>.680</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>柳田選手の例は、安打131・四球100・死球8・打数428・犠飛0です。四球が100もあるため、打数428に対して出塁率の分母は536まで増えています。</p>
+
+      <h2 id="total">通算は「合計してから」割る</h2>
+      <p>2試合の成績を例にします。</p>
+      <ul>
+        <li>1試合目：4打数2安打 → 打率.500</li>
+        <li>2試合目：1打数0安打 → 打率.000</li>
+      </ul>
+      <p>打率を平均して（.500 ＋ .000）÷ 2 ＝ .250 とするのは<strong>誤り</strong>です。正しくは安打と打数をそれぞれ合計して、</p>
+      <div class="highlight-box">
+        <p><strong>（2 ＋ 0）÷（4 ＋ 1）＝ 2 ÷ 5 ＝ .400</strong></p>
+      </div>
+      <p>試合ごとの率を平均すると、打数の少ない試合の結果が大きく効きすぎます。出塁率・長打率も同じで、通算は<strong>安打・四球・死球・犠飛・塁打・打数をそれぞれ合計してから</strong>式に入れます。OPSは、そうして出した通算の出塁率と長打率を足します。</p>
+      <p>チャンスでの成績だけを見たいときは、得点圏（二塁・三塁に走者がいる場面）の安打と打数だけで同じように割ります。<a href="https://somirai.jp/risp-calculator/">得点圏打率計算機</a>で、得点圏の数字だけを入れて計算できます。</p>
+
+      <h2 id="mistakes">よくある計算ミス5つ</h2>
+      <ol>
+        <li><strong>打席数で割ってしまう</strong>：打率・長打率の分母は打数。四球・死球・犠打・犠飛を引いてから割る。</li>
+        <li><strong>犠飛を出塁率の分母から外す</strong>：犠飛は打数には入らないが、出塁率の分母には入る。</li>
+        <li><strong>エラーでの出塁を出塁に数える</strong>：記録上は凡打と同じ打数1。出塁率の分子には入らない。</li>
+        <li><strong>長打率を「長打の数÷打数」で出す</strong>：分子は長打の本数ではなく塁打（単打1・二塁打2・三塁打3・本塁打4の合計）。</li>
+        <li><strong>通算を試合ごとの率の平均で出す</strong>：それぞれの数を合計してから割る。</li>
+      </ol>
+
+      <h2 id="faq">よくある質問（FAQ）</h2>
+      <div class="faq-section">
+      <div class="faq-item"><div class="faq-q">打率の計算式は？</div><div class="faq-a">打率 ＝ 安打数 ÷ 打数 です。打数は、打席数から犠打・犠飛・四球・死球を除いた数です。例えば30打数9安打なら 9 ÷ 30 ＝ .300 です。</div></div>
+      <div class="faq-item"><div class="faq-q">出塁率の計算式は？</div><div class="faq-a">出塁率 ＝（安打 ＋ 四球 ＋ 死球）÷（打数 ＋ 四球 ＋ 死球 ＋ 犠飛）です。犠飛は分母に入るので出塁率を下げ、犠打は計算から除かれるので出塁率に影響しません。</div></div>
+      <div class="faq-item"><div class="faq-q">OPSはどうやって計算しますか？</div><div class="faq-a">OPS ＝ 出塁率 ＋ 長打率 です。出塁率.405・長打率.533なら、およそ.938〜.939になります（丸める前の値で足すか、丸めた値を足すかで最後の桁が変わることがあります）。</div></div>
+      <div class="faq-item"><div class="faq-q">エラーで出塁したら出塁率は上がりますか？</div><div class="faq-a">上がりません。NPBの解説では、失策で出塁した場合は打数が1増えるだけなので出塁率は下がるとされています。打率も凡打と同じく下がります。</div></div>
+      <div class="faq-item"><div class="faq-q">打率は小数点以下何桁まで出しますか？</div><div class="faq-a">NPBの解説では、率が割り切れない場合は小数点以下4位まで求めて四捨五入するとされています。公式ページの例では 168 ÷ 488 ＝ 0.3442 を打率.344と表しています。</div></div>
+      <div class="faq-item"><div class="faq-q">通算打率は試合ごとの打率を平均すればいいですか？</div><div class="faq-a">いいえ。4打数2安打（.500）と1打数0安打（.000）を平均すると.250ですが、正しくは安打と打数を合計して 2 ÷ 5 ＝ .400 です。</div></div>
+      </div>
+
+      <h2 id="source">参考・出典</h2>
+      <ul>
+        <li><a href="https://npb.jp/scoring/calculation.html" target="_blank" rel="noopener">NPB 記録の計算方法（日本野球機構）</a>：打率・出塁率・長打率の式、塁打の数え方、失策出塁の扱い、小数点以下4位まで求めて四捨五入、2016年の計算例</li>
+        <li><a href="https://www.mlb.com/glossary/standard-stats/on-base-plus-slugging" target="_blank" rel="noopener">MLB Glossary: On-base Plus Slugging (OPS)</a>：OPSは出塁率と長打率を足したもの</li>
+      </ul>
+      <p>例題の選手は架空で、表の数値は上記の式に基づく筆者による計算です（計算式を併記しています）。打撃妨害など、この記事で扱っていない特殊な記録の扱いは、公認野球規則や大会の記録員に確認してください。</p>
+
+      <a href="https://somirai.jp/blog/baseball-batting-stats.html" class="related-article">
+        <span class="related-article-icon">&#128200;</span>
+        <div>
+          <div class="related-article-label">関連記事</div>
+          <div class="related-article-title">野球のスコアブック・打撃成績を無料でブラウザ管理する方法（LUMBER）</div>
+        </div>
+      </a>
+      <a href="https://somirai.jp/blog/baseball-lineup-simulator.html" class="related-article">
+        <span class="related-article-icon">&#9918;</span>
+        <div>
+          <div class="related-article-label">関連記事</div>
+          <div class="related-article-title">打順シミュレーターの使い方｜「打席数」と出塁率の考え方</div>
+        </div>
+      </a>
+    </div>
+    <!-- /article-body -->
+
+      <!-- 著者 -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:40px 0 0;display:flex;gap:16px;align-items:flex-start;">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ff6428,#e84410);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:18px;">S</div>
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mut);margin-bottom:4px;">この記事を書いた人</div>
+          <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">Somirai Lab 開発者</div>
+          <p style="font-size:13px;color:var(--text-sec);line-height:1.75;margin:0;">Somirai Lab 運営者。Next.js・React を使った無料Webツールを作成・運営しています。野球・習慣化・家計管理など、日常の小さな課題を解決するツールを中心に作成中。</p>
+        </div>
+      </div>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="https://somirai.jp/">ホーム</a>
+    <a href="https://somirai.jp/about.html">このサイトについて</a>
+    <a href="https://somirai.jp/privacy.html">プライバシーポリシー</a>
+    <a href="https://somirai.jp/contact.html">お問い合わせ</a>
+  </div>
+  <p>&#169; 2026 Somirai Lab</p>
+</footer>
+
+<script src="/shared/tool.js"></script>
+<script src="/shared/blog-ga.js"></script>
+<script src="/shared/blog-good.js"></script>
+<script>Tool.initTheme();</script>
+</body>
+</html>

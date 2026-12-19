@@ -233,6 +233,22 @@ add({ file:'zero-second-thinking-app', tint:'teal', after:'ゼロ秒思考とは
   return board('teal',490,'ゼロ秒思考の1ページ','書くことで考える。60秒で止める',b);
 }});
 
+// 23 打率・出塁率・長打率・OPSの例題
+add({ file:'baseball-batting-average-ops', tint:'leather', after:'例題：1人の成績から4つの率を出す', alt:'例題の成績（39打席・30打数・9安打うち二塁打2・三塁打1・本塁打1、四球5・死球1・犠打2・犠飛1）から、打率9÷30=.300、出塁率15÷37=.405、長打率16÷30=.533、OPS=.939を出す図', cap:'塁打は 単打5×1＋二塁打2×2＋三塁打1×3＋本塁打1×4＝16。犠打2は打率にも出塁率にも入りません', build(){
+  let b='';
+  b+=R(40,112,720,72,{rx:10,fill:'rgba(247,245,238,.10)'});
+  b+=T(60,142,'39打席 ＝ 30打数 ＋ 四球5 ＋ 死球1 ＋ 犠打2 ＋ 犠飛1',{size:19,w:700});
+  b+=T(60,170,'安打9（単打5・二塁打2・三塁打1・本塁打1）　塁打16',{size:16,fill:MU});
+  const cell=(cx,y,name,top,bot,ans)=>T(cx,y,name,{size:20,w:700,fill:YE,anchor:'middle'})+frac(cx,y+40,top,bot,{size:19})+T(cx,y+128,ans,{size:30,w:700,anchor:'middle',fill:YE});
+  b+=cell(140,232,'打率','安打 9','打数 30','.300');
+  b+=cell(400,232,'出塁率','9＋5＋1','30＋5＋1＋1','.405');
+  b+=cell(660,232,'長打率','塁打 16','打数 30','.533');
+  b+=L(60,392,740,392,{c:MU,dash:'2 7',w:2});
+  b+=T(60,432,'OPS ＝ 出塁率 ＋ 長打率 ＝ 0.4054… ＋ 0.5333… ≒ .939',{size:21,w:700});
+  b+=T(60,462,'（丸めた .405 ＋ .533 を足すと .938。どちらで出すかはチームで統一）',{size:15,fill:MU});
+  return board('leather',510,'例題：1人の成績から4つの率を出す','分母に何を入れるかが、それぞれ違う',b);
+}});
+
 if (require.main === module) {
   FIGS.forEach(f => fs.writeFileSync(path.join(__dirname, 'fig-' + f.file + '.svg'), f.build()));
   console.log(FIGS.length + ' figures');
