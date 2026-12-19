@@ -3,671 +3,240 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Somirai Lab について — 個人が運営する、Next.js・React を使った登録不要の無料Webツールを作成・公開しています。野球成績管理・習慣トラッカー・家計簿・メモツールを公開中。">
-  <title>About — Somirai Lab</title>
+  <title>Somirai Lab について | 草野球・少年野球の無料ツールと記事</title>
+  <meta name="description" content="Somirai Lab は、草野球・少年野球のオーダー作り・成績の記録・試合前の準備を軽くする無料ツールと記事を、個人で作って公開しているサイトです。公開中のツール、記事の書き方の決まり、更新履歴、運営者情報をまとめています。">
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <link rel="manifest" href="/manifest.json">
-    <link rel="canonical" href="https://somirai.jp/about.html">
+  <link rel="canonical" href="https://somirai.jp/about.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://somirai.jp/about.html">
-  <meta property="og:title" content="About — Somirai Lab">
-  <meta property="og:description" content="野球成績管理・習慣トラッカー・家計簿・メモなど、登録不要の無料Webツール集を運営しています。">
+  <meta property="og:title" content="Somirai Lab について">
+  <meta property="og:description" content="草野球・少年野球のオーダー作り・成績の記録・試合前の準備を軽くする無料ツールと記事。公開中のツール、記事の書き方の決まり、更新履歴、運営者情報。">
+  <meta property="og:image" content="https://somirai.jp/icons/ogp.png">
   <meta property="og:locale" content="ja_JP">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"AboutPage","name":"Somirai Lab について","url":"https://somirai.jp/about.html","dateModified":"2026-12-19","about":{"@type":"Organization","name":"Somirai Lab","url":"https://somirai.jp/"}}
+  </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-902VNDKEE9"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-902VNDKEE9');</script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=DotGothic16&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/article.css">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { line-height: 1.85; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: 3px; }
 
-    :root {
-      --bg:       #0a0a0b;
-      --surface:  #111114;
-      --surface2: #18181c;
-      --border:   #222228;
-      --border2:  #2e2e38;
-      --text:     #f2f2f4;
-      --textSec:  #9898a8;
-      --textMut:  #505060;
-      --accent:   #ff6428;
-      --accentDim: rgba(255,100,40,.12);
-      --radius:   16px;
-      --mono:     'JetBrains Mono', monospace;
-    }
+    /* ヘッダー(固定ページ共通の nav を article.css が罫線にする) */
+    body > nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px; min-height: 60px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; }
+    .nav-logo-mark { width: 30px; height: 30px; }
+    .nav-right { display: flex; align-items: center; gap: 4px; }
+    .nav-right a { color: var(--text-sec); text-decoration: none; font-size: 14px; padding: 8px 10px; }
+    .nav-right a[aria-current="page"] { color: var(--text); font-weight: 700; }
 
-    html { scroll-behavior: smooth; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 24px 96px; }
+    .page-h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.3; margin-bottom: 22px; }
+    .lead { font-size: 17px; color: var(--text); max-width: 40em; }
+    .lead + .lead { margin-top: 12px; font-size: 15px; color: var(--text-sec); }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Noto Sans JP', system-ui, sans-serif;
-      line-height: 1.7;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+    /* スコアボード: このページで1つだけの目立つ要素 */
+    .board { margin: 36px 0 8px; background: #1E3B2A; color: #F7F5EE; border-radius: 14px; padding: 18px 18px 14px; outline: 2px solid rgba(247,245,238,.35); outline-offset: -8px; }
+    .board-title { font-family: var(--round); font-weight: 700; font-size: 15px; padding: 2px 6px 10px; }
+    .board-scroll { overflow-x: auto; }
+    .board table { border-collapse: collapse; width: 100%; min-width: 300px; font-variant-numeric: tabular-nums; }
+    .board th, .board td { text-align: center; padding: 6px 4px; border-left: 1px solid rgba(247,245,238,.18); }
+    .board th:first-child, .board td:first-child { text-align: left; border-left: 0; padding-left: 6px; white-space: nowrap; }
+    .board thead th { font-size: 12px; font-weight: 700; color: rgba(247,245,238,.75); }
+    .board tbody td { font-family: 'DotGothic16', 'BIZ UDPGothic', monospace; font-size: 26px; line-height: 1.2; color: #F3D36B; }
+    .board tbody td:first-child { font-family: 'BIZ UDPGothic', sans-serif; font-size: 14px; color: #F7F5EE; font-weight: 700; }
+    .board td.zero { color: rgba(243,211,107,.38); }
+    .board .total { border-left: 2px solid rgba(247,245,238,.6); color: #FFFFFF; }
+    .board-note { font-size: 13px; color: var(--text-sec); margin-top: 8px; }
 
-    h1, h2, h3 { font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif; }
+    h2 { font-family: var(--round); font-weight: 900; font-size: 22px; line-height: 1.4; margin: 64px 0 16px; padding-left: 12px; border-left: 6px solid var(--tint); }
+    h3 { font-size: 16px; font-weight: 700; margin: 28px 0 8px; }
+    p { margin-bottom: 14px; color: var(--text-sec); }
+    p strong, li strong { color: var(--text); }
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: radial-gradient(circle, #2e2e3c 1px, transparent 1px);
-      background-size: 28px 28px;
-      opacity: 0.5;
-      pointer-events: none;
-      z-index: 0;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 30%, black 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 30%, black 30%, transparent 100%);
-    }
+    .tools { display: grid; gap: 0; border-top: 2px solid var(--text); }
+    .tools div { display: grid; grid-template-columns: 11.5em 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .tools dt { font-weight: 700; }
+    .tools dt a { color: var(--text); text-decoration-color: var(--tint); text-decoration-thickness: 2px; }
+    .tools dd { color: var(--text-sec); font-size: 15px; }
 
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
-      opacity: 0.032;
-      pointer-events: none;
-      z-index: 0;
-    }
+    .rules { list-style: none; counter-reset: r; border-top: 2px solid var(--text); }
+    .rules li { counter-increment: r; display: grid; grid-template-columns: 2.2em 1fr; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text-sec); }
+    .rules li::before { content: counter(r); font-family: var(--round); font-weight: 900; color: var(--accent); font-size: 18px; line-height: 1.5; }
 
-    /* ── Nav ── */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(10,10,11,.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 32px;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-    .nav-logo-mark { width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0; overflow: hidden; }
-    .nav-logo-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px; font-weight: 700; letter-spacing: -.02em; color: var(--text);
-    }
-    .nav-right { display: flex; gap: 2px; align-items: center; }
-    .nav-right a {
-      color: var(--textSec); text-decoration: none; font-size: 13px; font-weight: 500;
-      padding: 6px 12px; border-radius: 8px; transition: color .15s, background .15s;
-    }
-    .nav-right a:hover, .nav-right a.active { color: var(--text); background: var(--surface2); }
+    .log { list-style: none; position: relative; margin-left: 6px; padding-left: 26px; }
+    .log::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; border-left: 3px dashed var(--tint); }
+    .log li { position: relative; padding: 0 0 18px; color: var(--text-sec); font-size: 15px; }
+    .log li::before { content: ''; position: absolute; left: -33px; top: 7px; width: 14px; height: 14px; background: var(--bg); border: 3px solid var(--tint); transform: rotate(45deg); }
+    .log time { display: block; font-weight: 700; color: var(--text); font-size: 14px; }
+    .log-more { margin-top: 4px; }
+    .log-more summary { cursor: pointer; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
 
-    /* page header glow */
-    .page-header {
-      position: relative;
-      z-index: 1;
-      padding: 100px 32px 72px;
-      max-width: 1080px;
-      margin: 0 auto;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-    }
-    .page-header::before {
-      content: '';
-      position: absolute;
-      top: -100px;
-      right: -60px;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(255,100,40,.09) 0%, rgba(255,140,60,.03) 45%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .page-header::after {
-      content: '';
-      position: absolute;
-      bottom: -60px;
-      left: -80px;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(80,80,180,.07) 0%, transparent 65%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .page-header > * { position: relative; z-index: 1; }
-    .page-eyebrow {
-      font-family: var(--mono);
-      font-size: 11px; font-weight: 600; letter-spacing: .12em;
-      color: var(--accent); text-transform: uppercase;
-      display: flex; align-items: center; gap: 10px;
-      margin-bottom: 28px;
-    }
-    .page-eyebrow::before {
-      content: '';
-      display: inline-block;
-      width: 20px; height: 1px; background: var(--accent);
-    }
-    .page-h1 {
-      font-size: clamp(40px, 6vw, 72px);
-      font-weight: 700; letter-spacing: -.04em; line-height: 1.05;
-      color: var(--text); margin-bottom: 20px;
-    }
-    .page-h1 em { color: var(--accent); font-style: normal; }
-    .page-sub {
-      font-size: 15px; color: var(--textSec); line-height: 1.8;
-      max-width: 560px;
-    }
+    .info { border-top: 2px solid var(--text); }
+    .info div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .info dt { font-weight: 700; }
+    .info dd { color: var(--text-sec); font-size: 15px; }
 
-    /* ── Content ── */
-    .content-wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 80px 32px 100px;
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 80px;
-      align-items: start;
-    }
+    footer { padding: 32px 24px 48px; text-align: center; font-size: 14px; color: var(--text-sec); }
+    footer a { color: var(--text-sec); margin: 0 10px; display: inline-block; }
 
-    /* ── Sidebar TOC ── */
-    .toc {
-      position: sticky;
-      top: 80px;
-    }
-    .toc-label {
-      font-family: var(--mono);
-      font-size: 10px; font-weight: 600; letter-spacing: .12em;
-      color: var(--textMut); text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-    .toc-list a {
-      font-size: 13px; color: var(--textSec); text-decoration: none;
-      padding: 6px 10px; border-radius: 6px; display: block;
-      transition: color .15s, background .15s;
-      border-left: 2px solid transparent;
-    }
-    .toc-list a:hover { color: var(--text); background: var(--surface); border-left-color: var(--border2); }
-    .toc-list a.active { color: var(--accent); border-left-color: var(--accent); }
-
-    /* ── Article ── */
-    .article { display: flex; flex-direction: column; gap: 72px; }
-
-    .section-block { scroll-margin-top: 80px; }
-
-    .section-num {
-      font-family: var(--mono);
-      font-size: 10px; font-weight: 600; letter-spacing: .1em;
-      color: var(--accent); text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .section-h2 {
-      font-size: 24px; font-weight: 700; letter-spacing: -.02em;
-      color: var(--text); margin-bottom: 20px; line-height: 1.3;
-    }
-    .section-h2::after {
-      content: '';
-      display: block;
-      width: 32px; height: 2px;
-      background: var(--accent);
-      margin-top: 12px;
-    }
-
-    .prose p {
-      font-size: 14px; color: var(--textSec); line-height: 1.95;
-      margin-bottom: 16px;
-    }
-    .prose p:last-child { margin-bottom: 0; }
-
-    /* ── Tool list ── */
-    .tool-list { display: flex; flex-direction: column; gap: 1px; margin-top: 4px; }
-    .tool-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px 24px;
-      display: grid;
-      grid-template-columns: 28px 1fr;
-      gap: 16px;
-      align-items: start;
-      margin-bottom: 12px;
-      transition: border-color .15s;
-    }
-    .tool-item:hover { border-color: var(--border2); }
-    .tool-item-num {
-      font-family: var(--mono);
-      font-size: 11px; color: var(--textMut); padding-top: 2px;
-    }
-    .tool-item-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 16px; font-weight: 700; letter-spacing: -.01em;
-      color: var(--text); margin-bottom: 6px;
-    }
-    .tool-item p { font-size: 13px; color: var(--textSec); line-height: 1.8; }
-
-    /* ── Philosophy chips ── */
-    .phil-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 4px;
-    }
-    .phil-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .phil-card-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 14px; font-weight: 700; color: var(--text);
-      margin-bottom: 6px; display: flex; align-items: center; gap: 8px;
-    }
-    .phil-card-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0;
-    }
-    .phil-card p { font-size: 12.5px; color: var(--textSec); line-height: 1.75; }
-
-    /* ── Info card ── */
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .info-card-header {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border);
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px; font-weight: 600; color: var(--textSec);
-      letter-spacing: .04em; text-transform: uppercase;
-      font-family: var(--mono);
-    }
-    .info-card dl { padding: 8px 0; }
-    .info-row {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 12px;
-      padding: 14px 24px;
-      border-bottom: 1px solid var(--border);
-    }
-    .info-row:last-child { border-bottom: none; }
-    .info-dt {
-      font-family: var(--mono);
-      font-size: 11px; font-weight: 600; letter-spacing: .06em;
-      color: var(--textMut); text-transform: uppercase; padding-top: 1px;
-    }
-    .info-dd { font-size: 13px; color: var(--textSec); line-height: 1.7; }
-    .info-dd a { color: var(--accent); text-decoration: none; }
-    .info-dd a:hover { text-decoration: underline; }
-
-    /* ── Footer ── */
-    footer {
-      position: relative; z-index: 1;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 40px 32px;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 16px;
-    }
-    .footer-brand {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: -.01em;
-    }
-    .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--textMut); margin-top: 4px; }
-    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-    .footer-links a { font-size: 12px; color: var(--textSec); text-decoration: none; transition: color .15s; }
-    .footer-links a:hover { color: var(--text); }
-
-    /* ── Responsive ── */
-    @media (max-width: 900px) {
-      .content-wrap { grid-template-columns: 1fr; gap: 48px; padding: 56px 20px 80px; }
-      .toc { position: static; display: none; }
-      .page-header { padding: 72px 20px 56px; }
-    }
     @media (max-width: 600px) {
-      nav { padding: 0 20px; }
-      .nav-right a:not(:last-child) { display: none; }
-      .phil-grid { grid-template-columns: 1fr; }
-      footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
+      body > nav { padding: 0 14px; }
+      .nav-right a.hide-sm { display: none; }
+      main { padding: 28px 18px 80px; }
+      .lead { font-size: 16px; }
+      .tools div, .info div { grid-template-columns: 1fr; gap: 2px; }
+      h2 { margin-top: 52px; }
+      .board { padding: 14px 10px 10px; }
+      .board th, .board td { padding: 5px 1px; }
+      .board thead th { font-size: 10.5px; }
+      .board tbody td { font-size: 19px; }
+      .board tbody td:first-child { font-size: 12px; }
     }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/shared/article.css">
 </head>
 <body>
 
-  <!-- Nav -->
-  <nav>
-    <a href="/" class="nav-logo">
-      <svg class="nav-logo-mark" viewBox="0 0 120 120" width="28" height="28" aria-hidden="true"><defs><linearGradient id="sml-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#111114"/><stop offset="100%" stop-color="#0a0a0b"/></linearGradient><linearGradient id="sml-ball" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6428"/><stop offset="100%" stop-color="#e84410"/></linearGradient></defs><rect width="120" height="120" rx="24" fill="url(#sml-bg)"/><rect x="16" y="16" width="88" height="88" rx="14" fill="none" stroke="#ff6428" stroke-width="1.5" opacity=".15"/><circle cx="60" cy="52" r="18" fill="url(#sml-ball)"/><circle cx="56" cy="47" r="6" fill="#fff" opacity=".2"/><path d="M60 28 L63 46 L60 52 L57 46Z" fill="#ffb088" opacity=".7"/><path d="M36 52 L52 54 L60 52 L52 50Z" fill="#ffb088" opacity=".55"/><path d="M84 52 L68 54 L60 52 L68 50Z" fill="#ffb088" opacity=".55"/><circle cx="88" cy="30" r="3" fill="#ff6428" opacity=".5"/><circle cx="32" cy="72" r="2.5" fill="#ff6428" opacity=".35"/></svg>
-      <span class="nav-logo-name">Somirai Lab</span>
-    </a>
-    <div class="nav-right">
-      <a href="/#tools">ツール</a>
-      <a href="/about.html" class="active">About</a>
-      <a href="/privacy.html">プライバシー</a>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="明るい面と暗い面を切り替える">暗い面</button>
-    </div>
-  </nav>
-
-  <!-- Page header -->
-  <div class="page-header">
-    <div class="page-eyebrow">About Somirai Lab</div>
-    <h1 class="page-h1">Somirai Lab の<br><em>Webツール集。</em></h1>
-    <p class="page-sub">「自分が使いたいものを作る」という想いからはじまった、登録不要・ブラウザだけで完結する無料ツールのコレクションです。</p>
+<nav aria-label="サイトメニュー">
+  <a href="/" class="nav-logo" aria-label="Somirai Lab トップへ">
+    <svg class="nav-logo-mark" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="sml-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#111114"/><stop offset="100%" stop-color="#0a0a0b"/></linearGradient><linearGradient id="sml-ball" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6428"/><stop offset="100%" stop-color="#e84410"/></linearGradient></defs><rect width="120" height="120" rx="24" fill="url(#sml-bg)"/><rect x="16" y="16" width="88" height="88" rx="14" fill="none" stroke="#ff6428" stroke-width="1.5" opacity=".15"/><circle cx="60" cy="52" r="18" fill="url(#sml-ball)"/><circle cx="56" cy="47" r="6" fill="#fff" opacity=".2"/><path d="M60 28 L63 46 L60 52 L57 46Z" fill="#ffb088" opacity=".7"/><path d="M36 52 L52 54 L60 52 L52 50Z" fill="#ffb088" opacity=".55"/><path d="M84 52 L68 54 L60 52 L68 50Z" fill="#ffb088" opacity=".55"/><circle cx="88" cy="30" r="3" fill="#ff6428" opacity=".5"/><circle cx="32" cy="72" r="2.5" fill="#ff6428" opacity=".35"/></svg>
+    <span>Somirai Lab</span>
+  </a>
+  <div class="nav-right">
+    <a href="/#tools" class="hide-sm">ツール</a>
+    <a href="/blog/" class="hide-sm">ブログ</a>
+    <a href="/about.html" aria-current="page">About</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="明るい面と暗い面を切り替える">暗い面</button>
   </div>
+</nav>
 
-  <!-- Content -->
-  <div class="content-wrap">
+<main>
+  <h1 class="page-h1">Somirai Lab <span style="white-space:nowrap">について</span></h1>
+  <p class="lead">草野球・少年野球のチームで、<strong>試合前のオーダー作り</strong>と<strong>成績の記録</strong>を少しでも軽くするための、無料のツールと記事を公開しているサイトです。個人で作って運営しています。</p>
+  <p class="lead">ツールは登録なしで開いてすぐ使えます。入力した選手名や記録は、お使いの端末のブラウザに保存され、運営者のサーバーには送られません。</p>
 
-    <!-- TOC -->
-    <aside class="toc">
-      <div class="toc-label">On this page</div>
-      <ul class="toc-list">
-        <li><a href="#background" class="active">背景・目的</a></li>
-        <li><a href="#developer">開発者について</a></li>
-        <li><a href="#tools">各ツールへの想い</a></li>
-        <li><a href="#philosophy">こだわり</a></li>
-        <li><a href="#roadmap">今後の展望</a></li>
-        <li><a href="#updates">更新履歴</a></li>
-        <li><a href="#info">運営者情報</a></li>
-      </ul>
-    </aside>
-
-    <!-- Article -->
-    <div class="article">
-
-      <div class="section-block" id="background">
-        <div class="section-num">01 — Background</div>
-        <h2 class="section-h2">サイトの目的と、作りはじめた背景</h2>
-        <div class="prose">
-          <p>Somirai Lab は、「自分自身が使いたいと思ったツール」を少しずつ積み上げてきたWebサービスです。きっかけは単純で、「野球の打撃成績をシンプルに管理したい」「習慣を楽しく続けたい」「支出の記録をもっとカジュアルにしたい」という日常の小さな不満でした。</p>
-          <p>市販のアプリは高機能すぎたり、アカウント登録が必要だったり、スマホ専用だったりと、ちょっと使いにくいことが多い。だったら、登録不要・ブラウザだけで完結する、シンプルで使いやすい無料Webツールを自分で作ってしまおう——そんな発想からこのサイトは生まれました。</p>
-          <p>「自分が本当に欲しい機能だけを入れる」というこだわりで、UIのシンプルさと使いやすさを最優先にしています。画面を開いた瞬間から直感的に操作でき、余計なステップを踏まずにすぐ記録・確認できることを意識して設計しています。</p>
-        </div>
-      </div>
-
-      <div class="section-block" id="developer">
-        <div class="section-num">01b — Developer</div>
-        <h2 class="section-h2">運営者について</h2>
-        <div class="prose">
-          <p>Somirai Lab は、個人が運営するサイトです。野球の成績管理やスタメン作成、習慣化、家計管理、メモ・思考整理など、日常の小さな不便を解決するツールを、登録不要・無料で公開しています。</p>
-          <p>ツールは、Next.js・React・TypeScript で作ったものと、HTML・JavaScript だけで作ったものがあります。どれもサーバー側にデータベースを持たない構成で、入力した記録はお使いの端末のブラウザ（localStorage）に保存します。プライバシーへの配慮と、「登録不要でいますぐ使える」ことを優先しているためです。TEMPER・KURA・MARGINALIA・LUMBER などは、ホーム画面に追加してアプリのように開けます（PWA）。</p>
-          <p>ブログ記事は、ルールや数字などの事実を、公式の資料や出典で確認できる範囲で書くことを方針としています。確認できなかった内容は、書かないか、「大会による」などと明記します。</p>
-        </div>
-      </div>
-
-      <div class="section-block" id="tools">
-        <div class="section-num">02 — Tools</div>
-        <h2 class="section-h2">各ツールへの想い</h2>
-        <p style="margin-bottom:16px;color:var(--textSec)">いま公開しているツールです。どれも登録不要・無料で使えます。</p>
-        <h3 style="font-size:1rem;margin:24px 0 8px">野球の記録と作戦</h3>
-        <div class="tool-list">
-          <div class="tool-item">
-            <div class="tool-item-num">01</div>
-            <div>
-              <div class="tool-item-name"><a href="/order-maker/" style="color:inherit">TACTICIAN(スタメンメーカー)</a></div>
-              <p>選手と守れる位置を登録して、打順・守備・投手の登板順を決め、守備配置図つきのスタメン表を印刷・共有できます。名簿の貼り付けでまとめて登録でき、打順入りのURLで「届いたオーダー」として送れます。試合前のオーダー作りを、手書きやExcelより短い時間で終えられるように作りました。</p>
-            </div>
-          </div>
-          <div class="tool-item">
-            <div class="tool-item-num">02</div>
-            <div>
-              <div class="tool-item-name"><a href="/batting-stats/" style="color:inherit">LUMBER(打撃成績トラッカー)</a></div>
-              <p>打席の結果を選ぶだけで、打率・出塁率・長打率・OPSを自動で計算し、打球方向も図で見られます。紙のスコアブックより手軽に、専用アプリよりシンプルに使えることを目指しています。</p>
-            </div>
-          </div>
-          <div class="tool-item">
-            <div class="tool-item-num">03</div>
-            <div>
-              <div class="tool-item-name"><a href="/pitch-counter/" style="color:inherit">投球数カウンター</a></div>
-              <p>1球ごとにコースと球種を記録し、球数・対戦打者・スコアまで管理します。自チームの攻撃を記録すると、自分の打席だけをLUMBERに追加できます。</p>
-            </div>
-          </div>
-          <div class="tool-item">
-            <div class="tool-item-num">04</div>
-            <div>
-              <div class="tool-item-name"><a href="/era-calculator/" style="color:inherit">野球計算機シリーズ</a></div>
-              <p>防御率・WHIP・得点圏打率・マジックナンバーを計算します。防御率とWHIPは、複数試合の通算も出せます。</p>
-            </div>
-          </div>
-          <div class="tool-item">
-            <div class="tool-item-num">05</div>
-            <div>
-              <div class="tool-item-name"><a href="/sunset/" style="color:inherit">日没タイムリミット</a></div>
-              <p>試合日・場所・開始時刻を入れると、日の入りまでに何イニングできるかを計算します。冬の練習や練習試合の時間決めに使えます。</p>
-            </div>
-          </div>
-          <div class="tool-item">
-            <div class="tool-item-num">06</div>
-            <div>
-              <div class="tool-item-name"><a href="/weather/" style="color:inherit">FORECAST</a></div>
-              <p>試合日の降水確率と気温を、都道府県や市区町村名で3日先まで確認できます。</p>
-            </div>
-          </div>
-          <div class="tool-item">
-            <div class="tool-item-num">07</div>
-            <div>
-              <div class="tool-item-name"><a href="/draft/" style="color:inherit">ドラフト会議</a></div>
-              <p>チーム分け・当番決め・打順のくじを、ドラフト形式の発表で行います。スタメンメーカーの名簿を読み込めば、守備位置が偏らないようにチームを分けます。</p>
-            </div>
-          </div>
-          <div class="tool-item">
-            <div class="tool-item-num">08</div>
-            <div>
-              <div class="tool-item-name"><a href="/training-timer/" style="color:inherit">9回制トレタイマー</a>・<a href="/split/" style="color:inherit">試合費用の割り勘</a></div>
-              <p>1セットを1イニングに見立てて表と裏で種目を切り替える、道具なしのトレーニングタイマーと、グラウンド代・審判代などの試合費用を一般・学生・助っ人の区分ごとに割り勘する計算機です。</p>
-            </div>
-          </div>
-        </div>
-        <h3 style="font-size:1rem;margin:24px 0 8px">野球の遊び</h3>
-        <div class="tool-list">
-          <div class="tool-item">
-            <div class="tool-item-num">09</div>
-            <div>
-              <div class="tool-item-name"><a href="/skipper/" style="color:inherit">SKIPPER(監督采配シミュレーター)</a></div>
-              <p>7回裏1点ビハインドから、送りバント・スクイズ・盗塁・継投などを選んで試合を動かします。同じ条件の試合をURLで送って、友だちと結果を比べられます。</p>
-            </div>
-          </div>
-          <div class="tool-item">
-            <div class="tool-item-num">10</div>
-            <div>
-              <div class="tool-item-name"><a href="/signs/" style="color:inherit">SIGNS(サイン解読)</a></div>
-              <p>三塁コーチのブロックサインを見て、キーの直後の本物のサインを読み取る10球のゲームです。</p>
-            </div>
-          </div>
-          <div class="tool-item">
-            <div class="tool-item-num">11</div>
-            <div>
-              <div class="tool-item-name"><a href="/swing/" style="color:inherit">SWING!</a></div>
-              <p>球種を見極めてタイミングよく打ち返す打撃ゲームです。LUMBERの記録が、ジャストミートの判定にわずかに反映されます。</p>
-            </div>
-          </div>
-        </div>
-        <h3 style="font-size:1rem;margin:24px 0 8px">毎日の記録</h3>
-        <div class="tool-list">
-          <div class="tool-item">
-            <div class="tool-item-num">12</div>
-            <div>
-              <div class="tool-item-name"><a href="/habit/" style="color:inherit">TEMPER(習慣トラッカー)</a></div>
-              <p>毎日の習慣を記録し、連続日数やバッジで続けることを後押しします。最初の1つは、小さく始められる例から選べます。</p>
-            </div>
-          </div>
-          <div class="tool-item">
-            <div class="tool-item-num">13</div>
-            <div>
-              <div class="tool-item-name"><a href="/savings/" style="color:inherit">KURA(家計簿)</a></div>
-              <p>支出を数秒で記録し、今月の合計や残りの予算を見える化します。</p>
-            </div>
-          </div>
-          <div class="tool-item">
-            <div class="tool-item-num">14</div>
-            <div>
-              <div class="tool-item-name"><a href="/write/" style="color:inherit">MARGINALIA(メモ)</a></div>
-              <p>書くたびに記録が積み上がるタイムライン型のメモです。</p>
-            </div>
-          </div>
-          <div class="tool-item">
-            <div class="tool-item-num">15</div>
-            <div>
-              <div class="tool-item-name"><a href="/price-sim/" style="color:inherit">VALE</a></div>
-              <p>物価が上がったとき、貯金の価値が実質どれだけ変わるかを試算します。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-block" id="philosophy">
-        <div class="section-num">03 — Philosophy</div>
-        <h2 class="section-h2">こだわっていること</h2>
-        <div class="prose">
-          <p>Somirai Lab のすべてのツールは、いくつかの共通したこだわりを持っています。まず最も大切にしているのは「登録不要・すぐ使える」という点です。URLを開いた瞬間から使いはじめられます。</p>
-        </div>
-        <div class="phil-grid">
-          <div class="phil-card">
-            <div class="phil-card-title"><span class="phil-card-dot"></span>登録不要・即使える</div>
-            <p>メールアドレスの入力もパスワードの設定も不要。「ちょっと試してみよう」が気軽にできます。</p>
-          </div>
-          <div class="phil-card">
-            <div class="phil-card-title"><span class="phil-card-dot"></span>プライバシー重視</div>
-            <p>選手名や記録など、入力したデータはお使いの端末のブラウザ（localStorage）に保存し、運営者のサーバーには送りません。天気や日没を調べる機能では、調べたい地名や位置を、天気・地図データの提供元（気象庁・Open-Meteo・OpenStreetMap）に送ります。利用状況の計測（Googleアナリティクス）については<a href="/privacy.html" style="color:var(--accent)">プライバシーポリシー</a>に書いています。</p>
-          </div>
-          <div class="phil-card">
-            <div class="phil-card-title"><span class="phil-card-dot"></span>PWA対応</div>
-            <p>TEMPER・KURA・MARGINALIA・LUMBER などはホーム画面に追加でき、アプリのように開けます。</p>
-          </div>
-          <div class="phil-card">
-            <div class="phil-card-title"><span class="phil-card-dot"></span>完全無料</div>
-            <p>すべてのツールが無料で使えます。課金プランはありません。</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-block" id="roadmap">
-        <div class="section-num">04 — Roadmap</div>
-        <h2 class="section-h2">今後の展望</h2>
-        <div class="prose">
-          <p>現在は野球まわりのツールを中心に、使われ方のデータ（どの画面で迷っているか、どこで操作をやめているか）を見ながら、つまずきやすいところを一つずつ直しています。2026年11月には、各ツールの最初の画面から使い方のポップアップをなくし、最初の1件をすぐ入力できる形にしました。</p>
-          <p>これからも、試合前の準備や成績の記録の場面で「あると助かる」小さな記録・計算のツールを増やし、ツールどうしで記録を受け渡せる形（投球数カウンターからLUMBERへの書き出しなど）を広げていく予定です。</p>
-          <p>「こんな機能があったらいいな」「こんなツールが欲しい」というご意見・ご要望があれば、ぜひ<a href="/contact.html" style="color:var(--accent)">お気軽にご連絡ください</a>。</p>
-        </div>
-      </div>
-
-      <div class="section-block" id="updates">
-        <div class="section-num">05 — Updates</div>
-        <h2 class="section-h2">公開ツールと更新履歴</h2>
-        <div class="prose">
-          <p>公開しているツールは、上の「各ツールへの想い」にまとめています。複数のツールの記録をまとめて見られる<a href="/player/" style="color:var(--accent)">MY PLAYER</a>もあります。</p>
-          <p>主な更新の記録です（新しい順）。</p>
-          <ul style="margin:0 0 16px 1.2em;color:var(--textSec);">
-            <li><strong>2026年11月28日</strong> — 冬の野球練習の終わり時刻を、国立天文台の日の入り時刻で解説する記事を公開。</li>
-            <li><strong>2026年11月21日</strong> — TACTICIAN・LUMBER・SWING・TEMPER・KURA・MARGINALIAの最初の画面を、ポップアップなしですぐ入力できる形に改善。TACTICIANに名簿の貼り付けによるまとめて登録と、打順入りの共有URLを追加。SKIPPER・SIGNSに、同じ条件で友だちと勝負できる共有を追加。スクイズ・ダブルスチールの記録のつけ方の記事を公開。</li>
-            <li><strong>2026年11月15日</strong> — SKIPPERの走者の進み方を打球方向に合わせてリアルにし、ツーランスクイズや1・3塁の盗塁の選び方を追加。</li>
-            <li><strong>2026年11月14日</strong> — SKIPPER（監督采配シミュレーター）とSIGNS（サイン解読）を公開。TACTICIANの実画面つき使い方、防御率・WHIPの計算方法の記事を公開。</li>
-            <li><strong>2026年11月3日</strong> — TACTICIANに同じ選手が2つの打順に入ったときの警告を追加。投球数の数え方の記事を公開し、既存の記事の事実を出典で確認して修正。</li>
-            <li><strong>2026年11月1日</strong> — サイト全体を野球の色（芝・ライン・ボール）のデザインに刷新。</li>
-            <li><strong>2026年10月31日</strong> — 投球数カウンター・ドラフト会議・試合費用の割り勘・9回制トレタイマー・日没タイムリミットを公開。</li>
-            <li><strong>2026年10月10日</strong> — マジックナンバー計算機を公開。スタメンメーカーの表と画像書き出しを、スコアブック風のデザインに刷新。</li>
-            <li><strong>2026年10月4日</strong> — TEMPERに連続記録が途切れそうなときの警告を、KURAに前月比の表示を追加。</li>
-            <li><strong>2026年9月26日</strong> — FORECASTの市区町村検索が反映されない不具合を修正。</li>
-            <li><strong>2026年9月4日</strong> — ソフトボールの打順の決め方の記事を公開。</li>
-            <li><strong>2026年8月23日</strong> — LUMBERの履歴タブが表示されない不具合を修正。</li>
-            <li><strong>2026年8月15日</strong> — 防御率・WHIP・得点圏打率の計算機を公開。スタメンメーカーに画像書き出し・共有機能を追加。</li>
-            <li><strong>2026年8月8日</strong> — スタメンメーカーに甲子園モード（ベンチ入りメンバー表）を追加。新チームの打順の決め方の記事を公開。</li>
-            <li><strong>2026年8月2日</strong> — MY PLAYER（複数ツールを横断する育成ページ）とSWING!のキャリアモードを公開。</li>
-          </ul>
-          <p>不具合の報告や要望は、<a href="/contact.html" style="color:var(--accent)">お問い合わせ</a>から受け付けています。いただいた内容は、このページの更新履歴に反映するようにしています。</p>
-        </div>
-      </div>
-
-      <div class="section-block" id="info">
-        <div class="section-num">06 — Info</div>
-        <h2 class="section-h2">運営者情報</h2>
-        <div class="info-card">
-          <div class="info-card-header">Somirai Lab</div>
-          <dl>
-            <div class="info-row">
-              <dt class="info-dt">運営者</dt>
-              <dd class="info-dd">Somirai（ソミライ）／ ソフトウェアエンジニア</dd>
-            </div>
-            <div class="info-row">
-              <dt class="info-dt">サービス名</dt>
-              <dd class="info-dd">Somirai Lab（ソミライラボ）</dd>
-            </div>
-            <div class="info-row">
-              <dt class="info-dt">URL</dt>
-              <dd class="info-dd"><a href="https://somirai.jp/" target="_blank" rel="noopener">https://somirai.jp/</a></dd>
-            </div>
-            <div class="info-row">
-              <dt class="info-dt">運営形態</dt>
-              <dd class="info-dd">個人運営</dd>
-            </div>
-            <div class="info-row">
-              <dt class="info-dt">開設</dt>
-              <dd class="info-dd">2026年2月</dd>
-            </div>
-            <div class="info-row">
-              <dt class="info-dt">技術スタック</dt>
-              <dd class="info-dd">Next.js・React・TypeScript・Tailwind CSS。バックエンドなし、localStorage のみの構成。全ツール PWA 対応。</dd>
-            </div>
-            <div class="info-row">
-              <dt class="info-dt">開発背景</dt>
-              <dd class="info-dd">個人が、野球の成績管理・習慣化・家計管理・メモのツールを開発・運営。</dd>
-            </div>
-            <div class="info-row">
-              <dt class="info-dt">広告について</dt>
-              <dd class="info-dd">本サイトは Google AdSense による広告を掲載しています。</dd>
-            </div>
-            <div class="info-row">
-              <dt class="info-dt">お問い合わせ</dt>
-              <dd class="info-dd"><a href="/contact.html">お問い合わせページ</a>よりご連絡ください。バグ報告・機能リクエスト・ご意見など、どなたでもお気軽にどうぞ。</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-
+  <section class="board" aria-labelledby="board-title">
+    <div class="board-title" id="board-title">2026年の記事の公開数（月ごと）</div>
+    <div class="board-scroll">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">5月</th><th scope="col">6月</th><th scope="col">7月</th><th scope="col">8月</th><th scope="col">9月</th><th scope="col">10月</th><th scope="col">11月</th><th scope="col">12月</th><th scope="col" class="total">計</th></tr></thead>
+        <tbody><tr><td>記事</td><td>9</td><td class="zero">0</td><td>1</td><td>2</td><td>1</td><td class="zero">0</td><td>8</td><td>3</td><td class="total">24</td></tr></tbody>
+      </table>
     </div>
-  </div>
+  </section>
+  <p class="board-note">各記事の公開日から数えています（12月は19日まで）。いちばん新しい記事は「<a href="/blog/baseball-batting-average-ops.html">打率・出塁率・長打率・OPSの計算方法</a>」です。記事の一覧は<a href="/blog/">ブログ</a>にあります。</p>
 
-  <!-- Footer -->
-  <footer>
-    <div>
-      <div class="footer-brand">Somirai Lab</div>
-      <div class="footer-copy">© 2026 Somirai Lab. All rights reserved.</div>
-    </div>
-    <div class="footer-links">
-      <a href="/">ツール一覧</a>
-      <a href="/about.html">About</a>
-      <a href="/contact.html">お問い合わせ</a>
-      <a href="/privacy.html">プライバシーポリシー</a>
-    </div>
-  </footer>
+  <h2 id="tools">公開しているツール</h2>
+  <p>どれも無料・登録不要です。草野球の試合の流れ（集まる前 → 試合前 → 試合中 → 試合のあと）で使う場面ごとに並べています。</p>
 
-  <script>
-    // TOC active state on scroll
-    const sections = document.querySelectorAll('.section-block');
-    const links = document.querySelectorAll('.toc-list a');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          links.forEach(l => l.classList.remove('active'));
-          const link = document.querySelector(`.toc-list a[href="#${e.target.id}"]`);
-          if (link) link.classList.add('active');
-        }
-      });
-    }, { rootMargin: '-20% 0px -70% 0px' });
-    sections.forEach(s => observer.observe(s));
-  </script>
+  <h3>試合の前に</h3>
+  <dl class="tools">
+    <div><dt><a href="/order-maker/">スタメンメーカー（TACTICIAN）</a></dt><dd>打順・守備・投手の登板順を決め、守備配置図つきのスタメン表を印刷・共有します。名簿の貼り付けでまとめて登録でき、打順入りのURLでオーダーを送れます。手書き用の<a href="/order-maker/template.html">白紙テンプレート（A4・PDF）</a>もあります。</dd></div>
+    <div><dt><a href="/lineup-sim/">打線シミュレーター</a></dt><dd>9人の打順と打率・出塁率・本塁打から試合を回し、打順ごとの得点を比べます。確率の決め方はページ内で公開しています。</dd></div>
+    <div><dt><a href="/draft/">ドラフト会議</a></dt><dd>チーム分け・当番決め・打順のくじを、ドラフト形式の発表で行います。</dd></div>
+    <div><dt><a href="/weather/">FORECAST</a>・<a href="/sunset/">日没タイムリミット</a></dt><dd>試合日の降水確率と気温、日の入りまでに何イニングできるかを確認します。</dd></div>
+    <div><dt><a href="/split/">試合費用の割り勘</a></dt><dd>グラウンド代・審判代などを、一般・学生・助っ人の区分ごとに割り勘します。</dd></div>
+  </dl>
 
+  <h3>試合中・試合のあとに</h3>
+  <dl class="tools">
+    <div><dt><a href="/batting-stats/">LUMBER</a></dt><dd>打席の結果を選ぶだけで、打率・出塁率・長打率・OPSを計算します。</dd></div>
+    <div><dt><a href="/pitch-counter/">投球数カウンター</a></dt><dd>1球ごとに記録し、球数・対戦打者・スコアを管理します。自分の打席はLUMBERに書き出せます。</dd></div>
+    <div><dt><a href="/era-calculator/">野球計算機</a></dt><dd><a href="/era-calculator/">防御率</a>・<a href="/whip-calculator/">WHIP</a>・<a href="/risp-calculator/">得点圏打率</a>・<a href="/magic-number-calculator/">マジックナンバー</a>を計算します。防御率とWHIPは通算も出せます。</dd></div>
+    <div><dt><a href="/senryoku/">戦力整理メーカー</a></dt><dd>オフシーズンに、ポジション別の新加入・退団・去就未定などを1枚の画像にまとめます。</dd></div>
+    <div><dt><a href="/player/">MY PLAYER</a></dt><dd>複数のツールの記録を1つの画面にまとめて見られます。</dd></div>
+  </dl>
+
+  <h3>練習と遊び</h3>
+  <dl class="tools">
+    <div><dt><a href="/training-timer/">9回制トレタイマー</a></dt><dd>1セットを1イニングに見立てて、表と裏で種目を切り替える道具なしのトレーニングタイマーです。</dd></div>
+    <div><dt><a href="/skipper/">SKIPPER</a></dt><dd>7回裏1点ビハインドから、バント・スクイズ・盗塁・継投を選んで試合を動かす采配ゲームです。</dd></div>
+    <div><dt><a href="/signs/">SIGNS</a>・<a href="/swing/">SWING!</a></dt><dd>ブロックサインを読み取るゲームと、球種を見極めて打ち返す打撃ゲームです。</dd></div>
+  </dl>
+
+  <h3>毎日の記録</h3>
+  <dl class="tools">
+    <div><dt><a href="/habit/">TEMPER</a></dt><dd>習慣を毎日記録し、連続日数で続けることを後押しします。</dd></div>
+    <div><dt><a href="/savings/">KURA</a>・<a href="/price-sim/">VALE</a></dt><dd>支出を数秒で記録する家計簿と、物価が上がったときの貯金の実質的な価値の試算です。</dd></div>
+    <div><dt><a href="/write/">MARGINALIA</a></dt><dd>書くたびに記録が積み上がるタイムライン型のメモです。</dd></div>
+  </dl>
+
+  <h2 id="rules">記事を書くときの決まり</h2>
+  <p>ブログでは、野球のルールや成績の計算のように「正しさ」が大事なことを扱います。そのため、次のことを決めて書いています。</p>
+  <ol class="rules">
+    <li><span><strong>事実は一次情報で確かめる。</strong>規則・計算式・数字は、公認野球規則、NPB・MLBの公式ページ、国立天文台など、元の資料で確かめてから書き、出典のリンクを載せます（2026年11月からの決まりで、それより前の記事も順に見直しています）。</span></li>
+    <li><span><strong>確かめられないことは書かない。</strong>大会ごとに違うこと、公式な決まりが見つからないことは、そう明記します（例：OPSの端数の扱い、7回制の防御率）。</span></li>
+    <li><span><strong>自分で計算した数字は、式も載せる。</strong>例題やシミュレーションの結果には計算式や条件を添え、読んだ人が同じ計算をできるようにしています。</span></li>
+    <li><span><strong>体験談や実績を作らない。</strong>例に出す選手・チームは架空で、架空であることを書きます。</span></li>
+    <li><span><strong>誤りを見つけたら直す。</strong>新しい記事を書くときに既存の記事も見直し、誤りがあれば直して更新日を改めます。</span></li>
+  </ol>
+
+  <h2 id="improve">使われ方を見て直していること</h2>
+  <p>アクセス解析（Googleアナリティクス）で、どの画面で操作が止まっているかを見ながら、ツールを少しずつ直しています。個人を特定する情報は集めていません。最近の例です。</p>
+  <ul class="rules">
+    <li><span><strong>最初の画面の説明をやめた（2026年11月）。</strong>6つのツールで、開いたときに出ていた使い方の説明をなくし、最初の1件をすぐ入力できる形にしました。</span></li>
+    <li><span><strong>名簿の貼り付けを足した（2026年11月）。</strong>スタメンメーカーで選手の登録まで進む人が3割に満たなかったため、LINEやメモの名簿を1行1人で貼れるようにしました。</span></li>
+    <li><span><strong>1問だけの質問を置いた（2026年12月）。</strong>主なツールに「何に使いましたか」などの質問を1問だけ置き、回答が30件集まったら機能の優先順位を決めます。</span></li>
+  </ul>
+  <p>ご要望や不具合の報告は<a href="/contact.html">お問い合わせ</a>から受け付けています。</p>
+
+  <h2 id="updates">更新履歴</h2>
+  <ol class="log">
+    <li><time datetime="2026-12-19">2026年12月19日</time>記事「打率・出塁率・長打率・OPSの計算方法」を公開。打順の記事に「打順とは」（打順の規則）と「強い順に並べればいいか」を追加。手書き用のスタメン表・メンバー表の白紙テンプレート（A4・PDF）を公開。</li>
+    <li><time datetime="2026-12-06">2026年12月6日</time>記事「現代野球の打順」を公開。主なツールに1問だけの質問を追加。古いiPhoneで題字の帯が見えない不具合を修正。</li>
+    <li><time datetime="2026-12-05">2026年12月5日</time>記事「打順とポジションの組み合わせ方」を公開。</li>
+    <li><time datetime="2026-11-28">2026年11月28日</time>打線シミュレーターと戦力整理メーカーを公開。記事「与四球率・奪三振率の計算方法」「冬の野球練習は何時まで？」を公開。</li>
+    <li><time datetime="2026-11-21">2026年11月21日</time>6つのツールの最初の画面を、説明なしですぐ入力できる形に改善。スタメンメーカーに名簿の貼り付けと打順入りの共有URLを追加。SKIPPER・SIGNSに同じ条件で勝負できる共有を追加。</li>
+    <li><time datetime="2026-11-14">2026年11月14日</time>SKIPPER（監督采配ゲーム）とSIGNS（サイン解読）を公開。スタメンメーカーの実画面つき使い方、防御率・WHIPの計算方法の記事を公開。</li>
+    <li><time datetime="2026-11-03">2026年11月3日</time>スタメンメーカーに、同じ選手が2つの打順に入ったときの警告を追加。投球数の数え方の記事を公開し、既存の記事の事実を出典で確かめて修正。</li>
+    <li><time datetime="2026-11-01">2026年11月1日</time>サイト全体を野球の色（芝・ライン・ボール）のデザインに刷新。</li>
+  </ol>
+  <details class="log-more">
+    <summary>10月以前の更新を見る</summary>
+    <ol class="log">
+      <li><time datetime="2026-10-31">2026年10月31日</time>投球数カウンター・ドラフト会議・試合費用の割り勘・9回制トレタイマー・日没タイムリミットを公開。</li>
+      <li><time datetime="2026-10-10">2026年10月10日</time>マジックナンバー計算機を公開。スタメン表と画像書き出しをスコアブック風のデザインに。</li>
+      <li><time datetime="2026-10-04">2026年10月4日</time>TEMPERに連続記録が途切れそうなときの警告を、KURAに前月比の表示を追加。</li>
+      <li><time datetime="2026-09-26">2026年9月26日</time>FORECASTの市区町村検索が反映されない不具合を修正。</li>
+      <li><time datetime="2026-09-04">2026年9月4日</time>記事「ソフトボールの打順の決め方」を公開。</li>
+      <li><time datetime="2026-08-23">2026年8月23日</time>LUMBERの履歴タブが表示されない不具合を修正。</li>
+      <li><time datetime="2026-08-15">2026年8月15日</time>防御率・WHIP・得点圏打率の計算機を公開。スタメンメーカーに画像書き出しと共有を追加。</li>
+      <li><time datetime="2026-08-08">2026年8月8日</time>スタメンメーカーに甲子園モード（ベンチ入りメンバー表）を追加。記事「新チームの打順の決め方」を公開。</li>
+      <li><time datetime="2026-08-02">2026年8月2日</time>MY PLAYERとSWING!のキャリアモードを公開。</li>
+    </ol>
+  </details>
+
+  <h2 id="privacy">データの扱い</h2>
+  <p>選手名や記録など、ツールに入力したデータは<strong>お使いの端末のブラウザ（localStorage）に保存</strong>し、運営者のサーバーには送りません。端末やブラウザを変えると記録は引き継がれないので、必要に応じて各ツールの書き出し機能を使ってください。</p>
+  <p>天気や日没を調べる機能では、調べたい地名や位置を、データの提供元（気象庁・Open-Meteo・OpenStreetMap）に送ります。利用状況の計測（Googleアナリティクス）と広告については<a href="/privacy.html">プライバシーポリシー</a>に書いています。</p>
+
+  <h2 id="info">運営者情報</h2>
+  <dl class="info">
+    <div><dt>サイト名</dt><dd>Somirai Lab（ソミライラボ）</dd></div>
+    <div><dt>運営者</dt><dd>Somirai（ソミライ）。個人で運営しています。</dd></div>
+    <div><dt>URL</dt><dd><a href="https://somirai.jp/">https://somirai.jp/</a></dd></div>
+    <div><dt>開設</dt><dd>2026年2月</dd></div>
+    <div><dt>作り</dt><dd>HTML・JavaScriptだけのページと、Next.js（React・TypeScript）で作ったアプリがあります。どれもサーバー側にデータベースを持たない構成です。TEMPER・KURA・MARGINALIA・LUMBERなどはホーム画面に追加して使えます。</dd></div>
+    <div><dt>広告</dt><dd>一部のページに Google AdSense の広告を掲載します。</dd></div>
+    <div><dt>お問い合わせ</dt><dd><a href="/contact.html">お問い合わせページ</a>から。不具合の報告・ご要望・記事の誤りのご指摘を受け付けています。</dd></div>
+  </dl>
+</main>
+
+<footer>
+  <a href="/">ツール一覧</a>
+  <a href="/blog/">ブログ</a>
+  <a href="/contact.html">お問い合わせ</a>
+  <a href="/privacy.html">プライバシーポリシー</a>
+  <p style="margin-top:12px;">&#169; 2026 Somirai Lab</p>
+</footer>
 
 <script src="/shared/tool.js"></script>
 <script>Tool.initTheme(); Tool.initCookie();</script>
