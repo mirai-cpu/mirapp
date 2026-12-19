@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja" data-tint="turf">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>野球のスタメン表・メンバー表 白紙テンプレート（A4・印刷/PDF） | Somirai Lab</title>
+  <meta name="description" content="手書きで使える野球のスタメン表・メンバー表の白紙テンプレート。A4縦1枚に打順1〜9番・DH制の投手・控え10人・守備位置番号の早見図。ブラウザから印刷、またはPDFで保存できます。">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://somirai.jp/order-maker/template.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://somirai.jp/order-maker/template.html">
+  <meta property="og:title" content="野球のスタメン表・メンバー表 白紙テンプレート（A4・印刷/PDF）">
+  <meta property="og:image" content="https://somirai.jp/icons/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"野球のスタメン表・メンバー表 白紙テンプレート（A4・印刷/PDF）","url":"https://somirai.jp/order-maker/template.html"}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-902VNDKEE9"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-902VNDKEE9');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --turf: #27683D; --turf-soft: #E4EEE7; --ink: #1A1A1A; --rule: #2B2B2B; --thin: #9A9A9A; --paper: #FFFFFF; --field: #F2F0EA; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--field); color: var(--ink); font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Meiryo', sans-serif; line-height: 1.6; }
+    a { color: var(--turf); }
+    :focus-visible { outline: 3px solid #F3D36B; outline-offset: 2px; }
+
+    /* 画面だけの帯 */
+    .bar { background: var(--turf); color: #F7F5EE; }
+    .bar-in { max-width: 860px; margin: 0 auto; padding: 18px 20px 20px; }
+    .bar a.back { color: #F7F5EE; font-size: 13px; text-decoration: none; opacity: .85; }
+    .bar a.back:hover { opacity: 1; text-decoration: underline; }
+    .bar h1 { font-size: clamp(19px, 3.4vw, 24px); font-weight: 700; margin: 6px 0 4px; line-height: 1.4; }
+    .bar p { font-size: 14px; max-width: 62ch; opacity: .92; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn { font: inherit; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 10px 20px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    .btn-main { background: #F7F5EE; color: var(--turf); border: 2px solid #F7F5EE; }
+    .btn-sub { background: transparent; color: #F7F5EE; border: 2px dashed rgba(247,245,238,.7); }
+    .btn:hover { filter: brightness(1.05); }
+    .howto { max-width: 860px; margin: 0 auto; padding: 16px 20px 0; font-size: 13.5px; color: #3D3D3D; }
+    .howto summary { cursor: pointer; font-weight: 700; color: var(--turf); }
+    .howto ol { margin: 8px 0 0 1.4em; }
+    .howto li { margin: 2px 0; }
+
+    /* A4の紙 */
+    .stage { padding: 20px 12px 56px; overflow-x: auto; }
+    .sheet { width: 210mm; min-height: 297mm; margin: 0 auto; background: var(--paper); padding: 11mm 12mm 9mm; border: 1.5px dashed rgba(39,104,61,.45); display: flex; flex-direction: column; }
+    .head { display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: end; border-bottom: 2.2px solid var(--rule); padding-bottom: 2.5mm; }
+    .sheet-title { font-size: 21pt; font-weight: 700; letter-spacing: .04em; line-height: 1.1; }
+    .sheet-title small { font-size: 10pt; font-weight: 400; letter-spacing: 0; margin-left: 3mm; }
+    .date { font-size: 10.5pt; white-space: nowrap; }
+    .date span { display: inline-block; min-width: 11mm; border-bottom: 1px solid var(--thin); }
+    .meta { display: grid; grid-template-columns: 1.3fr auto 1.3fr 1fr; gap: 3mm; align-items: end; margin: 4mm 0 3.5mm; font-size: 10pt; }
+    .fill { border-bottom: 1px solid var(--rule); height: 9mm; display: flex; align-items: flex-end; padding-bottom: .8mm; color: #555; font-size: 8.5pt; }
+    .vs { font-weight: 700; font-size: 12pt; padding-bottom: 1mm; }
+    .side { display: flex; gap: 2.5mm; align-items: flex-end; padding-bottom: 1mm; font-size: 10pt; }
+    .side b { font-weight: 700; border: 1px solid var(--rule); border-radius: 50%; width: 9mm; height: 9mm; display: inline-flex; align-items: center; justify-content: center; font-size: 8.5pt; }
+
+    table { width: 100%; border-collapse: collapse; }
+    .order th, .order td, .bench th, .bench td { border: 1px solid var(--rule); }
+    .order th, .bench th { font-size: 8.5pt; font-weight: 700; padding: 1.2mm 1mm; background: #F1F1F1; text-align: center; }
+    .order td { height: 11mm; font-size: 9pt; vertical-align: top; }
+    .order td.no { width: 13mm; text-align: center; vertical-align: middle; font-size: 15pt; font-weight: 700; }
+    .order td.num { width: 15mm; }
+    .order td.name { position: relative; }
+    .order td.name::before { content: ''; position: absolute; left: 1.5mm; right: 1.5mm; top: 4mm; border-top: 1px dotted var(--thin); }
+    .order td.pos { width: 17mm; }
+    .order td.hand { width: 14mm; }
+    .order td.sub { width: 40mm; }
+    .order tr.dh td { height: 10mm; }
+    .order tr.dh td.no { font-size: 7.5pt; line-height: 1.3; }
+    .order tr.gap td { border-top: 2px solid var(--rule); }
+    .colnote { font-size: 7.5pt; color: #555; font-weight: 400; display: block; }
+
+    .label { font-size: 10pt; font-weight: 700; margin: 4.5mm 0 1.5mm; display: flex; justify-content: space-between; align-items: baseline; }
+    .label span { font-weight: 400; font-size: 8pt; color: #555; }
+    .bench td { height: 7.8mm; font-size: 9pt; }
+    .bench td.num { width: 13mm; }
+    .bench td.pos { width: 22mm; }
+    .bench .split { border-left: 2px solid var(--rule); }
+
+    .foot { margin-top: auto; padding-top: 4mm; display: grid; grid-template-columns: 1fr 62mm; gap: 6mm; align-items: end; }
+    .sign { display: grid; gap: 3mm; font-size: 10pt; }
+    .sign .fill { height: 8mm; }
+    .legend { font-size: 7.5pt; text-align: center; }
+    .legend svg { width: 62mm; height: auto; display: block; }
+    .credit { font-size: 7pt; color: #777; margin-top: 2mm; text-align: right; }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      body > *:not(.stage) { display: none !important; }
+      .stage { padding: 0; overflow: visible; }
+      .sheet { border: none; margin: 0; width: 210mm; height: 297mm; min-height: 0; }
+      .order th, .bench th { background: #EDEDED; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="back" href="/order-maker/">スタメンメーカーへ戻る</a>
+    <h1>スタメン表・メンバー表の白紙テンプレート（A4）</h1>
+    <p>手書きで埋めて使う1枚です。打順1〜9番、DH制のときの投手、控え10人、守備位置番号の早見図が入っています。</p>
+    <div class="actions">
+      <button class="btn btn-main" type="button" id="printBtn">印刷する・PDFで保存する</button>
+      <a class="btn btn-sub" href="/order-maker/stamen-sheet.pdf" download onclick="if(typeof gtag==='function')gtag('event','template_pdf_download',{from:'template_page'});">PDFをダウンロード</a>
+    </div>
+  </div>
+</header>
+<div class="howto">
+  <details>
+    <summary>PDFにする方法</summary>
+    <ol>
+      <li>「印刷する・PDFで保存する」を押すと、ブラウザの印刷画面が開きます。</li>
+      <li>プリンターの選択欄で「PDFに保存」などPDFを作る項目を選びます（表示はブラウザや端末によって違います）。</li>
+      <li>用紙はA4・縦、倍率は100%にします。</li>
+    </ol>
+    <p style="margin-top:6px;">選手名を入力して作りたいときは、<a href="/order-maker/">スタメンメーカー</a>で打順と守備を入れて「スタメン表」タブから印刷できます。</p>
+  </details>
+</div>
+
+<main class="stage">
+  <div class="sheet" aria-label="印刷用のスタメン表">
+    <div class="head">
+      <div class="sheet-title">スタメン表<small>メンバー表</small></div>
+      <div class="date"><span></span>年<span></span>月<span></span>日（<span style="min-width:7mm"></span>）</div>
+    </div>
+    <div class="meta">
+      <div class="fill">自チーム</div>
+      <div class="vs">対</div>
+      <div class="fill">相手チーム</div>
+      <div class="side"><b>先攻</b><b>後攻</b></div>
+    </div>
+    <div class="fill" style="height:8mm;margin-bottom:3.5mm;">球場・グラウンド</div>
+
+    <table class="order">
+      <thead>
+        <tr><th>打順</th><th>背番号</th><th>選手名<span class="colnote">上の段にふりがな</span></th><th>守備位置</th><th>投・打</th><th>交代（試合中に記入）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="no">1</td><td class="num"></td><td class="name"></td><td class="pos"></td><td class="hand"></td><td class="sub"></td></tr>
+        <tr><td class="no">2</td><td class="num"></td><td class="name"></td><td class="pos"></td><td class="hand"></td><td class="sub"></td></tr>
+        <tr><td class="no">3</td><td class="num"></td><td class="name"></td><td class="pos"></td><td class="hand"></td><td class="sub"></td></tr>
+        <tr><td class="no">4</td><td class="num"></td><td class="name"></td><td class="pos"></td><td class="hand"></td><td class="sub"></td></tr>
+        <tr><td class="no">5</td><td class="num"></td><td class="name"></td><td class="pos"></td><td class="hand"></td><td class="sub"></td></tr>
+        <tr><td class="no">6</td><td class="num"></td><td class="name"></td><td class="pos"></td><td class="hand"></td><td class="sub"></td></tr>
+        <tr><td class="no">7</td><td class="num"></td><td class="name"></td><td class="pos"></td><td class="hand"></td><td class="sub"></td></tr>
+        <tr><td class="no">8</td><td class="num"></td><td class="name"></td><td class="pos"></td><td class="hand"></td><td class="sub"></td></tr>
+        <tr><td class="no">9</td><td class="num"></td><td class="name"></td><td class="pos"></td><td class="hand"></td><td class="sub"></td></tr>
+        <tr class="dh gap"><td class="no">DH制<br>の投手</td><td class="num"></td><td class="name"></td><td class="pos" style="text-align:center;vertical-align:middle;font-weight:700;">1</td><td class="hand"></td><td class="sub"></td></tr>
+      </tbody>
+    </table>
+
+    <div class="label">控え選手<span>守れる位置は番号で（例：4・6）</span></div>
+    <table class="bench">
+      <thead><tr><th>背番号</th><th>選手名</th><th>守れる位置</th><th class="split">背番号</th><th>選手名</th><th>守れる位置</th></tr></thead>
+      <tbody>
+        <tr><td class="num"></td><td></td><td class="pos"></td><td class="num split"></td><td></td><td class="pos"></td></tr>
+        <tr><td class="num"></td><td></td><td class="pos"></td><td class="num split"></td><td></td><td class="pos"></td></tr>
+        <tr><td class="num"></td><td></td><td class="pos"></td><td class="num split"></td><td></td><td class="pos"></td></tr>
+        <tr><td class="num"></td><td></td><td class="pos"></td><td class="num split"></td><td></td><td class="pos"></td></tr>
+        <tr><td class="num"></td><td></td><td class="pos"></td><td class="num split"></td><td></td><td class="pos"></td></tr>
+      </tbody>
+    </table>
+
+    <div class="foot">
+      <div class="sign">
+        <div class="fill">監督</div>
+        <div class="fill">記入者</div>
+        <div style="font-size:8pt;color:#555;">投・打は R＝右、L＝左。右投げ左打ちなら「RL」</div>
+      </div>
+      <div class="legend">
+        <svg viewBox="0 0 240 200" role="img" aria-label="守備位置番号の早見図。1投手、2捕手、3一塁手、4二塁手、5三塁手、6遊撃手、7左翼手、8中堅手、9右翼手">
+          <path d="M120 178 L196 102 L120 26 L44 102 Z" fill="none" stroke="#1A1A1A" stroke-width="1.6"/>
+          <path d="M120 178 L8 66 M120 178 L232 66" stroke="#9A9A9A" stroke-width="1" stroke-dasharray="3 3"/>
+          <g font-family="BIZ UDPGothic, sans-serif" font-size="11" text-anchor="middle" fill="#1A1A1A">
+            <g font-weight="700" font-size="15">
+              <text x="120" y="110">1</text><text x="120" y="196">2</text><text x="170" y="107">3</text><text x="146" y="80">4</text><text x="70" y="107">5</text><text x="94" y="80">6</text><text x="34" y="30">7</text><text x="120" y="14">8</text><text x="206" y="30">9</text>
+            </g>
+            <text x="120" y="122" font-size="8">投</text><text x="136" y="196" font-size="8">捕</text><text x="170" y="118" font-size="8">一</text><text x="146" y="91" font-size="8">二</text><text x="70" y="118" font-size="8">三</text><text x="94" y="91" font-size="8">遊</text><text x="50" y="30" font-size="8">左</text><text x="136" y="14" font-size="8">中</text><text x="222" y="30" font-size="8">右</text>
+          </g>
+        </svg>
+        守備位置の番号（DH＝指名打者）
+      </div>
+    </div>
+    <div class="credit">somirai.jp スタメンメーカー</div>
+  </div>
+</main>
+
+<script src="/shared/tool.js"></script>
+<script>
+  Tool.initCookie();
+  document.getElementById('printBtn').addEventListener('click', function () {
+    if (typeof gtag === 'function') gtag('event', 'template_print', { from: 'template_page' });
+    window.print();
+  });
+</script>
+</body>
+</html>
