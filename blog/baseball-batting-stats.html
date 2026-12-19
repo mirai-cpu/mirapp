@@ -28,7 +28,7 @@
     "headline": "野球のスコアブック・打撃成績を無料でブラウザ管理する方法｜LUMBER（打撃成績トラッカー）の使い方",
     "description": "草野球・少年野球の打撃成績をノートやExcelで管理している方へ。登録不要・無料のブラウザツール「LUMBER」なら打率・OPS・出塁率を自動計算。使い方を4ステップで解説します。",
     "datePublished": "2026-05-05",
-    "dateModified": "2026-07-04",
+    "dateModified": "2026-12-19",
     "author": {
       "@type": "Person",
       "name": "Somirai",
@@ -505,6 +505,7 @@
       <h1 class="article-title">野球のスコアブック・打撃成績を無料でブラウザ管理する方法｜LUMBER（打撃成績トラッカー）の使い方</h1>
       <div class="article-meta">
         <time datetime="2026-05-05">2026年5月5日</time>
+        <span>更新 2026年12月19日</span>
         <span>約2,600字 · 読了約6分</span>
       </div>
     </header>
@@ -619,21 +620,25 @@
       <ol class="step-list">
         <li>
           <strong>ブラウザで開く</strong>
-          <a href="https://somirai.jp/batting-stats/" target="_blank" rel="noopener">https://somirai.jp/batting-stats/</a> にアクセスします。スマートフォンでもパソコンでも使えます。アカウント登録・ログインは一切不要で、ページを開いた瞬間から使い始められます。
+          <a href="https://somirai.jp/batting-stats/" target="_blank" rel="noopener">https://somirai.jp/batting-stats/</a> にアクセスします。スマートフォンでもパソコンでも使えます。アカウント登録・ログインは不要で、記録はお使いの端末のブラウザに保存されます。LUMBERは<strong>自分ひとりの打席</strong>を記録するツールなので、チームや選手の登録はありません。
         </li>
         <li>
-          <strong>選手・チームを登録する</strong>
-          画面の指示に従ってチーム名と選手名を入力します。登録した選手はリスト形式で表示され、複数の選手をまとめて管理できます。少年野球のコーチが全選手を一括で管理したり、個人が自分だけを登録したりと、用途に合わせて使えます。
+          <strong>1打席ずつ結果を選んで記録する</strong>
+          「記録」タブで試合日と相手チーム（任意）を入れ、結果（単打・二塁打・四球・三振・ゴロ・犠飛など14種類）を選びます。打球の方向をグラウンドの図で選ぶと、あとで打球方向の傾向も見られます。最後に「記録する」を押せば1打席分が保存されます。
         </li>
         <li>
-          <strong>試合ごとに打席結果を入力する</strong>
-          試合日と打席結果（安打・二塁打・三塁打・本塁打・四球・死球・凡退など）を選択して記録します。スコアシートを見ながらまとめて入力するのが一般的です。試合直後に入力する習慣をつけると、記録漏れが防げます。
+          <strong>「成績」タブで打率・出塁率・長打率・OPSを見る</strong>
+          記録した打席から、打率・出塁率・長打率・OPSが自動で計算されます。「通算」の欄で期間を、「全チーム」の欄で相手チームを絞り込めます。
         </li>
         <li>
-          <strong>打率・OPS・長打率などの統計を確認する</strong>
-          入力が完了すると、打率（AVG）・出塁率（OBP）・長打率（SLG）・OPS が自動で計算・表示されます。試合単位でも、通算でも確認できるため、「今シーズンの調子はどうか」を数値で把握できます。
+          <strong>「履歴」タブで記録を見直す</strong>
+          入力を間違えた打席は、履歴から直したり消したりできます。CSVファイルに書き出して、表計算ソフトで集計することもできます。
         </li>
       </ol>
+
+      <figure style="margin:28px 0;text-align:center;"><img src="/blog/images/lumber-record.png" alt="LUMBERの記録タブ。上に通算打率.375と、16打数6安打・5試合・OPS 1.075の要約。下に日付と相手チームの欄、単打から併殺打まで14種類の結果ボタンが並び、二塁打が選ばれている。その下に打球方向を選ぶグラウンドの図がある" width="780" height="1660" loading="lazy" style="max-width:min(100%,360px);height:auto;border:1px solid var(--border);border-radius:12px;"><figcaption style="font-size:0.82rem;color:var(--text-mut);margin-top:10px;">記録タブ。二塁打を選んだところ（選手・相手チームは架空、5試合・20打席の例）</figcaption></figure>
+      <figure style="margin:28px 0;text-align:center;"><img src="/blog/images/lumber-stats.png" alt="LUMBERの成績タブ。通算・全チームの条件で、打率.375、出塁率.450、長打率.625、OPS 1.075が4枚のカードで表示されている" width="780" height="1240" loading="lazy" style="max-width:min(100%,360px);height:auto;border:1px solid var(--border);border-radius:12px;"><figcaption style="font-size:0.82rem;color:var(--text-mut);margin-top:10px;">成績タブ。上と同じ20打席から自動で計算した結果</figcaption></figure>
+      <p>上の例は、架空の5試合・20打席（16打数6安打・四球3・犠飛1、塁打10）を入れた画面です。手で計算すると、打率は 6÷16＝.375、出塁率は (6＋3)÷(16＋3＋1)＝9÷20＝.450、長打率は 10÷16＝.625、OPSは .450＋.625＝1.075 で、画面の数字と一致します。計算式は「<a href="/blog/baseball-batting-average-ops.html">打率・出塁率・長打率・OPSの計算方法</a>」で詳しく説明しています。</p>
 
       <div class="highlight-box">
         <p>試合後10分で入力できます。スコアシートを手元に置いて打席結果を順番に入力するだけで、シーズン通算の打撃成績が自動でまとまります。</p>
