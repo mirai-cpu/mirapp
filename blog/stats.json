@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-20",
+ "updatedAt": "2026-12-21",
  "pages": {
   "/blog/baseball-order-maker.html": {
    "views": 673,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 398,
+   "views": 400,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
@@ -14,11 +14,11 @@
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
-   "views": 277,
+   "views": 280,
    "good": 0
   },
   "/blog/baseball-order-sheet.html": {
-   "views": 134,
+   "views": 136,
    "good": 0
   },
   "/blog/koshien-2026-dh-rule.html": {
@@ -85,6 +85,10 @@
    "views": 3,
    "good": 0
   },
+  "/blog/baseball-batting-average-ops.html": {
+   "views": 2,
+   "good": 0
+  },
   "/blog/baseball-lineup-simulator.html": {
    "views": 2,
    "good": 0
@@ -92,10 +96,6 @@
   "/blog/baseball-whip-calculation.html": {
    "views": 2,
    "good": 1
-  },
-  "/blog/baseball-batting-average-ops.html": {
-   "views": 1,
-   "good": 0
   }
  }
 }
