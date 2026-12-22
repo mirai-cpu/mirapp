@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "pages": {
   "/blog/baseball-order-maker.html": {
-   "views": 673,
+   "views": 674,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 400,
+   "views": 408,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
@@ -14,11 +14,11 @@
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
-   "views": 280,
+   "views": 285,
    "good": 0
   },
   "/blog/baseball-order-sheet.html": {
-   "views": 136,
+   "views": 138,
    "good": 0
   },
   "/blog/koshien-2026-dh-rule.html": {
@@ -53,13 +53,13 @@
    "views": 10,
    "good": 0
   },
+  "/blog/batting-order-position.html": {
+   "views": 9,
+   "good": 1
+  },
   "/blog/zero-second-thinking-app.html": {
    "views": 9,
    "good": 0
-  },
-  "/blog/batting-order-position.html": {
-   "views": 8,
-   "good": 1
   },
   "/blog/sanbikoboshi-kagaku.html": {
    "views": 7,
@@ -77,16 +77,16 @@
    "views": 4,
    "good": 0
   },
+  "/blog/baseball-batting-average-ops.html": {
+   "views": 3,
+   "good": 0
+  },
   "/blog/baseball-pitch-count.html": {
    "views": 3,
    "good": 0
   },
   "/blog/baseball-strategy-scoring.html": {
    "views": 3,
-   "good": 0
-  },
-  "/blog/baseball-batting-average-ops.html": {
-   "views": 2,
    "good": 0
   },
   "/blog/baseball-lineup-simulator.html": {
