@@ -1,40 +1,40 @@
 {
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-23",
  "pages": {
   "/blog/baseball-order-maker.html": {
-   "views": 674,
+   "views": 675,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 408,
+   "views": 411,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
-   "views": 339,
+   "views": 340,
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
-   "views": 285,
+   "views": 287,
    "good": 0
   },
   "/blog/baseball-order-sheet.html": {
-   "views": 138,
+   "views": 139,
+   "good": 0
+  },
+  "/blog/softball-batting-order.html": {
+   "views": 65,
    "good": 0
   },
   "/blog/koshien-2026-dh-rule.html": {
    "views": 63,
    "good": 0
   },
-  "/blog/softball-batting-order.html": {
-   "views": 63,
-   "good": 0
-  },
   "/blog/kakeibo-kura.html": {
-   "views": 16,
+   "views": 17,
    "good": 0
   },
   "/blog/memo-marginalia.html": {
-   "views": 16,
+   "views": 17,
    "good": 0
   },
   "/blog/new-team-lineup.html": {
@@ -73,12 +73,12 @@
    "views": 5,
    "good": 0
   },
-  "/blog/baseball-era-calculation.html": {
+  "/blog/baseball-batting-average-ops.html": {
    "views": 4,
    "good": 0
   },
-  "/blog/baseball-batting-average-ops.html": {
-   "views": 3,
+  "/blog/baseball-era-calculation.html": {
+   "views": 4,
    "good": 0
   },
   "/blog/baseball-pitch-count.html": {
