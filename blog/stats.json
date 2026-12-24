@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-23",
+ "updatedAt": "2026-12-24",
  "pages": {
   "/blog/baseball-order-maker.html": {
    "views": 675,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 411,
+   "views": 417,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
-   "views": 340,
+   "views": 342,
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
-   "views": 287,
+   "views": 290,
    "good": 0
   },
   "/blog/baseball-order-sheet.html": {
-   "views": 139,
+   "views": 140,
    "good": 0
   },
   "/blog/softball-batting-order.html": {
@@ -46,7 +46,7 @@
    "good": 1
   },
   "/blog/baseball-bb9-k9-calculation.html": {
-   "views": 10,
+   "views": 11,
    "good": 0
   },
   "/blog/habit-app-temper.html": {
@@ -61,20 +61,20 @@
    "views": 9,
    "good": 0
   },
+  "/blog/tactician-howto.html": {
+   "views": 8,
+   "good": 0
+  },
   "/blog/sanbikoboshi-kagaku.html": {
    "views": 7,
    "good": 0
   },
-  "/blog/tactician-howto.html": {
-   "views": 7,
+  "/blog/baseball-batting-average-ops.html": {
+   "views": 5,
    "good": 0
   },
   "/blog/winter-practice-sunset.html": {
    "views": 5,
-   "good": 0
-  },
-  "/blog/baseball-batting-average-ops.html": {
-   "views": 4,
    "good": 0
   },
   "/blog/baseball-era-calculation.html": {
