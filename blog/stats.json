@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-24",
+ "updatedAt": "2026-12-25",
  "pages": {
   "/blog/baseball-order-maker.html": {
-   "views": 675,
+   "views": 676,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 417,
+   "views": 421,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
@@ -14,7 +14,7 @@
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
-   "views": 290,
+   "views": 292,
    "good": 0
   },
   "/blog/baseball-order-sheet.html": {
@@ -37,6 +37,10 @@
    "views": 17,
    "good": 0
   },
+  "/blog/baseball-bb9-k9-calculation.html": {
+   "views": 15,
+   "good": 0
+  },
   "/blog/new-team-lineup.html": {
    "views": 15,
    "good": 0
@@ -44,10 +48,6 @@
   "/blog/modern-batting-order.html": {
    "views": 12,
    "good": 1
-  },
-  "/blog/baseball-bb9-k9-calculation.html": {
-   "views": 11,
-   "good": 0
   },
   "/blog/habit-app-temper.html": {
    "views": 10,
@@ -73,12 +73,12 @@
    "views": 5,
    "good": 0
   },
-  "/blog/winter-practice-sunset.html": {
+  "/blog/baseball-era-calculation.html": {
    "views": 5,
    "good": 0
   },
-  "/blog/baseball-era-calculation.html": {
-   "views": 4,
+  "/blog/winter-practice-sunset.html": {
+   "views": 5,
    "good": 0
   },
   "/blog/baseball-pitch-count.html": {
