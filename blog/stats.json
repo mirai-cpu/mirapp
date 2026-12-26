@@ -1,28 +1,28 @@
 {
- "updatedAt": "2026-12-25",
+ "updatedAt": "2026-12-26",
  "pages": {
   "/blog/baseball-order-maker.html": {
-   "views": 676,
+   "views": 678,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 421,
+   "views": 426,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
-   "views": 342,
+   "views": 343,
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
-   "views": 292,
+   "views": 294,
    "good": 0
   },
   "/blog/baseball-order-sheet.html": {
-   "views": 140,
+   "views": 143,
    "good": 0
   },
   "/blog/softball-batting-order.html": {
-   "views": 65,
+   "views": 66,
    "good": 0
   },
   "/blog/koshien-2026-dh-rule.html": {
@@ -70,11 +70,11 @@
    "good": 0
   },
   "/blog/baseball-batting-average-ops.html": {
-   "views": 5,
+   "views": 6,
    "good": 0
   },
   "/blog/baseball-era-calculation.html": {
-   "views": 5,
+   "views": 6,
    "good": 0
   },
   "/blog/winter-practice-sunset.html": {
@@ -89,13 +89,13 @@
    "views": 3,
    "good": 0
   },
+  "/blog/baseball-whip-calculation.html": {
+   "views": 3,
+   "good": 1
+  },
   "/blog/baseball-lineup-simulator.html": {
    "views": 2,
    "good": 0
-  },
-  "/blog/baseball-whip-calculation.html": {
-   "views": 2,
-   "good": 1
   }
  }
 }
