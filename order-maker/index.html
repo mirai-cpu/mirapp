@@ -118,6 +118,16 @@
       },
       {
         "@type": "Question",
+        "name": "プロ野球のスタメンやオリジナル打線も作れますか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "はい。選手名を自由に入力できるので、球団のスタメン予想や、好きな選手を集めた打線を守備位置つきで組めます。ただし、プロ野球選手の名前や成績のデータは入っていません。選手名は「まとめて追加」に1行1人で貼り付けると早く登録できます。" }
+      },
+      {
+        "@type": "Question",
+        "name": "打順をルーレットやくじでランダムに決められますか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "このツールの打順は自分で並べる方式です。ランダムに決めたいときは、同じサイトのドラフト会議にある「打順くじ」を使ってください。名前を入れると、くじ引きで打順を発表します。" }
+      },
+      {
+        "@type": "Question",
         "name": "野球のオーダー作成・スタメン作成サイトとして、他のサービスと何が違いますか？",
         "acceptedAnswer": { "@type": "Answer", "text": "TACTICIANは野球のオーダー作成・スタメン作成に特化した無料サイトで、打順表だけでなく守備配置図・投手ローテーション・ベンチ入りメンバー表まで1画面で管理できます。控え選手を含めた戦力整理をしながら打順を組めるので、当日の欠席や継投の判断にもすぐ対応できます。" }
       }
@@ -3193,7 +3203,7 @@ if (players.length === 0 && window.innerWidth >= 768) {
 <section aria-label="アプリ説明" style="padding:20px 16px;border-top:1px solid var(--border);background:var(--bg);position:relative;z-index:1;">
   <h2 style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:10px;font-family:var(--mono);letter-spacing:0.08em;">打順メーカー（TACTICIAN）とは</h2>
   <p style="font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:12px;">
-    打順メーカーTACTICIANは、草野球・軟式野球チーム向けの無料スタメン作成ツールです。打順・守備ポジション・投手ローテーションまで
+    打順メーカーTACTICIANは、無料の野球スタメン作成ツールです。草野球・軟式野球チームのオーダー作りにも、プロ野球の選手で打線を組んで遊ぶのにも使えます。打順・守備ポジション・投手ローテーションまで
     一画面でまとめて管理でき、作成したスタメン表をそのままLINEで共有できます。アプリのインストール不要でブラウザだけで使えます。
   </p>
   <h3 style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;">主な機能</h3>
@@ -3211,9 +3221,17 @@ if (players.length === 0 && window.innerWidth >= 768) {
   <p style="font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:8px;">
     打順は何度でも組み替えられるので、「この9人ならどう並べるか」を試すスタメンシミュレーターとして使えます。組んだ打順で実際に何点くらい取れそうかを知りたいときは、オーダータブの「この打順で何点取れる？」から<a href="/lineup-sim/" style="color:var(--accent)">打線シミュレーター</a>に9人をそのまま送り、143試合を自動で回して1試合平均の得点や、もっと点が取れる打順があるかを比べられます。
   </p>
-  <h3 style="font-size:13px;font-weight:700;color:var(--text);margin:14px 0 8px;">プロ野球のオリジナル打線づくりにも</h3>
+  <h3 style="font-size:13px;font-weight:700;color:var(--text);margin:14px 0 8px;">プロ野球のスタメン作成・打線メーカーとして使う</h3>
+  <p style="font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:8px;">
+    選手名は自由に入力できるので、ひいき球団のスタメン予想や、好きな選手を集めたオリジナル打線も作れます。選手のデータは入っていないため、名前は自分で入力してください。9人ならまとめて貼り付けるのが早道です。
+  </p>
+  <ol style="font-size:12px;color:var(--muted);line-height:1.9;padding-left:1.6em;margin:0 0 8px;">
+    <li>「選手」タブの「まとめて追加」に、1行1人で「背番号 名前 守備」を貼り付けます（例：10 山田 太郎 投）。背番号と守備は省略できます。</li>
+    <li>「オーダー」タブで1番から9番に選手を入れ、守備位置を選びます。DH制にも切り替えられます。</li>
+    <li>「スタメン表」タブの「画像で保存・共有」で、守備配置図つきの画像にしてXやLINEに送れます。</li>
+  </ol>
   <p style="font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:0;">
-    選手名は自由に入力できるので、好きな選手を集めたオリジナル打線（ドリーム打線）を守備位置つきで組み、スタメン表の画像にしてXやLINEで見せ合うこともできます。選手のデータはこのツールに入っていないので、名前は自分で入力してください。球団の選手を守備位置ごとに整理したいときは<a href="/senryoku/" style="color:var(--accent)">戦力整理メーカー</a>もどうぞ。
+    その打線で何点取れるかは<a href="/lineup-sim/" style="color:var(--accent)">打線シミュレーター</a>で試せます（打率・出塁率・本塁打は自分で入力します）。球団の選手を残留・新加入などに分けて整理したいときは<a href="/senryoku/" style="color:var(--accent)">戦力整理メーカー</a>をどうぞ。
   </p>
 </section>
 
@@ -3347,6 +3365,14 @@ if (players.length === 0 && window.innerWidth >= 768) {
       <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
         <h3 style="padding:12px 14px;background:var(--card);font-size:13px;font-weight:700;color:var(--text);margin:0;">Q. 甲子園・大会形式のベンチ入りメンバー表は作れますか？</h3>
         <p style="padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.9;margin:0;border-top:1px solid var(--border);">A. はい。「選手」タブで各選手を「ベンチ入り登録」すると、背番号順に並んだベンチ入りメンバー表が「スタメン表」タブに自動で追加されます。大会規定のベンチ入り人数に合わせて登録・印刷できます。</p>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+        <h3 style="padding:12px 14px;background:var(--card);font-size:13px;font-weight:700;color:var(--text);margin:0;">Q. プロ野球のスタメンやオリジナル打線も作れますか？</h3>
+        <p style="padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.9;margin:0;border-top:1px solid var(--border);">A. はい。選手名を自由に入力できるので、球団のスタメン予想や、好きな選手を集めた打線を守備位置つきで組めます。ただし、プロ野球選手の名前や成績のデータは入っていません。選手名は「まとめて追加」に1行1人で貼り付けると早く登録できます。</p>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+        <h3 style="padding:12px 14px;background:var(--card);font-size:13px;font-weight:700;color:var(--text);margin:0;">Q. 打順をルーレットやくじでランダムに決められますか？</h3>
+        <p style="padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.9;margin:0;border-top:1px solid var(--border);">A. このツールの打順は自分で並べる方式です。ランダムに決めたいときは、同じサイトの<a href="/draft/" style="color:var(--accent)">ドラフト会議</a>にある「打順くじ」を使ってください。名前を入れると、くじ引きで打順を発表します。</p>
       </div>
       <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
         <h3 style="padding:12px 14px;background:var(--card);font-size:13px;font-weight:700;color:var(--text);margin:0;">Q. 野球のオーダー作成・スタメン作成サイトとして、他のサービスと何が違いますか？</h3>
