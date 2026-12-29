@@ -1,24 +1,24 @@
 {
- "updatedAt": "2026-12-28",
+ "updatedAt": "2026-12-29",
  "pages": {
   "/blog/baseball-order-maker.html": {
    "views": 678,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 433,
+   "views": 434,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
-   "views": 347,
+   "views": 349,
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
-   "views": 302,
+   "views": 304,
    "good": 0
   },
   "/blog/baseball-order-sheet.html": {
-   "views": 144,
+   "views": 146,
    "good": 0
   },
   "/blog/softball-batting-order.html": {
@@ -34,11 +34,11 @@
    "good": 0
   },
   "/blog/memo-marginalia.html": {
-   "views": 17,
+   "views": 18,
    "good": 0
   },
   "/blog/baseball-bb9-k9-calculation.html": {
-   "views": 15,
+   "views": 16,
    "good": 0
   },
   "/blog/new-team-lineup.html": {
@@ -70,7 +70,7 @@
    "good": 0
   },
   "/blog/baseball-batting-average-ops.html": {
-   "views": 6,
+   "views": 7,
    "good": 0
   },
   "/blog/baseball-era-calculation.html": {
@@ -81,6 +81,10 @@
    "views": 5,
    "good": 0
   },
+  "/blog/baseball-whip-calculation.html": {
+   "views": 4,
+   "good": 1
+  },
   "/blog/baseball-pitch-count.html": {
    "views": 3,
    "good": 0
@@ -88,10 +92,6 @@
   "/blog/baseball-strategy-scoring.html": {
    "views": 3,
    "good": 0
-  },
-  "/blog/baseball-whip-calculation.html": {
-   "views": 3,
-   "good": 1
   },
   "/blog/baseball-lineup-simulator.html": {
    "views": 2,
