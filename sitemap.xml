@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://somirai.jp/lineup-sim/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://somirai.jp/blog/</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -177,6 +177,12 @@
   <url>
     <loc>https://somirai.jp/blog/baseball-strategy-scoring.html</loc>
     <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://somirai.jp/blog/batting-order-importance.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -236,7 +242,7 @@
   </url>
   <url>
     <loc>https://somirai.jp/blog/baseball-batting-order.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -314,7 +320,7 @@
   </url>
   <url>
     <loc>https://somirai.jp/about.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

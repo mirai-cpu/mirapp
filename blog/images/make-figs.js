@@ -249,6 +249,17 @@ add({ file:'baseball-batting-average-ops', tint:'leather', after:'例題：1人�
   return board('leather',510,'例題：1人の成績から4つの率を出す','分母に何を入れるかが、それぞれ違う',b);
 }});
 
+// 24 打順の重要度
+add({ file:'batting-order-importance', tint:'orange', after:'打順の重要度ランキング', alt:'強打者を1番から9番のどこに置くかで変わる1試合の得点差のグラフ。1番を基準に2番−0.005、3番−0.014、4番−0.010、5番−0.020、6番−0.035、7番−0.039、8番−0.048、9番−0.060点。二死走者なしで回る割合は3番が20.9%で最も高い', cap:'左の棒は強打者をその打順に置いたときの損（1番が基準）。右は二死走者なしで回る割合で、3番だけが2割を超えます', build(){
+  const d=[0,.005,.014,.010,.020,.035,.039,.048,.060], z=[10.4,10.2,20.9,10.7,10.4,14.3,13.7,12.3,12.8]; let b='';
+  b+=T(96,134,'強打者を置いたときの損（点／試合）',{size:16,w:700,fill:MU})+T(520,134,'二死走者なしで回る割合',{size:16,w:700,fill:MU});
+  d.forEach((x,i)=>{ const y=172+i*38, w=x/.060*270, top=[0,1,3].includes(i); b+=T(64,y+6,`${i+1}番`,{size:19,w:700,anchor:'middle',fill:top?YE:CH});
+    b+=x?R(96,y-11,w,22,{rx:4,fill:top?YE:CH,op:top?1:.85})+T(96+w+10,y+6,'−'+x.toFixed(3),{size:16,w:700,fill:top?YE:CH}):T(96,y+6,'基準（一番点が入る）',{size:16,w:700,fill:YE});
+    const v=z[i]/20.9*150, hot=i===2; b+=R(520,y-11,v,22,{rx:4,fill:hot?YE:CH,op:hot?1:.55})+T(520+v+10,y+6,z[i].toFixed(1)+'%',{size:16,w:700,fill:hot?YE:CH}); });
+  b+=T(40,524,'1番・2番・4番が上位。3番は二死走者なしが約2倍',{size:19,w:700});
+  return board('orange',560,'打順の重要度：強打者は何番に置くと得か','平均的な8人＋強打者1人、各150万試合のシミュレーション',b);
+}});
+
 if (require.main === module) {
   FIGS.forEach(f => fs.writeFileSync(path.join(__dirname, 'fig-' + f.file + '.svg'), f.build()));
   console.log(FIGS.length + ' figures');
