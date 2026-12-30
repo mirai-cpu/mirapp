@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "pages": {
   "/blog/baseball-order-maker.html": {
    "views": 678,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 434,
+   "views": 435,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
@@ -74,7 +74,7 @@
    "good": 0
   },
   "/blog/baseball-era-calculation.html": {
-   "views": 6,
+   "views": 7,
    "good": 0
   },
   "/blog/winter-practice-sunset.html": {
@@ -94,6 +94,10 @@
    "good": 0
   },
   "/blog/baseball-lineup-simulator.html": {
+   "views": 2,
+   "good": 0
+  },
+  "/blog/batting-order-importance.html": {
    "views": 2,
    "good": 0
   }
