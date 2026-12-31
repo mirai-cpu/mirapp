@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-30",
+ "updatedAt": "2026-12-31",
  "pages": {
   "/blog/baseball-order-maker.html": {
    "views": 678,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 435,
+   "views": 438,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
@@ -26,7 +26,11 @@
    "good": 0
   },
   "/blog/koshien-2026-dh-rule.html": {
-   "views": 63,
+   "views": 64,
+   "good": 0
+  },
+  "/blog/baseball-bb9-k9-calculation.html": {
+   "views": 18,
    "good": 0
   },
   "/blog/kakeibo-kura.html": {
@@ -35,10 +39,6 @@
   },
   "/blog/memo-marginalia.html": {
    "views": 18,
-   "good": 0
-  },
-  "/blog/baseball-bb9-k9-calculation.html": {
-   "views": 16,
    "good": 0
   },
   "/blog/new-team-lineup.html": {
@@ -57,15 +57,15 @@
    "views": 9,
    "good": 1
   },
+  "/blog/tactician-howto.html": {
+   "views": 9,
+   "good": 0
+  },
   "/blog/zero-second-thinking-app.html": {
    "views": 9,
    "good": 0
   },
   "/blog/sanbikoboshi-kagaku.html": {
-   "views": 8,
-   "good": 0
-  },
-  "/blog/tactician-howto.html": {
    "views": 8,
    "good": 0
   },
