@@ -1,16 +1,16 @@
 {
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "pages": {
   "/blog/baseball-order-maker.html": {
    "views": 678,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 438,
+   "views": 446,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
-   "views": 349,
+   "views": 351,
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
@@ -22,18 +22,18 @@
    "good": 0
   },
   "/blog/softball-batting-order.html": {
-   "views": 67,
+   "views": 68,
    "good": 0
   },
   "/blog/koshien-2026-dh-rule.html": {
    "views": 64,
    "good": 0
   },
-  "/blog/baseball-bb9-k9-calculation.html": {
-   "views": 18,
+  "/blog/kakeibo-kura.html": {
+   "views": 20,
    "good": 0
   },
-  "/blog/kakeibo-kura.html": {
+  "/blog/baseball-bb9-k9-calculation.html": {
    "views": 18,
    "good": 0
   },
@@ -53,16 +53,20 @@
    "views": 11,
    "good": 0
   },
+  "/blog/tactician-howto.html": {
+   "views": 10,
+   "good": 0
+  },
   "/blog/batting-order-position.html": {
    "views": 9,
    "good": 1
   },
-  "/blog/tactician-howto.html": {
+  "/blog/zero-second-thinking-app.html": {
    "views": 9,
    "good": 0
   },
-  "/blog/zero-second-thinking-app.html": {
-   "views": 9,
+  "/blog/baseball-era-calculation.html": {
+   "views": 8,
    "good": 0
   },
   "/blog/sanbikoboshi-kagaku.html": {
@@ -70,10 +74,6 @@
    "good": 0
   },
   "/blog/baseball-batting-average-ops.html": {
-   "views": 7,
-   "good": 0
-  },
-  "/blog/baseball-era-calculation.html": {
    "views": 7,
    "good": 0
   },
@@ -93,11 +93,11 @@
    "views": 3,
    "good": 0
   },
-  "/blog/baseball-lineup-simulator.html": {
-   "views": 2,
-   "good": 0
-  },
   "/blog/batting-order-importance.html": {
+   "views": 3,
+   "good": 1
+  },
+  "/blog/baseball-lineup-simulator.html": {
    "views": 2,
    "good": 0
   }
