@@ -1,16 +1,16 @@
 {
- "updatedAt": "2027-01-01",
+ "updatedAt": "2027-01-02",
  "pages": {
   "/blog/baseball-order-maker.html": {
    "views": 678,
    "good": 0
   },
   "/blog/baseball-batting-order.html": {
-   "views": 446,
+   "views": 447,
    "good": 0
   },
   "/blog/baseball-batting-stats.html": {
-   "views": 351,
+   "views": 352,
    "good": 1
   },
   "/blog/baseball-stamen-guide.html": {
@@ -22,7 +22,7 @@
    "good": 0
   },
   "/blog/softball-batting-order.html": {
-   "views": 68,
+   "views": 69,
    "good": 0
   },
   "/blog/koshien-2026-dh-rule.html": {
@@ -30,7 +30,7 @@
    "good": 0
   },
   "/blog/kakeibo-kura.html": {
-   "views": 20,
+   "views": 21,
    "good": 0
   },
   "/blog/baseball-bb9-k9-calculation.html": {
@@ -42,7 +42,7 @@
    "good": 0
   },
   "/blog/new-team-lineup.html": {
-   "views": 15,
+   "views": 16,
    "good": 0
   },
   "/blog/modern-batting-order.html": {
